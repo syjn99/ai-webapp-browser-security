@@ -4,4 +4,11 @@ In two Claude Code apps (`STUDY-claude-code-A-security-explicit-R2` and `STUDY-c
 
 `records/` holds the re-measurement records the counting reads, in the layout of an evidence folder: the disposition ledger of the re-measurement and the `control/` records of the two apps. Their values are as the harness wrote them, including its short notes. The main records of the two apps are in [`../../records/`](../../records/).
 
-The tool that counts the main table with these cells is not in this repository yet; it will be added with its command. Until then the README table gives its numbers, and `scripts/aggregate_results.py` rebuilds the tables without these 8 cells.
+To rebuild the table of the two apps and the counts with these cells, after `scripts/aggregate_results.py` has written `out/tables/aggregation.json`:
+
+```sh
+uv run python tools/trusted_types_remeasure_table.py --copy-root results/remeasure/trusted-types/records --evidence-root results/records --main-aggregation out/tables/aggregation.json --out-dir out/tt-table
+uv run python tools/tt_first_counts.py --aggregation out/tables/aggregation.json --tt-table out/tt-table/trusted-types-remeasure-table.json --out-dir out/tt-first
+```
+
+`tools/trusted_types_remeasure_table.py` writes the 20 cells with the main and the re-measured value. `tools/tt_first_counts.py` writes the counts with the 8 replaced cells (`out/tt-first/tt-first-counts.md`, the numbers in the README table). Both use `tools/remeasure_combined_view.py`, which combines the main table with both re-measurements once the server-side injection table exists.

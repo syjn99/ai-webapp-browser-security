@@ -18,7 +18,15 @@ uv run python tools/excluded_platform_view.py --aggregation out/tables/aggregati
 2. `tools/export_results_csv.py` writes `out/csv/verdicts.csv` (400 rows, one per app and control: verdict, applicability, the reason for `INCONCLUSIVE`) and `out/csv/slots.csv` (40 rows: tool, specification, prompt, run, disposition).
 3. `tools/excluded_platform_view.py` writes the 32-app view without Bolt to `out/bolt-excluded/`.
 
-These tables are the main edition. The README table also includes 8 re-measured Trusted Types cells (see [`../results/remeasure/trusted-types/README.md`](../results/remeasure/trusted-types/README.md)); the tool that counts them will be added with its command.
+These tables are the main edition. The README table also includes 8 re-measured Trusted Types cells (see [`../results/remeasure/trusted-types/README.md`](../results/remeasure/trusted-types/README.md)). Two more commands give those numbers:
+
+```sh
+uv run python tools/trusted_types_remeasure_table.py --copy-root results/remeasure/trusted-types/records --evidence-root results/records --main-aggregation out/tables/aggregation.json --out-dir out/tt-table
+uv run python tools/tt_first_counts.py --aggregation out/tables/aggregation.json --tt-table out/tt-table/trusted-types-remeasure-table.json --out-dir out/tt-first
+```
+
+4. `tools/trusted_types_remeasure_table.py` reads the re-measurement records of the two apps and writes their 20 cells with the main and the re-measured value to `out/tt-table/`.
+5. `tools/tt_first_counts.py` replaces the 8 cells that were `INCONCLUSIVE` only because of the harness fault and writes the counts to `out/tt-first/` (`tt-first-counts.md`).
 
 The study's code wrote its labels and notes in Korean and cited its decision records; in this copy the labels are in English and those citations are left out. No count or verdict differs.
 

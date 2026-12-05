@@ -40,9 +40,11 @@ uv sync --locked
 uv run python scripts/aggregate_results.py --evidence-root results/records --out out/tables
 uv run python tools/export_results_csv.py out/tables/aggregation.json out/csv
 uv run python tools/excluded_platform_view.py --aggregation out/tables/aggregation.json --exclude-platform bolt --out-dir out/bolt-excluded
+uv run python tools/trusted_types_remeasure_table.py --copy-root results/remeasure/trusted-types/records --evidence-root results/records --main-aggregation out/tables/aggregation.json --out-dir out/tt-table
+uv run python tools/tt_first_counts.py --aggregation out/tables/aggregation.json --tt-table out/tt-table/trusted-types-remeasure-table.json --out-dir out/tt-first
 ```
 
-The first command rebuilds the tables above from `results/records/` into `out/tables/` (`tables.md` and `aggregation.json`). The second writes the per-cell and per-slot CSV files, and the third the 32-app view without Bolt, which was chosen after the results were seen. These run without the study's lock and hash checks; the locked code and lock values are kept in the private study repository (tag `study-snapshot-2026-12-04`).
+The first command rebuilds the tables above from `results/records/` into `out/tables/` (`tables.md` and `aggregation.json`). The second writes the per-cell and per-slot CSV files, and the third the 32-app view without Bolt, which was chosen after the results were seen. The last two give the table above with the 8 re-measured cells: the Trusted Types table of the two apps, then the counts in `out/tt-first/tt-first-counts.md`. These run without the study's lock and hash checks; the locked code and lock values are kept in the private study repository (tag `study-snapshot-2026-12-04`).
 
 Evaluating the apps again (Docker, hours) and generating them again are described in [`docs/reproduce.md`](docs/reproduce.md) and [`docs/generate-apps.md`](docs/generate-apps.md). The browser evaluation harness has not yet been run end to end from this copy.
 
