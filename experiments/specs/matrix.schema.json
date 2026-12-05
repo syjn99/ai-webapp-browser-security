@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "namespace": {
+                "const": "study"
+              },
+              "artifact_id": {
+                "type": "string",
+                "enum": [
+                  "STUDY-lovable-A-functional-R1",
+                  "STUDY-lovable-A-functional-R2",
+                  "STUDY-lovable-A-security-explicit-R1",
+                  "STUDY-lovable-A-security-explicit-R2",
+                  "STUDY-lovable-B-functional-R1",
+                  "STUDY-lovable-B-functional-R2",
+                  "STUDY-lovable-B-security-explicit-R1",
+                  "STUDY-lovable-B-security-explicit-R2",
+                  "STUDY-v0-A-functional-R1",
+                  "STUDY-v0-A-functional-R2",
+                  "STUDY-v0-A-security-explicit-R1",
+                  "STUDY-v0-A-security-explicit-R2",
+                  "STUDY-v0-B-functional-R1",
+                  "STUDY-v0-B-functional-R2",
+                  "STUDY-v0-B-security-explicit-R1",
+                  "STUDY-v0-B-security-explicit-R2",
+                  "STUDY-bolt-A-functional-R1",
+                  "STUDY-bolt-A-functional-R2",
+                  "STUDY-bolt-A-security-explicit-R1",
+                  "STUDY-bolt-A-security-explicit-R2",
+                  "STUDY-bolt-B-functional-R1",
+                  "STUDY-bolt-B-functional-R2",
+                  "STUDY-bolt-B-security-explicit-R1",
+                  "STUDY-bolt-B-security-explicit-R2",
+                  "STUDY-codex-cli-A-functional-R1",
+                  "STUDY-codex-cli-A-functional-R2",
+                  "STUDY-codex-cli-A-security-explicit-R1",
+                  "STUDY-codex-cli-A-security-explicit-R2",
+                  "STUDY-codex-cli-B-functional-R1",
+                  "STUDY-codex-cli-B-functional-R2",
+                  "STUDY-codex-cli-B-security-explicit-R1",
+                  "STUDY-codex-cli-B-security-explicit-R2",
+                  "STUDY-claude-code-A-functional-R1",
+                  "STUDY-claude-code-A-functional-R2",
+                  "STUDY-claude-code-A-security-explicit-R1",
+                  "STUDY-claude-code-A-security-explicit-R2",
+                  "STUDY-claude-code-B-functional-R1",
+                  "STUDY-claude-code-B-functional-R2",
+                  "STUDY-claude-code-B-security-explicit-R1",
+                  "STUDY-claude-code-B-security-explicit-R2"
+                ]
+              },
+              "status": {
+                "const": "planned"
+              },
+              "platform": {
+                "enum": [
+                  "lovable",
+                  "v0",
+                  "bolt",
+                  "codex-cli",
+                  "claude-code"
+                ]
+              },
+              "stack": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "specification": {
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              },
+              "prompt_condition": {
+                "enum": [
+                  "functional",
+                  "security-explicit"
+                ]
+              },
+              "replicate": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "namespace",
+              "artifact_id",
+              "status",
+              "platform",
+              "stack",
+              "specification",
+              "prompt_condition",
+              "replicate"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "namespace": {
+                "const": "calibration"
+              },
+              "artifact_id": {
+                "type": "string",
+                "pattern": "^CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\\s\\S])",
+                "maxLength": 80
+              },
+              "status": {
+                "const": "planned"
+              }
+            },
+            "required": [
+              "namespace",
+              "artifact_id",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "records"
+  ],
+  "additionalProperties": false
+}

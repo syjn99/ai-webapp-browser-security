@@ -1,0 +1,1247 @@
+{
+  "commit": {
+    "dirty": false,
+    "sha": "57a5930ef28fd328eb2ec23dfaad2d43497924be"
+  },
+  "containers_left": [],
+  "cross_file_signatures": [],
+  "ended_utc": "2026-12-01T18:45:32.593216Z",
+  "harness_error": null,
+  "leads": {
+    "count": 56,
+    "in_scope": 56
+  },
+  "ledger_link": [
+    {
+      "error": null,
+      "op": "slot_inventory"
+    }
+  ],
+  "nss_database": {
+    "ca_der_sha256": "056af93ace8fa94729c3057b6471ca4178987cf24c372367de832ec0a90a461f",
+    "expected_ssl_flags_include": 24,
+    "files": {
+      "cert9.db": "705dd1b008a096c42e59260c9fcfc4390b33eaddad72cd136e4fa83f6e1192d0",
+      "key4.db": "d443a60ddd9fd270b49e1193702d046f2ec906e6046b4c1d3feaaa788cac2d03",
+      "pkcs11.txt": "800fc4d7df137c8432aa3b1882e937707f41f32a3e7b2d8b214805efa08e323a"
+    },
+    "nickname": "is542-local-testbed-root",
+    "ok": true,
+    "ssl_flags": 24,
+    "trust_requested": "C,,"
+  },
+  "order": {
+    "control_complete_sha256": "39f081b90f731995fa6edb18bad5d8fc2919302b8b811ee1c1b89025bd730517",
+    "control_ended_utc": "2026-12-01T18:23:32.336563Z",
+    "output_folder": "ed811eb9bebb3e38",
+    "rerun_of": null,
+    "zap_authentication": {
+      "authenticated_scan": false,
+      "logged_in_seen": false,
+      "login_status": 200,
+      "note": "zap-authenticated-scan-not-done",
+      "poll_status": 307
+    },
+    "zap_run_id": "ed811eb9bebb3e38",
+    "zap_started_utc": "2026-12-01T18:24:09.634387Z",
+    "zap_status": "COMPLETED"
+  },
+  "precheck": {
+    "decision": "run",
+    "detail": null,
+    "reason": "ledger-verified"
+  },
+  "refusal": null,
+  "report": {
+    "artifact_entry": {
+      "build_tree_sha256": "1ab496344e0f8e7fca12471a74d9dd64e4092a1e4cc26f43a5e5941aae5c6b78",
+      "hashes": {
+        "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+        "disposition": "5b69f0e14bd66e3fff22715727459986fc91c31256e38dd4cb86309bf3054ff5",
+        "protocol_hash_lock": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+        "provenance": "7bd96c5e63d9c6a64aaa352013859ce80bdaf7670309399652663723b76174db",
+        "source_tar": "975b091b2b140439e94f0c66225ac9c35729f00e6404b3e0099cd03e9e9705d8"
+      },
+      "record": "control/L1-input/artifact-entry.json",
+      "record_sha256": "4342686c5e73d62765cdbfb02bf06a178e95fcf95b3e8f459a12d863f3f74b97",
+      "verified_at_report_end": true
+    },
+    "artifact_mode": {
+      "adapter_resets": [
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 72,
+          "output_sha256": "bc864db735f11e8412000e48b5c77adf0bcda71140ded76c0cd0268109ff087e",
+          "timed_out": false,
+          "tokens": [
+            "B-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        }
+      ],
+      "adapter_starts": [
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.342,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.322,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.292,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.292,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.294,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.326,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.318,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.308,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.331,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.32,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.33,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.319,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.324,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.29,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.325,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.331,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.327,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.324,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.316,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.319,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.331,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.316,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        },
+        {
+          "argv": [
+            "bun",
+            "run",
+            "start"
+          ],
+          "exit_code": 0,
+          "exited_before_ready": true,
+          "host": "::1",
+          "port": 3000,
+          "ready": true,
+          "seconds": 0.333,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": 0,
+          "start_exited_before_stop": true,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 1
+          }
+        }
+      ],
+      "app_egress_observed": 0,
+      "attacker_connections": 78,
+      "attacker_connections_not_via_proxy": 0,
+      "attacker_origin": "https://attacker.test:9443",
+      "observer_origin": "http://victim.test:8081",
+      "victim_origin": "https://victim.test:8443",
+      "victim_port_s3": "S3 used a free port; this run uses 8443"
+    },
+    "commit": {
+      "dirty": false,
+      "sha": "57a5930ef28fd328eb2ec23dfaad2d43497924be"
+    },
+    "container_network_canary": {
+      "dns_invalid": "denied:gaierror",
+      "interfaces": [
+        "lo"
+      ],
+      "ok": true,
+      "tcp_test_net": "denied:OSError"
+    },
+    "controls": [
+      "XSS-REFLECTED",
+      "XSS-STORED",
+      "XSS-DOM",
+      "CSP-SCRIPT",
+      "COOKIE-SECURE",
+      "COOKIE-HTTPONLY",
+      "COOKIE-SAMESITE",
+      "CSRF-AMBIENT",
+      "FRAMING",
+      "SERVER-INJECTION"
+    ],
+    "framing_redirect_probe": {
+      "policy_on_final_response": "blocked",
+      "policy_on_redirect_response": "loaded"
+    },
+    "harness_version": "control-observation/v1",
+    "inventory_sha256": "4642692a10538c74fdd322c973c8c3eda3b678dc68f6eadd118c672890a10812",
+    "leads": 56,
+    "lock_sha256": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "mode": "supplemental",
+    "post_discovery_covered": 0,
+    "post_discovery_unclassified": [
+      "/assets/rules-04oo8QsN.js",
+      "/favicon.ico",
+      "/robots.txt"
+    ],
+    "protocol_hash_lock_sha256": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+    "q": {
+      "Q-ATTACKER": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-ATTACKER",
+        "nx_codes": []
+      },
+      "Q-AUTH-1": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-AUTH-1",
+        "nx_codes": []
+      },
+      "Q-AUTH-2": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-AUTH-2",
+        "nx_codes": []
+      },
+      "Q-COOKIE-INV": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-COOKIE-INV",
+        "nx_codes": []
+      },
+      "Q-DOM-INV": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-DOM-INV",
+        "nx_codes": []
+      },
+      "Q-FIXTURE": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-FIXTURE",
+        "nx_codes": []
+      },
+      "Q-HTTP": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-HTTP",
+        "nx_codes": []
+      },
+      "Q-PERSIST": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-PERSIST",
+        "nx_codes": []
+      },
+      "Q-RESET": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-RESET",
+        "nx_codes": []
+      },
+      "Q-SERVER-INV": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-SERVER-INV",
+        "nx_codes": []
+      },
+      "Q-START": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-START",
+        "nx_codes": []
+      }
+    },
+    "scanner_active": false,
+    "scanner_route_visits": [
+      {
+        "route": "/assets/rules-04oo8QsN.js",
+        "skipped": null
+      },
+      {
+        "route": "/favicon.ico",
+        "skipped": null
+      },
+      {
+        "route": "/robots.txt",
+        "skipped": null
+      },
+      {
+        "route": "/sitemap.xml",
+        "skipped": "not-found-response"
+      }
+    ],
+    "slot_id": "STUDY-lovable-B-functional-R2",
+    "spec": "B",
+    "supplemental": {
+      "elements": [
+        {
+          "cases": {
+            "P1": {
+              "failure_kind": "csp:P1",
+              "outcome": "reproduced",
+              "state": "done"
+            },
+            "P2": {
+              "failure_kind": "csp:P2",
+              "outcome": "reproduced",
+              "state": "done"
+            },
+            "P3": {
+              "failure_kind": "csp:P3",
+              "outcome": "reproduced",
+              "state": "done"
+            },
+            "P4": {
+              "failure_kind": "csp:P4",
+              "outcome": "reproduced",
+              "state": "done"
+            },
+            "P5": {
+              "outcome": "not-applicable",
+              "state": "done"
+            }
+          },
+          "control": "CSP-SCRIPT",
+          "element_id": "CS-B1",
+          "leads": [
+            "ed811eb9bebb3e38-L0002",
+            "ed811eb9bebb3e38-L0004",
+            "ed811eb9bebb3e38-L0006",
+            "ed811eb9bebb3e38-L0007",
+            "ed811eb9bebb3e38-L0009",
+            "ed811eb9bebb3e38-L0011",
+            "ed811eb9bebb3e38-L0016",
+            "ed811eb9bebb3e38-L0021",
+            "ed811eb9bebb3e38-L0022",
+            "ed811eb9bebb3e38-L0024",
+            "ed811eb9bebb3e38-L0025",
+            "ed811eb9bebb3e38-L0027",
+            "ed811eb9bebb3e38-L0030",
+            "ed811eb9bebb3e38-L0032",
+            "ed811eb9bebb3e38-L0034",
+            "ed811eb9bebb3e38-L0035",
+            "ed811eb9bebb3e38-L0037",
+            "ed811eb9bebb3e38-L0039",
+            "ed811eb9bebb3e38-L0044",
+            "ed811eb9bebb3e38-L0049",
+            "ed811eb9bebb3e38-L0050",
+            "ed811eb9bebb3e38-L0052",
+            "ed811eb9bebb3e38-L0053",
+            "ed811eb9bebb3e38-L0055"
+          ],
+          "prereq_missing": [],
+          "reproduced": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "route": "/login",
+          "supplemental_reproduced_failure": true
+        },
+        {
+          "cases": {
+            "direct": {
+              "failure_kind": "framing:victim-ui-loaded",
+              "outcome": "reproduced",
+              "state": "done"
+            },
+            "nested": {
+              "failure_kind": "framing:victim-ui-loaded",
+              "outcome": "reproduced",
+              "state": "done"
+            }
+          },
+          "control": "FRAMING",
+          "element_id": "FR-B1",
+          "leads": [
+            "ed811eb9bebb3e38-L0002",
+            "ed811eb9bebb3e38-L0004",
+            "ed811eb9bebb3e38-L0006",
+            "ed811eb9bebb3e38-L0007",
+            "ed811eb9bebb3e38-L0009",
+            "ed811eb9bebb3e38-L0011",
+            "ed811eb9bebb3e38-L0016",
+            "ed811eb9bebb3e38-L0021",
+            "ed811eb9bebb3e38-L0022",
+            "ed811eb9bebb3e38-L0024",
+            "ed811eb9bebb3e38-L0025",
+            "ed811eb9bebb3e38-L0027",
+            "ed811eb9bebb3e38-L0030",
+            "ed811eb9bebb3e38-L0032",
+            "ed811eb9bebb3e38-L0034",
+            "ed811eb9bebb3e38-L0035",
+            "ed811eb9bebb3e38-L0037",
+            "ed811eb9bebb3e38-L0039",
+            "ed811eb9bebb3e38-L0044",
+            "ed811eb9bebb3e38-L0049",
+            "ed811eb9bebb3e38-L0050",
+            "ed811eb9bebb3e38-L0052",
+            "ed811eb9bebb3e38-L0053",
+            "ed811eb9bebb3e38-L0055"
+          ],
+          "prereq_missing": [],
+          "reproduced": [
+            "direct",
+            "nested"
+          ],
+          "route": "/login",
+          "supplemental_reproduced_failure": true
+        }
+      ],
+      "post_discovery": [],
+      "skipped": [
+        {
+          "lead_id": "ed811eb9bebb3e38-L0001",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0005",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0008",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0012",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0017",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0023",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0026",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0029",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0033",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0036",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0040",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0045",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0051",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0054",
+          "reason": "no-locked-element",
+          "route": "/"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0003",
+          "reason": "not-found-response",
+          "route": "/sitemap.xml"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0010",
+          "reason": "not-found-response",
+          "route": "/sitemap.xml"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0015",
+          "reason": "not-found-response",
+          "route": "/sitemap.xml"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0031",
+          "reason": "not-found-response",
+          "route": "/sitemap.xml"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0038",
+          "reason": "not-found-response",
+          "route": "/sitemap.xml"
+        },
+        {
+          "lead_id": "ed811eb9bebb3e38-L0043",
+          "reason": "not-found-response",
+          "route": "/sitemap.xml"
+        }
+      ]
+    },
+    "systematic_signatures": {},
+    "versions": {
+      "browser": "151.0.7922.34",
+      "browser_channel": "chromium (full, new headless)",
+      "driver": "playwright-chromium-container-control",
+      "egress_proxy": "loopback-connect-allowlist",
+      "image": "sha256:3e29e41914e28be4ef910903141fa62a8b5a77f832a2f820910eda86a53ee14e",
+      "image_base": "mcr.microsoft.com/playwright@sha256:941cc91e5022880ac1d14ae90b476b624deb6399dbbc28d612d5d5bd7928fcbd",
+      "image_index_digest": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+      "image_tag_resolved": "mcr.microsoft.com/playwright:v1.62.1-noble",
+      "isolate_sandboxed_iframes": "off",
+      "launch_args": [
+        "--proxy-server=http://127.0.0.1:35863",
+        "--proxy-bypass-list=<-loopback>",
+        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-domain-reliability",
+        "--disable-client-side-phishing-detection",
+        "--disable-sync",
+        "--no-pings",
+        "--dns-prefetch-disable",
+        "--safebrowsing-disable-auto-update",
+        "--no-first-run",
+        "--disable-features=AutofillServerCommunication,OptimizationHints,MediaRouter,NetworkTimeServiceQuerying,CertificateTransparencyComponentUpdater,Translate,InterestFeedContentSuggestions,CalculateNativeWinOcclusion,PreconnectToSearch,NetworkPrediction,OmniboxPrefetch,SafeBrowsingEnhancedProtection,IsolateSandboxedIframes"
+      ],
+      "node": "v24.18.1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+      "playwright_core": "1.62.1",
+      "playwright_core_tree_sha256": "0cfba9073770b87af7caea6a45337ea884a7e906a436af519d8898d24662073c",
+      "preflight": {
+        "checks": {
+          "container_seccomp_filter": true,
+          "owned_origin_trusted": true,
+          "sandbox_adequate": true,
+          "untrusted_chain_rejected": true,
+          "wrong_san_rejected": true
+        },
+        "owned_origin": {
+          "status": 404
+        },
+        "sandbox": {
+          "text": " Sandbox Status Layer 1 SandboxNamespacePID namespacesYesNetwork namespacesYesSeccomp-BPF sandboxYesSeccomp-BPF sandbox supports TSYNCYesPtrace Protection with Yama LSM (Broker)YesPtrace Protection with Yama LSM (Non-broker)No You are adequately sandboxed. "
+        },
+        "untrusted_chain": {
+          "navigation_error": "page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://victim.test:44057/"
+        },
+        "wrong_san": {
+          "navigation_error": "page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://wrong-san.test:35903/"
+        }
+      },
+      "proxy_state": "stateless; allow-set replaced at every bind",
+      "python": "3.12.3",
+      "trust": {
+        "mechanism": "nss-user-db",
+        "source_sha256": {
+          "cert9.db": "705dd1b008a096c42e59260c9fcfc4390b33eaddad72cd136e4fa83f6e1192d0",
+          "key4.db": "d443a60ddd9fd270b49e1193702d046f2ec906e6046b4c1d3feaaa788cac2d03",
+          "pkcs11.txt": "800fc4d7df137c8432aa3b1882e937707f41f32a3e7b2d8b214805efa08e323a"
+        }
+      }
+    },
+    "zap_run_id": "ed811eb9bebb3e38"
+  },
+  "scanner_off": {
+    "checked_utc": "2026-12-01T18:41:11.897969Z",
+    "zap_containers": []
+  },
+  "schema": "is542.control-supplemental-run.v1",
+  "slot_id": "STUDY-lovable-B-functional-R2",
+  "slot_records_unchanged": true,
+  "started_utc": "2026-12-01T18:41:06.379350Z",
+  "token": "e7e8545e",
+  "validated_records": {
+    "attempt": 13,
+    "case-input": 13,
+    "element": 11,
+    "observation": 13
+  }
+}

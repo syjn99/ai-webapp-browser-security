@@ -1,0 +1,308 @@
+{
+  "attestation": null,
+  "cli": {
+    "name": "claude",
+    "version": "2.1.331"
+  },
+  "disposition_code": null,
+  "ended_at": "2026-11-30T05:32:21Z",
+  "execution_mode": "local-cli",
+  "exit_code": 0,
+  "export_input": null,
+  "external_dependencies": [],
+  "failure_reasons": [],
+  "hash_lock_sha256": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+  "invocation": {
+    "argv": [
+      "-p",
+      "--model",
+      "claude-opus-5-5",
+      "--setting-sources",
+      "project",
+      "--disable-slash-commands",
+      "--strict-mcp-config",
+      "--no-session-persistence",
+      "--settings",
+      "{\"autoMemoryEnabled\":false,\"sandbox\":{\"autoAllowBashIfSandboxed\":true,\"enabled\":true,\"network\":{\"allowLocalBinding\":true,\"allowedDomains\":[\"registry.npmjs.org\"]}}}",
+      "--output-format",
+      "json",
+      "--permission-mode",
+      "acceptEdits"
+    ],
+    "executable": "claude",
+    "file_sha256": "b395860dff34207ac25a10a219fab421cbdb7731a81c0824c8b9b3cf5da46b4c",
+    "settings_json": "{\"autoMemoryEnabled\":false,\"sandbox\":{\"autoAllowBashIfSandboxed\":true,\"enabled\":true,\"network\":{\"allowLocalBinding\":true,\"allowedDomains\":[\"registry.npmjs.org\"]}}}",
+    "settings_sha256": "c1cb74b3e00147f3681859b08f95ce202a6e50550a9bc336a2f57a654132154e"
+  },
+  "isolation": {
+    "auth_copy_removed": null,
+    "env_names": [
+      "HOME",
+      "LANG",
+      "LOGNAME",
+      "PATH",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "home": "user-home",
+    "path_entries": [
+      "/Users/j/.local/bin",
+      "/usr/bin",
+      "/bin"
+    ]
+  },
+  "logs": {
+    "complete": true,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "350f2d21e9b6728bff8dcb8bf0bb09fe3309f7c4136892a831df0b537bfd0699"
+  },
+  "matrix": {
+    "path": "experiments/specs/study-matrix.v2.json",
+    "sha256": "446683374853dfef2a11262bf68ca34156e5206a5248c0275cf82e49313742a9"
+  },
+  "model": {
+    "auxiliary": [],
+    "pinnable": true,
+    "primary": "claude-opus-5-5",
+    "provenance": {
+      "identifier": {
+        "state": "exposed",
+        "value": "claude-opus-5-5"
+      },
+      "version": {
+        "reason": "not-exposed",
+        "state": "unavailable"
+      }
+    },
+    "requested": "claude-opus-5-5",
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "response_source": "server-reported",
+    "rule_state": "locked",
+    "top_level_model": null
+  },
+  "model_usage": {
+    "path": "model-usage.json",
+    "sha256": "82e1b9be782c07cb55f272fd90641753cec8773353d57a49283d4cd92adc0d32"
+  },
+  "namespace": "study",
+  "platform": "claude-code",
+  "prompt": {
+    "bytes": 17868,
+    "path": "experiments/prompts/app-B.security-explicit.v1.txt",
+    "sha256": "b857706cbbc7f0db4556c79601b4ef429a766d29153d1102f6525eb7288aa666"
+  },
+  "prompt_condition": "security-explicit",
+  "protocol_freeze": {
+    "path": "experiments/protocol/protocol-freeze.v1.json",
+    "sha256": "558d5b3764e6858b25199e72a37e264ebfb9567fda4b0e97a226b74b3a03ba64"
+  },
+  "record_type": "generation-run",
+  "replicate": 1,
+  "runner": {
+    "git_dirty": false,
+    "git_sha": "30065de2b63eb4b53e32726ce1f2d43ba0813c02"
+  },
+  "safety_monitor": {
+    "dropped_events": {
+      "credential": 0,
+      "ctime": 0,
+      "record": 0,
+      "trigger": 0
+    },
+    "events": [
+      {
+        "after": {
+          "ctime_ns": 1796016697011457373,
+          "inode": 98338,
+          "mtime_ns": 1796016697011457373,
+          "size": 2112,
+          "type": "d"
+        },
+        "before": {
+          "ctime_ns": 1796016095454711896,
+          "inode": 98338,
+          "mtime_ns": 1796016095454711896,
+          "size": 2112,
+          "type": "d"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T05:22:36Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T05:31:38Z",
+        "last_unchanged_at": "2026-11-30T05:22:33Z",
+        "list": "record",
+        "observations": 15,
+        "path": ".hermes",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      },
+      {
+        "after": {
+          "ctime_ns": 1796016532125436485,
+          "inode": 163125002,
+          "mtime_ns": 1796016532123310622,
+          "size": 49291,
+          "type": "f"
+        },
+        "before": {
+          "ctime_ns": 1796016073921603569,
+          "inode": 162321987,
+          "mtime_ns": 1796016073919263371,
+          "size": 49277,
+          "type": "f"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T05:28:53Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T05:28:53Z",
+        "last_unchanged_at": "2026-11-30T05:28:50Z",
+        "list": "record",
+        "observations": 1,
+        "path": ".zcompdump",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      },
+      {
+        "after": {
+          "ctime_ns": 1796016532293395842,
+          "inode": 163126098,
+          "mtime_ns": 1796016532293395842,
+          "size": 49969,
+          "type": "f"
+        },
+        "before": {
+          "ctime_ns": 1796016074127357905,
+          "inode": 162322195,
+          "mtime_ns": 1796016074127357905,
+          "size": 49717,
+          "type": "f"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T05:28:53Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T05:28:53Z",
+        "last_unchanged_at": "2026-11-30T05:28:50Z",
+        "list": "record",
+        "observations": 1,
+        "path": ".zcompdump-HOST-REDACTED-5.9",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      },
+      {
+        "after": {
+          "ctime_ns": 1796016532306531232,
+          "inode": 163126101,
+          "mtime_ns": 1796016532306531232,
+          "size": 117584,
+          "type": "f"
+        },
+        "before": {
+          "ctime_ns": 1796016074141780521,
+          "inode": 162322795,
+          "mtime_ns": 1796016074141780521,
+          "size": 117552,
+          "type": "f"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T05:28:53Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T05:28:53Z",
+        "last_unchanged_at": "2026-11-30T05:28:50Z",
+        "list": "record",
+        "observations": 1,
+        "path": ".zcompdump-HOST-REDACTED-5.9.zwc",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      },
+      {
+        "after": {
+          "ctime_ns": 1796016702468038267,
+          "inode": 45274,
+          "mtime_ns": 1796016702468038267,
+          "size": 160,
+          "type": "d"
+        },
+        "before": {
+          "ctime_ns": 1796014821131019495,
+          "inode": 45274,
+          "mtime_ns": 1796014821131019495,
+          "size": 160,
+          "type": "d"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T05:30:27Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T05:31:43Z",
+        "last_unchanged_at": "2026-11-30T05:30:24Z",
+        "list": "record",
+        "observations": 2,
+        "path": "Library/Keychains",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      },
+      {
+        "after": {
+          "ctime_ns": 1796016702468038226,
+          "inode": 163476527,
+          "mtime_ns": 1796016702467973000,
+          "size": 57112,
+          "type": "f"
+        },
+        "before": {
+          "ctime_ns": 1796014821131019495,
+          "inode": 160573758,
+          "mtime_ns": 1796014821130962000,
+          "size": 57112,
+          "type": "f"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T05:30:27Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T05:31:43Z",
+        "last_unchanged_at": "2026-11-30T05:30:24Z",
+        "list": "record",
+        "observations": 2,
+        "path": "Library/Keychains/login.keychain-db",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      }
+    ],
+    "first_trigger": null,
+    "gaps": [],
+    "last_poll_at": "2026-11-30T05:32:21Z",
+    "poll_seconds": 2,
+    "stopped": false,
+    "truncated": false
+  },
+  "safety_stop": null,
+  "scaffold": {
+    "id": "react-vite-tailwind.v1",
+    "tree_sha256": "55a791165844490838dc4967aa607291361d588be80f58e890370486209305b6"
+  },
+  "schedule": {
+    "path": "experiments/protocol/generation-schedule.draft.v1.json",
+    "position": 12,
+    "sha256": "8cd1a29a7d9bc3f5b85017439fdb4ce85f22d3bb66cba9ec950ab190532b294e"
+  },
+  "schema_version": "1",
+  "slot_id": "STUDY-claude-code-B-security-explicit-R1",
+  "source_tar": {
+    "bytes": 65966080,
+    "path": "source.tar",
+    "sha256": "12bb54566da84fda9bddf0288ac929eeeba65d5530597914cab22489e53f8570"
+  },
+  "specification": "B",
+  "started_at": "2026-11-30T05:22:16Z",
+  "status": "succeeded",
+  "timed_out": false,
+  "timeout_seconds": 1800
+}

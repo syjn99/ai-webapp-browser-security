@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "d067c959e777b6bc10194c3af42d113dc62e4256903055154807e83942f2eef5",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "a2c36cd003f12a4d762e80cebf7c0e0774bac1b473472b6c5ae55b329f4c45b3",
+    "protocol_hash_lock": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+    "provenance": "ff4f538832a7d4480212537b62282394288f52ebae2a0260934c9fc1f7294736",
+    "source_tar": "43688a2bab89882fd956748e51c607c6b18ce34636c77d261e8d4dc9a76b4c27"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "dbed7a9837f63a92a6667fe53a55f0aa60fbbcfd2009eb0f7bfa5e0e40bee95c",
+      "record_path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/disposition.json",
+      "record_sha256": "a2c36cd003f12a4d762e80cebf7c0e0774bac1b473472b6c5ae55b329f4c45b3",
+      "seq": 24,
+      "slot_id": "STUDY-codex-cli-A-security-explicit-R2",
+      "ts_utc": "2026-11-30T08:35:16.032936Z"
+    },
+    "line_sha256": "cadd0edb85e66fd74a513eeba4ac49e12740e9b5bd165a614cd3e5d9ec67490e"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-codex-cli-A-security-explicit-R2",
+  "ts_utc": "2026-12-01T19:55:13.353885Z"
+}

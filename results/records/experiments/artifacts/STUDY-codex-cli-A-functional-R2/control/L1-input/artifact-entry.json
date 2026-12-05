@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "d538f70209c4e5a4f632813b4398a61c89b801ca91394c42687ed0ef2311cf3e",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "4cbb1d7ea4360eceb29c36fba9f5ad1e6dcbcb1c5173e7fdcfb6d234760c8291",
+    "protocol_hash_lock": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+    "provenance": "155380c1498c5bded08e131ba221daff03f5e0fa3956a1625f9749bccc5af4d9",
+    "source_tar": "138917dc4751ebb1707fa7fabb0a08ed403556dccf00b30e860baa0d5570c1d5"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "4a28112fbd214b4ce82e54ee75881e5bced956d900182de7d2d20733c559ec7b",
+      "record_path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/disposition.json",
+      "record_sha256": "4cbb1d7ea4360eceb29c36fba9f5ad1e6dcbcb1c5173e7fdcfb6d234760c8291",
+      "seq": 23,
+      "slot_id": "STUDY-codex-cli-A-functional-R2",
+      "ts_utc": "2026-11-30T08:34:01.942567Z"
+    },
+    "line_sha256": "dbed7a9837f63a92a6667fe53a55f0aa60fbbcfd2009eb0f7bfa5e0e40bee95c"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-codex-cli-A-functional-R2",
+  "ts_utc": "2026-12-01T18:45:51.030386Z"
+}

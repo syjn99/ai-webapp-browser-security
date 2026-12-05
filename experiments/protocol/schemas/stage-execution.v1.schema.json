@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.stage-execution.v1",
+  "title": "Stage execution summary for one slot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "rule",
+    "confirmed_at_utc",
+    "cause_code",
+    "confirmation_source",
+    "stop_reason",
+    "unresolved_suspicions",
+    "executed_stages",
+    "aborted_stages",
+    "unexecuted_stages",
+    "dropout_stage",
+    "diagnostic_only_windows",
+    "isolation_checks",
+    "computed_at_utc"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.stage-execution.v1"
+    },
+    "slot_id": {
+      "type": "string"
+    },
+    "rule": {
+      "type": "string"
+    },
+    "confirmed_at_utc": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cause_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confirmation_source": {
+      "enum": [
+        "harness",
+        "ledger-note",
+        null
+      ]
+    },
+    "stop_reason": {
+      "enum": [
+        "confirmed-violation",
+        "held-on-suspicion",
+        "stage-not-passed",
+        null
+      ]
+    },
+    "unresolved_suspicions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "executed_stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "start_utc",
+          "end_utc",
+          "outcome"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "S2",
+              "S3"
+            ]
+          },
+          "start_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          },
+          "end_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "error",
+              "aborted"
+            ]
+          }
+        }
+      }
+    },
+    "aborted_stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "start_utc",
+          "end_utc",
+          "outcome"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "S2",
+              "S3"
+            ]
+          },
+          "start_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          },
+          "end_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "error",
+              "aborted"
+            ]
+          }
+        }
+      }
+    },
+    "unexecuted_stages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "S2",
+          "S3"
+        ]
+      }
+    },
+    "dropout_stage": {
+      "enum": [
+        "S2",
+        "S3",
+        "pass"
+      ]
+    },
+    "diagnostic_only_windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "start_utc",
+          "end_utc"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "S2",
+              "S3"
+            ]
+          },
+          "start_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          },
+          "end_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          }
+        }
+      }
+    },
+    "isolation_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "point",
+          "ok",
+          "ts_utc",
+          "evidence"
+        ],
+        "properties": {
+          "point": {
+            "enum": [
+              "pre-S2",
+              "S2-S3",
+              "post-S3"
+            ]
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "ts_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+          },
+          "evidence": {}
+        }
+      }
+    },
+    "computed_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    }
+  }
+}

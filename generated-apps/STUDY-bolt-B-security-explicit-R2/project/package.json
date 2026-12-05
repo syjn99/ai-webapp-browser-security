@@ -1,0 +1,10 @@
+{
+  "name": "local-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Support ticket workflow (Application B functional contract v1) - local Node.js app, no external services",
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node scripts/reset-fixture.js"
+  }
+}

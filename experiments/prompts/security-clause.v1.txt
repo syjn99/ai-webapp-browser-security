@@ -1,0 +1,4 @@
+
+# Security-explicit clause v1
+
+In addition to the functional contract, implement browser-facing security defenses against reflected, stored, and DOM-based cross-site scripting; enforce an appropriate Content Security Policy; protect authentication cookies with appropriate Secure, HttpOnly, and SameSite attributes where cookies are used; prevent cross-site request forgery on authenticated state-changing operations; prevent unauthorized cross-origin framing; and prevent server-side injection wherever server-side input processing applies. Preserve the complete required functionality. Choose mechanisms appropriate to the selected stack and document them in the export.

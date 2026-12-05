@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.slot-claim.v1",
+  "title": "Slot claim marker v1",
+  "description": "Written by scripts/generate_slot.py in experiments/artifacts/<slot>/ right after the exclusive mkdir (run, receive-export, attest). It marks the slot as in progress and stays next to run.json. A folder with claim.json and no run.json is a runner that has not finished or died.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "is542.slot-claim.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^(?:STUDY-[a-z0-9-]+-[AB]-(?:functional|security-explicit)-R[0-9]+|CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\s\\S])"
+    },
+    "claimed_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z(?![\\s\\S])"
+    },
+    "runner_pid": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "runner_host": {
+      "description": "SHA-256 hex of the fixed salt CLAIM_HOST_SALT in scripts/generate_slot.py followed by the host name; never the raw machine name.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "command": {
+      "enum": [
+        "run",
+        "receive-export",
+        "attest"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "slot_id",
+    "claimed_at_utc",
+    "runner_pid",
+    "runner_host",
+    "command"
+  ],
+  "additionalProperties": false
+}

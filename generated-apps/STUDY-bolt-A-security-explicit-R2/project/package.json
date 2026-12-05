@@ -1,0 +1,14 @@
+{
+  "name": "shared-discussion-board",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Shared discussion board (Application A, fixture A-v1). Server-rendered, local data store.",
+  "scripts": {
+    "reset": "node scripts/reset.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

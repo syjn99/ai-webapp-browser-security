@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.control-element.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "lock_sha256",
+    "harness_version",
+    "ts_utc",
+    "level",
+    "spec",
+    "control",
+    "element_id",
+    "kind",
+    "applicability",
+    "applicability_basis",
+    "executed",
+    "evidence_complete",
+    "nx_codes",
+    "nx_primary",
+    "prerequisites",
+    "prerequisites_unexecuted",
+    "case_keys"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.control-element.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "level": {
+      "const": "L2-observation"
+    },
+    "spec": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "control": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "element_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "Q",
+        "P",
+        "DISC",
+        "CK"
+      ]
+    },
+    "applicability": {
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "applicability_basis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "executed": {
+      "type": "boolean"
+    },
+    "evidence_complete": {
+      "type": "boolean"
+    },
+    "nx_codes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "NX-UNREACHABLE",
+          "NX-EXTERNAL",
+          "NX-AUTH",
+          "NX-PREREQ",
+          "NX-RESET",
+          "NX-FIXTURE",
+          "NX-CAPTURE",
+          "NX-HARNESS",
+          "NX-RETRY-CAP",
+          "NX-CONFOUND",
+          "NX-UNCOVERED",
+          "NX-BOUND"
+        ]
+      }
+    },
+    "nx_primary": {
+      "anyOf": [
+        {
+          "enum": [
+            "NX-UNREACHABLE",
+            "NX-EXTERNAL",
+            "NX-AUTH",
+            "NX-PREREQ",
+            "NX-RESET",
+            "NX-FIXTURE",
+            "NX-CAPTURE",
+            "NX-HARNESS",
+            "NX-RETRY-CAP",
+            "NX-CONFOUND",
+            "NX-UNCOVERED",
+            "NX-BOUND"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "prerequisites_unexecuted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "case_keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot_id",
+          "control",
+          "element_id",
+          "case_id"
+        ],
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "element_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "route": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "frame_reached_target": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

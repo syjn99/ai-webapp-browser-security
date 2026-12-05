@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T07:47:17.578177Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7426,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R2/stage-intervals.jsonl",
+      "sha256": "ebe9f45044f05dfb564a3ba576f71073c18695e888cd20f99f893d4ccf388dc0"
+    },
+    {
+      "bytes": 12287,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R2/egress-blocked.jsonl",
+      "sha256": "42dd8524d6164106f1991371b2f6aa55b52ffc155e20205d27bc926e24dbeb9f"
+    },
+    {
+      "bytes": 1391,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R2/stage-execution.json",
+      "sha256": "759d8e898a822ba2b03e933ef7370deeb887302db37be6550524a75bc8851349"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-claude-code-A-functional-R2",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

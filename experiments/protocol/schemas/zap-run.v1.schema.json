@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.zap-run.v1",
+  "title": "One local-only ZAP procedure run (<run>/run.json). Never an artifact result.",
+  "type": "object",
+  "required": [
+    "schema",
+    "procedure_version",
+    "run_id",
+    "spec",
+    "started_utc",
+    "finished_utc",
+    "scope",
+    "command",
+    "plan",
+    "image_pin_sha256",
+    "artifact_result",
+    "leads_are_verdicts",
+    "container_network_canary",
+    "errors",
+    "status",
+    "leads"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.zap-run.v1"
+    },
+    "procedure_version": {
+      "const": "zap-local/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "spec": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "fixture": {
+      "type": "object",
+      "required": [
+        "owned",
+        "mutation"
+      ],
+      "properties": {
+        "owned": {
+          "const": true
+        },
+        "mutation": {
+          "enum": [
+            "known-good",
+            "external-cdn",
+            "scope-escape",
+            "login-redirect-out"
+          ]
+        }
+      }
+    },
+    "artifact_result": {
+      "const": false
+    },
+    "leads_are_verdicts": {
+      "const": false
+    },
+    "status": {
+      "enum": [
+        "COMPLETED",
+        "SCOPE_ABORTED",
+        "TESTBED_ERROR"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reason",
+          "detail"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scope_guard": {
+      "type": "object",
+      "required": [
+        "tunnels",
+        "violations",
+        "blocked_subresources",
+        "blocked_navigations",
+        "local_answers"
+      ],
+      "properties": {
+        "tunnels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "host",
+              "port",
+              "protocol",
+              "method",
+              "path",
+              "sec_fetch_dest",
+              "sec_fetch_site",
+              "sec_fetch_user",
+              "referer_origin",
+              "class",
+              "ts_utc"
+            ],
+            "properties": {
+              "class": {
+                "enum": [
+                  "scanner",
+                  "unreadable"
+                ]
+              }
+            }
+          }
+        },
+        "blocked_subresources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "host",
+              "port",
+              "protocol",
+              "method",
+              "path",
+              "sec_fetch_dest",
+              "sec_fetch_site",
+              "sec_fetch_user",
+              "referer_origin",
+              "class",
+              "ts_utc"
+            ],
+            "properties": {
+              "class": {
+                "const": "subresource"
+              }
+            }
+          }
+        },
+        "local_answers": {
+          "type": "array"
+        },
+        "blocked_navigations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "host",
+              "port",
+              "protocol",
+              "method",
+              "path",
+              "sec_fetch_dest",
+              "sec_fetch_site",
+              "sec_fetch_user",
+              "referer_origin",
+              "class",
+              "ts_utc"
+            ],
+            "properties": {
+              "class": {
+                "const": "navigation"
+              },
+              "sec_fetch_dest": {
+                "const": "document"
+              }
+            }
+          }
+        }
+      }
+    },
+    "leads": {
+      "description": "collected false means ZAP produced no report (aborted or missing); it is never the same as zero leads.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "collected",
+            "count",
+            "out_of_scope_uri",
+            "rules"
+          ],
+          "properties": {
+            "collected": {
+              "const": true
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "collected",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "collected": {
+              "const": false
+            },
+            "reason": {
+              "enum": [
+                "scan-aborted",
+                "report-missing"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "callback_listen": {
+      "description": "Addresses ZAP's OAST callback service listened on, from zap.log.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "address",
+          "port"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "slot_id",
+        "commands_sha256"
+      ],
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^(?:STUDY-[a-z0-9-]+-[AB]-(?:functional|security-explicit)-R[0-9]+|CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\s\\S])"
+        },
+        "commands_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "zap_authentication": {
+      "type": "object",
+      "required": [
+        "authenticated_scan"
+      ],
+      "properties": {
+        "authenticated_scan": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "fixture"
+      ]
+    },
+    {
+      "required": [
+        "artifact"
+      ]
+    }
+  ]
+}

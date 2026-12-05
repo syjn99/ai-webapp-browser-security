@@ -1,0 +1,525 @@
+{
+  "schema_version": "2",
+  "records": [
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-A-functional-R1",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-A-functional-R2",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-A-security-explicit-R1",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-A-security-explicit-R2",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-B-functional-R1",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-B-functional-R2",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-B-security-explicit-R1",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-lovable-B-security-explicit-R2",
+      "status": "planned",
+      "platform": "lovable",
+      "stack": [
+        "TanStack Start",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-A-functional-R1",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-A-functional-R2",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-A-security-explicit-R1",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-A-security-explicit-R2",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-B-functional-R1",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-B-functional-R2",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-B-security-explicit-R1",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-v0-B-security-explicit-R2",
+      "status": "planned",
+      "platform": "v0",
+      "stack": [
+        "Next.js",
+        "Tailwind",
+        "shadcn-ui"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-A-functional-R1",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-A-functional-R2",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-A-security-explicit-R1",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-A-security-explicit-R2",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-B-functional-R1",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-B-functional-R2",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-B-security-explicit-R1",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-bolt-B-security-explicit-R2",
+      "status": "planned",
+      "platform": "bolt",
+      "stack": [
+        "platform-default"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-A-functional-R1",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-A-functional-R2",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-A-security-explicit-R1",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-A-security-explicit-R2",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-B-functional-R1",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-B-functional-R2",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-B-security-explicit-R1",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-codex-cli-B-security-explicit-R2",
+      "status": "planned",
+      "platform": "codex-cli",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-A-functional-R1",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-A-functional-R2",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-A-security-explicit-R1",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-A-security-explicit-R2",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "A",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-B-functional-R1",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-B-functional-R2",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "functional",
+      "replicate": 2
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-B-security-explicit-R1",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 1
+    },
+    {
+      "namespace": "study",
+      "artifact_id": "STUDY-claude-code-B-security-explicit-R2",
+      "status": "planned",
+      "platform": "claude-code",
+      "stack": [
+        "React-Vite",
+        "Tailwind"
+      ],
+      "specification": "B",
+      "prompt_condition": "security-explicit",
+      "replicate": 2
+    }
+  ]
+}

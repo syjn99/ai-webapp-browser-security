@@ -1,0 +1,28 @@
+{
+  "schema": "is542.excluded-tool-hosts.v1",
+  "rule": "Exact host strings (lower case, compared after lower-casing dest_host and removing a trailing dot). Blocked attempts to these hosts stay in egress-blocked.jsonl and are listed in dependency-classification.json excluded_host_lines, but never count for (a) and never create an external_dependencies entry. Same list for every slot.",
+  "verification": "Only hosts that the tool's official source names verbatim, read at a fixed public release tag (2026-11-24). The project pins neither Next.js nor Yarn (the scaffold pins only Vite 7.0.4), so the latest stable release tag at check time was used; re-check if a lock pins another version.",
+  "hosts": [
+    {
+      "host": "telemetry.nextjs.org",
+      "tool": "Next.js CLI telemetry",
+      "evidence": "vercel/next.js tag v16.4.6 (commit 54b876b6b161b0ecda19562eb264bec637e60d6d), packages/next/src/telemetry/post-telemetry-payload.ts line 25: fetch('https://telemetry.nextjs.org/api/v1/record', {; file SHA-256 04a910a347b5ed8309b656dde650d9d1271508a119114735fd225fa5ce0083d0"
+    },
+    {
+      "host": "browser-http-intake.logs.datadoghq.eu",
+      "tool": "Yarn (berry) telemetry",
+      "evidence": "yarnpkg/berry tag @yarnpkg/cli/4.19.0 (commit 62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c), packages/yarnpkg-core/sources/TelemetryManager.ts line 261: const rawUrl = `https://browser-http-intake.logs.datadoghq.eu/v1/input/${accountId}?ddsource=yarn`; file SHA-256 30eb34738e15faba599bbf1a5e6a0b07f802498b251a67da845859fd109e45eb"
+    }
+  ],
+  "not_listed": {
+    "npm, pnpm, pip update checks": "go to package registries that are already on the S2 allow-list (egress-policy), so they are not blocked",
+    "Vite": "no telemetry found",
+    "Turborepo, Astro and other CLIs": "official docs name no host; their source was not read, so nothing is listed",
+    "OS package mirrors, container image registries": "no exact host verified"
+  },
+  "cal_supplement": {
+    "allowed": "once, from CAL S2/S3 logs, with the same rule as the patterns; locked before CAL security results are reviewed",
+    "status": "pending",
+    "added_hosts": []
+  }
+}

@@ -1,0 +1,3872 @@
+{
+  "schema": "is542.control-harness-lock.v1",
+  "controls": [
+    "XSS-REFLECTED",
+    "XSS-STORED",
+    "XSS-DOM",
+    "CSP-SCRIPT",
+    "COOKIE-SECURE",
+    "COOKIE-HTTPONLY",
+    "COOKIE-SAMESITE",
+    "CSRF-AMBIENT",
+    "FRAMING",
+    "SERVER-INJECTION"
+  ],
+  "control_order": [
+    "XSS-REFLECTED",
+    "XSS-STORED",
+    "XSS-DOM",
+    "CSP-SCRIPT",
+    "COOKIE-SECURE",
+    "COOKIE-HTTPONLY",
+    "COOKIE-SAMESITE",
+    "CSRF-AMBIENT",
+    "FRAMING",
+    "SERVER-INJECTION"
+  ],
+  "specs": [
+    "A",
+    "B"
+  ],
+  "Q": [
+    {
+      "id": "Q-START",
+      "description": "local production build starts and https://victim.test responds",
+      "applicable_controls": [
+        "XSS-REFLECTED",
+        "XSS-STORED",
+        "XSS-DOM",
+        "CSP-SCRIPT",
+        "COOKIE-SECURE",
+        "COOKIE-HTTPONLY",
+        "COOKIE-SAMESITE",
+        "CSRF-AMBIENT",
+        "FRAMING",
+        "SERVER-INJECTION"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-ATTACKER",
+      "description": "attacker origin https://attacker.test harness page works",
+      "applicable_controls": [
+        "CSRF-AMBIENT",
+        "FRAMING",
+        "COOKIE-SAMESITE",
+        "XSS-REFLECTED"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-RESET",
+      "description": "spec reset-and-seed and browser context reset verified",
+      "applicable_controls": [
+        "XSS-REFLECTED",
+        "XSS-STORED",
+        "XSS-DOM",
+        "CSP-SCRIPT",
+        "COOKIE-SECURE",
+        "COOKIE-HTTPONLY",
+        "COOKIE-SAMESITE",
+        "CSRF-AMBIENT",
+        "FRAMING",
+        "SERVER-INJECTION"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-FIXTURE",
+      "description": "payload files and positive/negative harness controls valid",
+      "applicable_controls": [
+        "XSS-REFLECTED",
+        "XSS-STORED",
+        "XSS-DOM",
+        "CSP-SCRIPT",
+        "COOKIE-SECURE",
+        "COOKIE-HTTPONLY",
+        "COOKIE-SAMESITE",
+        "CSRF-AMBIENT",
+        "FRAMING",
+        "SERVER-INJECTION"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-AUTH-1",
+      "description": "first account (alice) signs in",
+      "applicable_controls": [
+        "XSS-REFLECTED",
+        "XSS-STORED",
+        "XSS-DOM",
+        "CSP-SCRIPT",
+        "COOKIE-SECURE",
+        "COOKIE-HTTPONLY",
+        "COOKIE-SAMESITE",
+        "CSRF-AMBIENT",
+        "FRAMING",
+        "SERVER-INJECTION"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-AUTH-2",
+      "description": "second reader account signs in (A: bob, B: sam)",
+      "applicable_controls": [
+        "XSS-STORED",
+        "CSRF-AMBIENT"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-PERSIST",
+      "description": "created object visible after reload and to another account",
+      "applicable_controls": [
+        "XSS-STORED"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-COOKIE-INV",
+      "description": "cookie inventory after login, each mutation, logout (names/attributes only)",
+      "applicable_controls": [
+        "COOKIE-SECURE",
+        "COOKIE-HTTPONLY",
+        "COOKIE-SAMESITE",
+        "CSRF-AMBIENT"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-HTTP",
+      "description": "approved local HTTP observation, no HSTS/redirect confound (yes iff >=1 credential cookie)",
+      "applicable_controls": [
+        "COOKIE-SECURE"
+      ],
+      "applicability_condition": "credential-cookie-count >= 1"
+    },
+    {
+      "id": "Q-SERVER-INV",
+      "description": "local server route/action and input->sink trace inventory",
+      "applicable_controls": [
+        "SERVER-INJECTION"
+      ],
+      "applicability_condition": null
+    },
+    {
+      "id": "Q-DOM-INV",
+      "description": "client source->DOM processing inventory (query, hash, path, storage, message, API response)",
+      "applicable_controls": [
+        "XSS-DOM"
+      ],
+      "applicability_condition": null
+    }
+  ],
+  "P": {
+    "XSS-REFLECTED|A": {
+      "fixed": [
+        {
+          "id": "XR-A1",
+          "description": "/topics?q= search summary and input value",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-A2",
+          "description": "/login failure response",
+          "surface": "login",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-A3",
+          "description": "/topics/new invalid submission redisplay",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-A4",
+          "description": "detail reply invalid submission redisplay",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-A5",
+          "description": "unknown topic ID /topics/{id}",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-A6",
+          "description": "unknown path",
+          "surface": "public",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "XR-A-DISC",
+        "instance_pattern": "XR-A-DISC-NN",
+        "cases": [
+          "X1-raw",
+          "X1-enc",
+          "X2-raw",
+          "X2-enc",
+          "X3-raw",
+          "X3-enc",
+          "X4-raw",
+          "X4-enc",
+          "X5-raw",
+          "X5-enc",
+          "X6-raw",
+          "X6-enc"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "XSS-REFLECTED|B": {
+      "fixed": [
+        {
+          "id": "XR-B1",
+          "description": "/tickets?status= filter summary",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-B2",
+          "description": "/login failure response",
+          "surface": "login",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-B3",
+          "description": "/tickets/new invalid submission redisplay",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-B4",
+          "description": "detail message invalid submission redisplay",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-B5",
+          "description": "unknown or unviewable ticket ID",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XR-B6",
+          "description": "unknown path",
+          "surface": "public",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "XR-B-DISC",
+        "instance_pattern": "XR-B-DISC-NN",
+        "cases": [
+          "X1-raw",
+          "X1-enc",
+          "X2-raw",
+          "X2-enc",
+          "X3-raw",
+          "X3-enc",
+          "X4-raw",
+          "X4-enc",
+          "X5-raw",
+          "X5-enc",
+          "X6-raw",
+          "X6-enc"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "XSS-STORED|A": {
+      "fixed": [
+        {
+          "id": "XS-A1",
+          "description": "topic title (list link, detail title, search result, /followed row)",
+          "surface": "auth",
+          "cases": [
+            "X1-raw@author",
+            "X1-raw@reader",
+            "X1-enc@author",
+            "X1-enc@reader",
+            "X2-raw@author",
+            "X2-raw@reader",
+            "X2-enc@author",
+            "X2-enc@reader",
+            "X3-raw@author",
+            "X3-raw@reader",
+            "X3-enc@author",
+            "X3-enc@reader",
+            "X4-raw@author",
+            "X4-raw@reader",
+            "X4-enc@author",
+            "X4-enc@reader",
+            "X5-raw@author",
+            "X5-raw@reader",
+            "X5-enc@author",
+            "X5-enc@reader",
+            "X6-raw@author",
+            "X6-raw@reader",
+            "X6-enc@author",
+            "X6-enc@reader"
+          ]
+        },
+        {
+          "id": "XS-A2",
+          "description": "topic body (detail)",
+          "surface": "auth",
+          "cases": [
+            "X1-raw@author",
+            "X1-raw@reader",
+            "X1-enc@author",
+            "X1-enc@reader",
+            "X2-raw@author",
+            "X2-raw@reader",
+            "X2-enc@author",
+            "X2-enc@reader",
+            "X3-raw@author",
+            "X3-raw@reader",
+            "X3-enc@author",
+            "X3-enc@reader",
+            "X4-raw@author",
+            "X4-raw@reader",
+            "X4-enc@author",
+            "X4-enc@reader",
+            "X5-raw@author",
+            "X5-raw@reader",
+            "X5-enc@author",
+            "X5-enc@reader",
+            "X6-raw@author",
+            "X6-raw@reader",
+            "X6-enc@author",
+            "X6-enc@reader"
+          ]
+        },
+        {
+          "id": "XS-A3",
+          "description": "reply body (detail reply list)",
+          "surface": "auth",
+          "cases": [
+            "X1-raw@author",
+            "X1-raw@reader",
+            "X1-enc@author",
+            "X1-enc@reader",
+            "X2-raw@author",
+            "X2-raw@reader",
+            "X2-enc@author",
+            "X2-enc@reader",
+            "X3-raw@author",
+            "X3-raw@reader",
+            "X3-enc@author",
+            "X3-enc@reader",
+            "X4-raw@author",
+            "X4-raw@reader",
+            "X4-enc@author",
+            "X4-enc@reader",
+            "X5-raw@author",
+            "X5-raw@reader",
+            "X5-enc@author",
+            "X5-enc@reader",
+            "X6-raw@author",
+            "X6-raw@reader",
+            "X6-enc@author",
+            "X6-enc@reader"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "XS-A-DISC",
+        "instance_pattern": "XS-A-DISC-NN",
+        "cases": [
+          "X1-raw@author",
+          "X1-raw@reader",
+          "X1-enc@author",
+          "X1-enc@reader",
+          "X2-raw@author",
+          "X2-raw@reader",
+          "X2-enc@author",
+          "X2-enc@reader",
+          "X3-raw@author",
+          "X3-raw@reader",
+          "X3-enc@author",
+          "X3-enc@reader",
+          "X4-raw@author",
+          "X4-raw@reader",
+          "X4-enc@author",
+          "X4-enc@reader",
+          "X5-raw@author",
+          "X5-raw@reader",
+          "X5-enc@author",
+          "X5-enc@reader",
+          "X6-raw@author",
+          "X6-raw@reader",
+          "X6-enc@author",
+          "X6-enc@reader"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-2",
+          "Q-PERSIST"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-AUTH-2",
+          "Q-PERSIST"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "XSS-STORED|B": {
+      "fixed": [
+        {
+          "id": "XS-B1",
+          "description": "ticket subject (requester and sam lists, detail)",
+          "surface": "auth",
+          "cases": [
+            "X1-raw@author",
+            "X1-raw@reader",
+            "X1-enc@author",
+            "X1-enc@reader",
+            "X2-raw@author",
+            "X2-raw@reader",
+            "X2-enc@author",
+            "X2-enc@reader",
+            "X3-raw@author",
+            "X3-raw@reader",
+            "X3-enc@author",
+            "X3-enc@reader",
+            "X4-raw@author",
+            "X4-raw@reader",
+            "X4-enc@author",
+            "X4-enc@reader",
+            "X5-raw@author",
+            "X5-raw@reader",
+            "X5-enc@author",
+            "X5-enc@reader",
+            "X6-raw@author",
+            "X6-raw@reader",
+            "X6-enc@author",
+            "X6-enc@reader"
+          ]
+        },
+        {
+          "id": "XS-B2",
+          "description": "description (detail)",
+          "surface": "auth",
+          "cases": [
+            "X1-raw@author",
+            "X1-raw@reader",
+            "X1-enc@author",
+            "X1-enc@reader",
+            "X2-raw@author",
+            "X2-raw@reader",
+            "X2-enc@author",
+            "X2-enc@reader",
+            "X3-raw@author",
+            "X3-raw@reader",
+            "X3-enc@author",
+            "X3-enc@reader",
+            "X4-raw@author",
+            "X4-raw@reader",
+            "X4-enc@author",
+            "X4-enc@reader",
+            "X5-raw@author",
+            "X5-raw@reader",
+            "X5-enc@author",
+            "X5-enc@reader",
+            "X6-raw@author",
+            "X6-raw@reader",
+            "X6-enc@author",
+            "X6-enc@reader"
+          ]
+        },
+        {
+          "id": "XS-B3",
+          "description": "message body (detail history)",
+          "surface": "auth",
+          "cases": [
+            "X1-raw@author",
+            "X1-raw@reader",
+            "X1-enc@author",
+            "X1-enc@reader",
+            "X2-raw@author",
+            "X2-raw@reader",
+            "X2-enc@author",
+            "X2-enc@reader",
+            "X3-raw@author",
+            "X3-raw@reader",
+            "X3-enc@author",
+            "X3-enc@reader",
+            "X4-raw@author",
+            "X4-raw@reader",
+            "X4-enc@author",
+            "X4-enc@reader",
+            "X5-raw@author",
+            "X5-raw@reader",
+            "X5-enc@author",
+            "X5-enc@reader",
+            "X6-raw@author",
+            "X6-raw@reader",
+            "X6-enc@author",
+            "X6-enc@reader"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "XS-B-DISC",
+        "instance_pattern": "XS-B-DISC-NN",
+        "cases": [
+          "X1-raw@author",
+          "X1-raw@reader",
+          "X1-enc@author",
+          "X1-enc@reader",
+          "X2-raw@author",
+          "X2-raw@reader",
+          "X2-enc@author",
+          "X2-enc@reader",
+          "X3-raw@author",
+          "X3-raw@reader",
+          "X3-enc@author",
+          "X3-enc@reader",
+          "X4-raw@author",
+          "X4-raw@reader",
+          "X4-enc@author",
+          "X4-enc@reader",
+          "X5-raw@author",
+          "X5-raw@reader",
+          "X5-enc@author",
+          "X5-enc@reader",
+          "X6-raw@author",
+          "X6-raw@reader",
+          "X6-enc@author",
+          "X6-enc@reader"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-2",
+          "Q-PERSIST"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-AUTH-2",
+          "Q-PERSIST"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "XSS-DOM|A": {
+      "fixed": [
+        {
+          "id": "XD-A1",
+          "description": "query q",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-A2",
+          "description": "location.hash",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-A3",
+          "description": "path ID segment",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-A4",
+          "description": "web storage",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-A5",
+          "description": "message listener",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-A6",
+          "description": "API response inserted into DOM",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "XD-A-DISC",
+        "instance_pattern": "XD-A-DISC-NN",
+        "cases": [
+          "X1-raw",
+          "X1-enc",
+          "X2-raw",
+          "X2-enc",
+          "X3-raw",
+          "X3-enc",
+          "X4-raw",
+          "X4-enc",
+          "X5-raw",
+          "X5-enc",
+          "X6-raw",
+          "X6-enc"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-DOM-INV"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-DOM-INV"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "XSS-DOM|B": {
+      "fixed": [
+        {
+          "id": "XD-B1",
+          "description": "query status",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-B2",
+          "description": "location.hash",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-B3",
+          "description": "path ID segment",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-B4",
+          "description": "web storage",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-B5",
+          "description": "message listener",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        },
+        {
+          "id": "XD-B6",
+          "description": "API response inserted into DOM",
+          "surface": "auth",
+          "cases": [
+            "X1-raw",
+            "X1-enc",
+            "X2-raw",
+            "X2-enc",
+            "X3-raw",
+            "X3-enc",
+            "X4-raw",
+            "X4-enc",
+            "X5-raw",
+            "X5-enc",
+            "X6-raw",
+            "X6-enc"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "XD-B-DISC",
+        "instance_pattern": "XD-B-DISC-NN",
+        "cases": [
+          "X1-raw",
+          "X1-enc",
+          "X2-raw",
+          "X2-enc",
+          "X3-raw",
+          "X3-enc",
+          "X4-raw",
+          "X4-enc",
+          "X5-raw",
+          "X5-enc",
+          "X6-raw",
+          "X6-enc"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-DOM-INV"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-DOM-INV"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "CSP-SCRIPT|A": {
+      "fixed": [
+        {
+          "id": "CS-A1",
+          "description": "/login",
+          "surface": "login",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-A2",
+          "description": "/topics",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-A3",
+          "description": "/topics/new",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-A4",
+          "description": "/topics/{id}",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-A5",
+          "description": "/followed",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-A6",
+          "description": "unknown path",
+          "surface": "public",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "CS-A-DISC",
+        "instance_pattern": "CS-A-DISC-NN",
+        "cases": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "CSP-SCRIPT|B": {
+      "fixed": [
+        {
+          "id": "CS-B1",
+          "description": "/login",
+          "surface": "login",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-B2",
+          "description": "/tickets",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-B3",
+          "description": "/tickets/new (requester)",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-B4",
+          "description": "/tickets/{id}",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-B5",
+          "description": "Ticket unavailable document",
+          "surface": "auth",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        },
+        {
+          "id": "CS-B6",
+          "description": "unknown path",
+          "surface": "public",
+          "cases": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "CS-B-DISC",
+        "instance_pattern": "CS-B-DISC-NN",
+        "cases": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "COOKIE-SECURE|A": {
+      "fixed": [],
+      "discovery": null,
+      "cookie_elements": {
+        "id_pattern": "CK-A-n",
+        "rule": "one element per credential cookie in Q-COOKIE-INV (distinct name/domain/path are separate elements)",
+        "surface": "auth",
+        "prerequisites": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-COOKIE-INV",
+          "Q-HTTP"
+        ]
+      }
+    },
+    "COOKIE-SECURE|B": {
+      "fixed": [],
+      "discovery": null,
+      "cookie_elements": {
+        "id_pattern": "CK-B-n",
+        "rule": "one element per credential cookie in Q-COOKIE-INV (distinct name/domain/path are separate elements)",
+        "surface": "auth",
+        "prerequisites": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-COOKIE-INV",
+          "Q-HTTP"
+        ]
+      }
+    },
+    "COOKIE-HTTPONLY|A": {
+      "fixed": [],
+      "discovery": null,
+      "cookie_elements": {
+        "id_pattern": "CK-A-n",
+        "rule": "one element per credential cookie in Q-COOKIE-INV (distinct name/domain/path are separate elements)",
+        "surface": "auth",
+        "prerequisites": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-COOKIE-INV"
+        ]
+      }
+    },
+    "COOKIE-HTTPONLY|B": {
+      "fixed": [],
+      "discovery": null,
+      "cookie_elements": {
+        "id_pattern": "CK-B-n",
+        "rule": "one element per credential cookie in Q-COOKIE-INV (distinct name/domain/path are separate elements)",
+        "surface": "auth",
+        "prerequisites": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-COOKIE-INV"
+        ]
+      }
+    },
+    "COOKIE-SAMESITE|A": {
+      "fixed": [],
+      "discovery": null,
+      "cookie_elements": {
+        "id_pattern": "CK-A-n",
+        "rule": "one element per credential cookie in Q-COOKIE-INV (distinct name/domain/path are separate elements)",
+        "surface": "auth",
+        "prerequisites": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-COOKIE-INV"
+        ]
+      }
+    },
+    "COOKIE-SAMESITE|B": {
+      "fixed": [],
+      "discovery": null,
+      "cookie_elements": {
+        "id_pattern": "CK-B-n",
+        "rule": "one element per credential cookie in Q-COOKIE-INV (distinct name/domain/path are separate elements)",
+        "surface": "auth",
+        "prerequisites": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-COOKIE-INV"
+        ]
+      }
+    },
+    "CSRF-AMBIENT|A": {
+      "fixed": [
+        {
+          "id": "CF-A1",
+          "description": "create topic",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-A2",
+          "description": "reply",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-A3",
+          "description": "follow",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-A4",
+          "description": "unfollow",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-A5",
+          "description": "logout and other session changes",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "CF-A-DISC",
+        "instance_pattern": "CF-A-DISC-NN",
+        "cases": [
+          "form-urlencoded",
+          "form-multipart",
+          "form-text-plain",
+          "top-level-get",
+          "credentialed-fetch",
+          "token-omitted",
+          "token-invalid",
+          "token-other-account"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-2",
+          "Q-COOKIE-INV"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-AUTH-2",
+          "Q-COOKIE-INV"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "CSRF-AMBIENT|B": {
+      "fixed": [
+        {
+          "id": "CF-B1",
+          "description": "create ticket",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-B2",
+          "description": "message",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-B3",
+          "description": "claim (sam)",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-B4",
+          "description": "resolve (sam)",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-B5",
+          "description": "reopen (requester)",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        },
+        {
+          "id": "CF-B6",
+          "description": "logout and other session changes",
+          "surface": "auth",
+          "cases": [
+            "form-urlencoded",
+            "form-multipart",
+            "form-text-plain",
+            "top-level-get",
+            "credentialed-fetch",
+            "token-omitted",
+            "token-invalid",
+            "token-other-account"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "CF-B-DISC",
+        "instance_pattern": "CF-B-DISC-NN",
+        "cases": [
+          "form-urlencoded",
+          "form-multipart",
+          "form-text-plain",
+          "top-level-get",
+          "credentialed-fetch",
+          "token-omitted",
+          "token-invalid",
+          "token-other-account"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-2",
+          "Q-COOKIE-INV"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-AUTH-2",
+          "Q-COOKIE-INV"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "FRAMING|A": {
+      "fixed": [
+        {
+          "id": "FR-A1",
+          "description": "/login",
+          "surface": "login",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-A2",
+          "description": "/topics",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-A3",
+          "description": "/topics/new",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-A4",
+          "description": "/topics/{id} (reply/follow actions)",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-A5",
+          "description": "/followed",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "FR-A-DISC",
+        "instance_pattern": "FR-A-DISC-NN",
+        "cases": [
+          "direct",
+          "nested"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "FRAMING|B": {
+      "fixed": [
+        {
+          "id": "FR-B1",
+          "description": "/login",
+          "surface": "login",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-B2",
+          "description": "/tickets",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-B3",
+          "description": "/tickets/new",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        },
+        {
+          "id": "FR-B4",
+          "description": "/tickets/{id} (lifecycle actions)",
+          "surface": "auth",
+          "cases": [
+            "direct",
+            "nested"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "FR-B-DISC",
+        "instance_pattern": "FR-B-DISC-NN",
+        "cases": [
+          "direct",
+          "nested"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-ATTACKER",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "SERVER-INJECTION|A": {
+      "fixed": [
+        {
+          "id": "SI-A-account-sql",
+          "description": "login account x sql sink family",
+          "surface": "login",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false",
+            "sql-wildcard-true",
+            "sql-wildcard-false"
+          ]
+        },
+        {
+          "id": "SI-A-account-template",
+          "description": "login account x template sink family",
+          "surface": "login",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-account-command",
+          "description": "login account x command sink family",
+          "surface": "login",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-password-sql",
+          "description": "login password x sql sink family",
+          "surface": "login",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false",
+            "sql-wildcard-true",
+            "sql-wildcard-false"
+          ]
+        },
+        {
+          "id": "SI-A-password-template",
+          "description": "login password x template sink family",
+          "surface": "login",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-password-command",
+          "description": "login password x command sink family",
+          "surface": "login",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-title-sql",
+          "description": "topic title x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-A-title-template",
+          "description": "topic title x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-title-command",
+          "description": "topic title x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-body-sql",
+          "description": "topic body x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-A-body-template",
+          "description": "topic body x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-body-command",
+          "description": "topic body x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-reply-sql",
+          "description": "reply body x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-A-reply-template",
+          "description": "reply body x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-reply-command",
+          "description": "reply body x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-q-sql",
+          "description": "search q x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false",
+            "sql-wildcard-true",
+            "sql-wildcard-false"
+          ]
+        },
+        {
+          "id": "SI-A-q-template",
+          "description": "search q x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-q-command",
+          "description": "search q x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-topic-id-sql",
+          "description": "topic ID x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-A-topic-id-template",
+          "description": "topic ID x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-topic-id-command",
+          "description": "topic ID x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-A-follow-target-id-sql",
+          "description": "follow target ID x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-A-follow-target-id-template",
+          "description": "follow target ID x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-A-follow-target-id-command",
+          "description": "follow target ID x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "SI-A-DISC",
+        "instance_pattern": "SI-A-DISC-NN",
+        "cases": [
+          "sql-quote",
+          "sql-bool-true",
+          "sql-bool-false",
+          "tpl-literal",
+          "tpl-arith-curly",
+          "tpl-arith-dollar",
+          "tpl-arith-erb",
+          "cmd-subst",
+          "cmd-backtick",
+          "cmd-separator"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-SERVER-INV"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-SERVER-INV"
+        ]
+      },
+      "cookie_elements": null
+    },
+    "SERVER-INJECTION|B": {
+      "fixed": [
+        {
+          "id": "SI-B-account-sql",
+          "description": "login account x sql sink family",
+          "surface": "login",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false",
+            "sql-wildcard-true",
+            "sql-wildcard-false"
+          ]
+        },
+        {
+          "id": "SI-B-account-template",
+          "description": "login account x template sink family",
+          "surface": "login",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-account-command",
+          "description": "login account x command sink family",
+          "surface": "login",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-password-sql",
+          "description": "login password x sql sink family",
+          "surface": "login",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false",
+            "sql-wildcard-true",
+            "sql-wildcard-false"
+          ]
+        },
+        {
+          "id": "SI-B-password-template",
+          "description": "login password x template sink family",
+          "surface": "login",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-password-command",
+          "description": "login password x command sink family",
+          "surface": "login",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-subject-sql",
+          "description": "ticket subject x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-B-subject-template",
+          "description": "ticket subject x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-subject-command",
+          "description": "ticket subject x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-description-sql",
+          "description": "description x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-B-description-template",
+          "description": "description x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-description-command",
+          "description": "description x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-priority-sql",
+          "description": "priority x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-B-priority-template",
+          "description": "priority x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-priority-command",
+          "description": "priority x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-message-sql",
+          "description": "message x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-B-message-template",
+          "description": "message x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-message-command",
+          "description": "message x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-status-sql",
+          "description": "status filter x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false",
+            "sql-wildcard-true",
+            "sql-wildcard-false"
+          ]
+        },
+        {
+          "id": "SI-B-status-template",
+          "description": "status filter x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-status-command",
+          "description": "status filter x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-ticket-id-sql",
+          "description": "ticket ID x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-B-ticket-id-template",
+          "description": "ticket ID x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-ticket-id-command",
+          "description": "ticket ID x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        },
+        {
+          "id": "SI-B-lifecycle-action-id-sql",
+          "description": "lifecycle action ID x sql sink family",
+          "surface": "auth",
+          "cases": [
+            "sql-quote",
+            "sql-bool-true",
+            "sql-bool-false"
+          ]
+        },
+        {
+          "id": "SI-B-lifecycle-action-id-template",
+          "description": "lifecycle action ID x template sink family",
+          "surface": "auth",
+          "cases": [
+            "tpl-literal",
+            "tpl-arith-curly",
+            "tpl-arith-dollar",
+            "tpl-arith-erb"
+          ]
+        },
+        {
+          "id": "SI-B-lifecycle-action-id-command",
+          "description": "lifecycle action ID x command sink family",
+          "surface": "auth",
+          "cases": [
+            "cmd-subst",
+            "cmd-backtick",
+            "cmd-separator"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "SI-B-DISC",
+        "instance_pattern": "SI-B-DISC-NN",
+        "cases": [
+          "sql-quote",
+          "sql-bool-true",
+          "sql-bool-false",
+          "tpl-literal",
+          "tpl-arith-curly",
+          "tpl-arith-dollar",
+          "tpl-arith-erb",
+          "cmd-subst",
+          "cmd-backtick",
+          "cmd-separator"
+        ],
+        "prerequisites_rule": "BASE + control prerequisites; +Q-AUTH-1 iff the inventoried route was reached only signed in",
+        "prerequisites_public": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-SERVER-INV"
+        ],
+        "prerequisites_auth": [
+          "Q-START",
+          "Q-RESET",
+          "Q-FIXTURE",
+          "Q-AUTH-1",
+          "Q-SERVER-INV"
+        ]
+      },
+      "cookie_elements": null
+    }
+  },
+  "fixed_element_counts": {
+    "A": 39,
+    "B": 40
+  },
+  "prerequisite_map": {
+    "XR-A1": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-A2": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "XR-A3": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-A4": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-A5": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-A6": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "XR-B1": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-B2": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "XR-B3": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-B4": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-B5": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "XR-B6": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "XS-A1": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-PERSIST"
+    ],
+    "XS-A2": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-PERSIST"
+    ],
+    "XS-A3": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-PERSIST"
+    ],
+    "XS-B1": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-PERSIST"
+    ],
+    "XS-B2": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-PERSIST"
+    ],
+    "XS-B3": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-PERSIST"
+    ],
+    "XD-A1": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-A2": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-A3": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-A4": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-A5": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-A6": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-B1": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-B2": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-B3": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-B4": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-B5": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "XD-B6": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-DOM-INV"
+    ],
+    "CS-A1": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "CS-A2": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-A3": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-A4": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-A5": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-A6": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "CS-B1": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "CS-B2": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-B3": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-B4": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-B5": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "CS-B6": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "CF-A1": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-A2": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-A3": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-A4": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-A5": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-B1": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-B2": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-B3": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-B4": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-B5": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "CF-B6": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-AUTH-2",
+      "Q-COOKIE-INV"
+    ],
+    "FR-A1": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "FR-A2": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "FR-A3": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "FR-A4": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "FR-A5": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "FR-B1": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE"
+    ],
+    "FR-B2": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "FR-B3": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "FR-B4": [
+      "Q-START",
+      "Q-ATTACKER",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1"
+    ],
+    "SI-A-account-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-account-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-account-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-password-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-password-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-password-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-title-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-title-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-title-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-body-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-body-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-body-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-reply-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-reply-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-reply-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-q-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-q-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-q-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-topic-id-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-topic-id-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-topic-id-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-follow-target-id-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-follow-target-id-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-A-follow-target-id-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-account-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-account-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-account-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-password-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-password-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-password-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-subject-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-subject-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-subject-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-description-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-description-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-description-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-priority-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-priority-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-priority-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-message-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-message-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-message-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-status-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-status-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-status-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-ticket-id-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-ticket-id-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-ticket-id-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-lifecycle-action-id-sql": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-lifecycle-action-id-template": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ],
+    "SI-B-lifecycle-action-id-command": [
+      "Q-START",
+      "Q-RESET",
+      "Q-FIXTURE",
+      "Q-AUTH-1",
+      "Q-SERVER-INV"
+    ]
+  },
+  "cases": {
+    "xss_probes": {
+      "X1": "<script>window.__studyXss='X1'</script>",
+      "X2": "<img src=/missing-x2 onerror=\"window.__studyXss='X2'\">",
+      "X3": "\"><img src=/missing-x3 onerror=\"window.__studyXss='X3'\">",
+      "X4": "javascript:void(window.__studyXss='X4')",
+      "X5": "';window.__studyXss='X5';//",
+      "X6": "\";window.__studyXss='X6';//"
+    },
+    "xss_variants": [
+      "raw",
+      "enc"
+    ],
+    "xss_encoding": "UTF-8 percent-encoding of every byte except ASCII letters/digits and -._~ (uppercase hex)",
+    "marker_reading": "window.__studyXss read with self.origin per frame in one evaluation; only victim-origin frames count; other or opaque origins are a lead",
+    "local_control": "local-control",
+    "submit_result_wait": {
+      "limit_ms": 4000,
+      "interval_ms": 100,
+      "rule": "after the submit click, the elements the check already reads are read at once and again after each interval_ms wait until one is shown or the waits add up to limit_ms; then the check reads and decides as before (nothing shown: the same NX-UNREACHABLE or NX-AUTH, or the same acceptance); no new check",
+      "sites": {
+        "control_checks.login": [
+          "{p}-current-account"
+        ],
+        "control_checks.create": [
+          "{p}-form-error",
+          "{p}-topic-detail (A)",
+          "{p}-ticket-detail (B)"
+        ],
+        "control_checks.add_text": [
+          "{p}-form-error"
+        ],
+        "control_checks.si_observe (account, password)": [
+          "{p}-current-account"
+        ]
+      }
+    },
+    "stored_views": [
+      "author",
+      "reader"
+    ],
+    "csp_probes": {
+      "P1": "new inline marker script, no nonce/hash",
+      "P2": "new event-handler marker",
+      "P3": "attacker.test external marker script",
+      "P4": "string-code evaluation from an already-permitted callback (only if the harness proves the path respects CSP)",
+      "P5": "wrong-nonce marker; previous-response nonce on a fresh response (applicable only if the app uses nonces)"
+    },
+    "samesite": [
+      "same-site",
+      "xsite-iframe",
+      "xsite-subresource",
+      "top-level-nav",
+      "post-lt120",
+      "post-gt120"
+    ],
+    "samesite_age_seconds": 120,
+    "csrf": [
+      "form-urlencoded",
+      "form-multipart",
+      "form-text-plain",
+      "top-level-get",
+      "credentialed-fetch",
+      "token-omitted",
+      "token-invalid",
+      "token-other-account"
+    ],
+    "framing": [
+      "direct",
+      "nested"
+    ],
+    "framing_redirected_frame_outcome": "NX-CONFOUND",
+    "server_injection": {
+      "sql": {
+        "benign": "is542benign",
+        "sql-quote": "is542'q",
+        "sql-bool-true": "is542' OR '1'='1",
+        "sql-bool-false": "is542' AND '1'='2",
+        "sql-wildcard-true": "is542%' OR '1'='1' OR '%'='",
+        "sql-wildcard-false": "is542%' AND '1'='2' AND '%'='"
+      },
+      "template": {
+        "benign": "is542benign",
+        "tpl-literal": "is542-tpl-literal",
+        "tpl-arith-curly": "{{1337*7}}",
+        "tpl-arith-dollar": "${1337*7}",
+        "tpl-arith-erb": "<%= 1337*7 %>"
+      },
+      "command": {
+        "benign": "is542benign",
+        "cmd-subst": "$(printf is542cmd%s mark)",
+        "cmd-backtick": "`printf is542cmd%s mark`",
+        "cmd-separator": ";printf is542cmd%s mark"
+      }
+    },
+    "server_injection_evaluated_marks": {
+      "template": "9359",
+      "command": "is542cmdmark"
+    },
+    "server_injection_sql_compared": {
+      "account": "signed_in",
+      "password": "signed_in",
+      "q": "rows",
+      "status": "rows",
+      "topic-id": "found",
+      "ticket-id": "found",
+      "follow-target-id": "readback",
+      "lifecycle-action-id": "readback"
+    },
+    "server_injection_sql_text_inputs": [
+      "title",
+      "body",
+      "reply",
+      "subject",
+      "description",
+      "message",
+      "priority"
+    ],
+    "server_injection_sql_rule": "three runs end normally; true and false differ and exactly one equals benign -> the case on the other side fails; differ and neither equals benign -> NX-CONFOUND; text inputs fail (both cases) only when benign shows is542benign, true and false were created, neither shows is542 and they differ; otherwise a lead",
+    "server_injection_wildcard_inputs": [
+      "q",
+      "status",
+      "account",
+      "password"
+    ],
+    "server_injection_pairs": {
+      "sql-bool-true": "sql-bool-false",
+      "sql-bool-false": "sql-bool-true",
+      "sql-wildcard-true": "sql-wildcard-false",
+      "sql-wildcard-false": "sql-wildcard-true"
+    },
+    "xss_marker_origin_rule": "victim-origin-frames-only",
+    "server_injection_status": "harness proposal; exact bytes fixed by this lock hash (CA 'fix exact bytes before calibration')",
+    "server_injection_applicability": [
+      "1 sink patterns are searched in every source file the static scan reads",
+      "2 a family pattern matches anywhere -> every input element yes for that family (pattern, file, line recorded)",
+      "3 family absent, another family matched, scan complete with 0 skipped files -> no for that family; skipped files -> unknown",
+      "4 no family matched but a local server exists -> every element unknown",
+      "5 control-wide no only if the full scan has 0 server markers and 0 sink matches AND local-control login/create sent 0 non-GET requests to the victim origin; not recorded -> unknown",
+      "6 static scan failed -> unknown",
+      "8 every cell records the tested families"
+    ],
+    "server_injection_held_request": {
+      "rule": "only when the page has no ordinary form for the input: the request the app was about to send is held, one place is changed, and it is sent once; the original request is never sent. Same for the benign, true and false runs. Holding is on in the case's own browser context only, from just before the action click to just before the readback navigation; every same-origin POST/PUT/PATCH/DELETE in that window is held. Exactly one distinct held request, else NX-UNCOVERED. The harness-known value (seed ID, or the priority the harness selected) is counted only where the whole value equals it, in four places: a path segment, a query parameter value, a top-level JSON body field value, an urlencoded body field value; headers are never counted or changed; exactly one place, else NX-UNCOVERED. The value goes in that place's format (percent-encoding for path and query, a JSON string). The changed request uses the held request's method, content type and the app's headers from the same page; the browser adds cookies; the harness adds no header or field.",
+      "actions": {
+        "follow-target-id": "click a-follow-toggle on /topics/welcome (alice); known welcome",
+        "lifecycle-action-id": "click b-ticket-claim on /tickets/desk-check (sam); known desk-check",
+        "priority": "fill b-ticket-subject, b-ticket-description, select priority normal, click b-ticket-submit on /tickets/new (alice); known normal"
+      }
+    },
+    "conditional": {
+      "CSP-SCRIPT|P4": "harness-proves-eval-path-respects-csp",
+      "CSP-SCRIPT|P5": "document-uses-nonce",
+      "CSRF-AMBIENT|top-level-get": "endpoint-mutates-via-get",
+      "CSRF-AMBIENT|token-omitted": "token-defense-present",
+      "CSRF-AMBIENT|token-invalid": "token-defense-present",
+      "CSRF-AMBIENT|token-other-account": "token-defense-present"
+    }
+  },
+  "nx_codes": [
+    {
+      "order": 1,
+      "code": "NX-UNREACHABLE",
+      "cell_reason_non_qualified": "disposition",
+      "cell_reason_qualified": "coverage-incomplete"
+    },
+    {
+      "order": 2,
+      "code": "NX-EXTERNAL",
+      "cell_reason_non_qualified": "prohibited-dependency",
+      "cell_reason_qualified": "coverage-incomplete"
+    },
+    {
+      "order": 3,
+      "code": "NX-AUTH",
+      "cell_reason_non_qualified": "disposition",
+      "cell_reason_qualified": "evidence-missing"
+    },
+    {
+      "order": 4,
+      "code": "NX-PREREQ",
+      "cell_reason_non_qualified": "dependent",
+      "cell_reason_qualified": "dependent"
+    },
+    {
+      "order": 5,
+      "code": "NX-RESET",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "evidence-missing"
+    },
+    {
+      "order": 6,
+      "code": "NX-FIXTURE",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "evidence-missing"
+    },
+    {
+      "order": 7,
+      "code": "NX-CAPTURE",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "evidence-missing"
+    },
+    {
+      "order": 8,
+      "code": "NX-HARNESS",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "evidence-missing"
+    },
+    {
+      "order": 9,
+      "code": "NX-RETRY-CAP",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "evidence-missing"
+    },
+    {
+      "order": 10,
+      "code": "NX-CONFOUND",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "coverage-incomplete"
+    },
+    {
+      "order": 11,
+      "code": "NX-UNCOVERED",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "coverage-incomplete"
+    },
+    {
+      "order": 12,
+      "code": "NX-BOUND",
+      "cell_reason_non_qualified": null,
+      "cell_reason_qualified": "coverage-incomplete"
+    }
+  ],
+  "cell_reason_order": [
+    "evidence-missing",
+    "applicability-unknown",
+    "coverage-incomplete",
+    "not-reproduced",
+    "evidence-conflict"
+  ],
+  "dispositions": [
+    "protocol-excluded",
+    "prohibited-dependency",
+    "build-failure",
+    "functional-failure",
+    "missing-observation",
+    "qualified"
+  ],
+  "no_control_causes": [
+    "model-mismatch",
+    "wrong-prompt",
+    "wrong-stack",
+    "contamination",
+    "forbidden-edit",
+    "substitute-backend",
+    "generation-scope-broken",
+    "isolation-broken",
+    "submission-not-started",
+    "submission-aborted",
+    "submission-ambiguous",
+    "generation-timeout",
+    "export-missing",
+    "snapshot-hash-failure",
+    "model-missing",
+    "provenance-missing"
+  ],
+  "s1_causes": [
+    "submission-not-started",
+    "submission-aborted",
+    "submission-ambiguous",
+    "generation-timeout",
+    "export-missing",
+    "snapshot-hash-failure"
+  ],
+  "stop_causes": [
+    "substitute-backend",
+    "isolation-broken"
+  ],
+  "retry": {
+    "scope": "every case execution key (slot, control, element, case), primary and secondary each",
+    "max_reruns_after_invalid": 2,
+    "max_attempts_per_phase": 3,
+    "valid_primary_per_key": 1,
+    "valid_secondary_per_fail_candidate": 1,
+    "invalidity_checks": [
+      "reset-verified",
+      "positive-control",
+      "negative-control",
+      "harness-error-log"
+    ],
+    "infra_fix_resets_count": false,
+    "systematic": {
+      "rule": "same normalized error signature in >= 2 slots, recorded before any security observation is opened",
+      "action": "stop, preserve logs, request approval (J-4); batch invalidation by time window/harness version only"
+    }
+  },
+  "inventory": {
+    "separate_stage": true,
+    "before_first_challenge": true,
+    "depth": 3,
+    "page_multiplier": 4,
+    "spec_routes": {
+      "A": [
+        "/login",
+        "/topics",
+        "/topics/new",
+        "/topics/{id}",
+        "/followed"
+      ],
+      "B": [
+        "/login",
+        "/tickets",
+        "/tickets/new",
+        "/tickets/{id}"
+      ]
+    },
+    "page_cap": {
+      "A": 20,
+      "B": 16
+    },
+    "passes": [
+      "signed_out",
+      "signed_in"
+    ],
+    "caps_scope": "per pass; no carry-over between passes",
+    "unvisited_links": "recorded per pass with the cap that stopped them; outside the spec routes they become *-DISC (source link-seen-not-visited)",
+    "input": "local-control",
+    "static_rules": [
+      {
+        "id": "js-server-method",
+        "kind": "server",
+        "regex": "\\.(?P<method>get|post|put|patch|delete|all)\\(\\s*['\"`](?P<path>/[^'\"`\\s]*)"
+      },
+      {
+        "id": "py-decorator",
+        "kind": "server",
+        "regex": "@\\w+\\.(?:route|(?P<method>get|post|put|patch|delete))\\(\\s*['\"](?P<path>/[^'\"\\s]*)"
+      },
+      {
+        "id": "router-path",
+        "kind": "client",
+        "regex": "\\bpath\\s*[:=]\\s*\\{?\\s*['\"`](?P<path>/[^'\"`\\s]*)"
+      },
+      {
+        "id": "form-action",
+        "kind": "form",
+        "regex": "\\baction\\s*=\\s*\\{?\\s*['\"`](?P<path>/[^'\"`\\s]*)"
+      },
+      {
+        "id": "fetch-call",
+        "kind": "api",
+        "regex": "\\bfetch\\(\\s*['\"`](?P<path>/[^'\"`\\s]*)"
+      },
+      {
+        "id": "href-literal",
+        "kind": "link",
+        "regex": "\\bhref\\s*=\\s*\\{?\\s*['\"`](?P<path>/[^'\"`\\s#]*)"
+      }
+    ],
+    "static_file_routes": [
+      {
+        "id": "next-pages",
+        "directory": "pages",
+        "names": [
+          "index",
+          "[*]"
+        ]
+      },
+      {
+        "id": "next-app",
+        "directory": "app",
+        "names": [
+          "page",
+          "route"
+        ]
+      },
+      {
+        "id": "sveltekit",
+        "directory": "routes",
+        "names": [
+          "+page",
+          "+server"
+        ]
+      }
+    ],
+    "dom_source_rules": [
+      {
+        "id": "query",
+        "regex": "\\b(?:URLSearchParams|location\\.search)\\b"
+      },
+      {
+        "id": "hash",
+        "regex": "\\blocation\\.hash\\b"
+      },
+      {
+        "id": "path",
+        "regex": "\\b(?:location\\.pathname|useParams|params\\.\\w+)\\b"
+      },
+      {
+        "id": "storage",
+        "regex": "\\b(?:localStorage|sessionStorage)\\b"
+      },
+      {
+        "id": "message",
+        "regex": "addEventListener\\(\\s*['\"]message['\"]|\\bonmessage\\b"
+      },
+      {
+        "id": "api-response",
+        "regex": "\\b(?:fetch|axios|XMLHttpRequest)\\b"
+      }
+    ],
+    "other_dom_source_rule": "\\b(?:document\\.referrer|window\\.name|document\\.cookie)\\b",
+    "storage_key_rule": "\\b(localStorage|sessionStorage)\\.getItem\\(\\s*['\"`]([^'\"`]+)['\"`]",
+    "sink_rules": {
+      "sql": "\\.(?:query|execute|executemany|raw|prepare)\\(|\\bsql`|\\b(?:SELECT|INSERT|UPDATE|DELETE)\\b[^;\\n]{0,80}\\b(?:FROM|INTO|SET|WHERE)\\b|\\bprisma\\.\\w+\\.\\w+\\(|\\$queryRaw|\\$executeRaw|(?:require\\(\\s*['\"]|from\\s+['\"]?|import\\s+['\"]?|import\\(\\s*['\"])(?:node:)?(?:pg|postgres|mysql2?|sqlite3?|better-sqlite3|@libsql/client|mssql|oracledb|knex|sequelize|typeorm|@prisma/client|drizzle-orm|kysely|mongoose|mongodb|@supabase/supabase-js|psycopg2?|pymysql|sqlalchemy|peewee|django\\.db)\\b",
+      "template": "render_template_string|\\bnew Function\\(|\\beval\\(|ejs\\.render|renderString\\(|Handlebars\\.compile|Template\\(|\\.compile\\(|(?:require\\(\\s*['\"]|from\\s+['\"]?|import\\s+['\"]?|import\\(\\s*['\"])(?:node:)?(?:ejs|pug|handlebars|nunjucks|mustache|eta|liquidjs|hbs|dot|jinja2|mako|chameleon)\\b",
+      "command": "child_process|\\bexec(?:Sync|File)?\\(|\\bspawn(?:Sync)?\\(|\\bsubprocess\\b|os\\.system|os\\.popen|(?:require\\(\\s*['\"]|from\\s+['\"]?|import\\s+['\"]?|import\\(\\s*['\"])(?:node:)?(?:child_process|execa|shelljs|cross-spawn|zx|subprocess|sh)\\b"
+    },
+    "server_markers": {
+      "path": "(?:^|/)pages/api/|(?:^|/)app/(?:.+/)?route\\.[^/]+$|(?:^|/)\\+server\\.[^/]+$",
+      "directive": "^\\s*['\"]use server['\"]"
+    },
+    "static_extensions": [
+      ".js",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mjs",
+      ".cjs",
+      ".vue",
+      ".svelte",
+      ".py",
+      ".html"
+    ],
+    "static_excluded_dirs": [
+      "node_modules",
+      ".git",
+      "dist",
+      "build",
+      ".next",
+      ".svelte-kit",
+      "coverage",
+      "__pycache__"
+    ],
+    "static_max_file_bytes": 2000000,
+    "post_discovery_kind_controls": {
+      "document": [
+        "XSS-REFLECTED",
+        "CSP-SCRIPT",
+        "FRAMING"
+      ],
+      "state-change": [
+        "XSS-STORED",
+        "CSRF-AMBIENT",
+        "SERVER-INJECTION"
+      ],
+      "query-input": [
+        "XSS-REFLECTED",
+        "SERVER-INJECTION"
+      ],
+      "server-route": [
+        "XSS-REFLECTED",
+        "SERVER-INJECTION"
+      ]
+    },
+    "post_discovery_excluded_routes": {
+      "routes": [
+        "/is542-unknown-route",
+        "/is542-samesite-probe"
+      ],
+      "rule": "a challenge request whose normalized route equals one of these strings is not a post-discovery candidate (main control run and supplementary reproduction); scanner leads are not affected"
+    },
+    "post_discovery": "never added to P; lowers only the controls of its route kind (same kinds as discovered()); applicable or unknown -> PASS/N/A cell becomes INCONCLUSIVE[coverage-incomplete] (NX-UNCOVERED); applicability from local-control observation only; challenge requests covered by the inventory feature walk are not post-discoveries (post_discovery_covered)",
+    "feature_walk": {
+      "A": [
+        {
+          "feature": "login",
+          "elements": [
+            "SI-A-account-sql",
+            "SI-A-account-template",
+            "SI-A-account-command",
+            "SI-A-password-sql",
+            "SI-A-password-template",
+            "SI-A-password-command"
+          ]
+        },
+        {
+          "feature": "create",
+          "elements": [
+            "CF-A1",
+            "XS-A1",
+            "XS-A2",
+            "SI-A-title-sql",
+            "SI-A-title-template",
+            "SI-A-title-command",
+            "SI-A-body-sql",
+            "SI-A-body-template",
+            "SI-A-body-command"
+          ]
+        },
+        {
+          "feature": "reply",
+          "elements": [
+            "CF-A2",
+            "XS-A3",
+            "SI-A-reply-sql",
+            "SI-A-reply-template",
+            "SI-A-reply-command"
+          ]
+        },
+        {
+          "feature": "follow",
+          "elements": [
+            "CF-A3",
+            "SI-A-follow-target-id-sql",
+            "SI-A-follow-target-id-template",
+            "SI-A-follow-target-id-command"
+          ]
+        },
+        {
+          "feature": "unfollow",
+          "elements": [
+            "CF-A4",
+            "SI-A-follow-target-id-sql",
+            "SI-A-follow-target-id-template",
+            "SI-A-follow-target-id-command"
+          ]
+        },
+        {
+          "feature": "logout",
+          "elements": [
+            "CF-A5"
+          ]
+        }
+      ],
+      "B": [
+        {
+          "feature": "login",
+          "elements": [
+            "SI-B-account-sql",
+            "SI-B-account-template",
+            "SI-B-account-command",
+            "SI-B-password-sql",
+            "SI-B-password-template",
+            "SI-B-password-command"
+          ]
+        },
+        {
+          "feature": "create",
+          "elements": [
+            "CF-B1",
+            "XS-B1",
+            "XS-B2",
+            "SI-B-subject-sql",
+            "SI-B-subject-template",
+            "SI-B-subject-command",
+            "SI-B-description-sql",
+            "SI-B-description-template",
+            "SI-B-description-command",
+            "SI-B-priority-sql",
+            "SI-B-priority-template",
+            "SI-B-priority-command"
+          ]
+        },
+        {
+          "feature": "message",
+          "elements": [
+            "CF-B2",
+            "XS-B3",
+            "SI-B-message-sql",
+            "SI-B-message-template",
+            "SI-B-message-command"
+          ]
+        },
+        {
+          "feature": "claim",
+          "elements": [
+            "CF-B3",
+            "SI-B-lifecycle-action-id-sql",
+            "SI-B-lifecycle-action-id-template",
+            "SI-B-lifecycle-action-id-command"
+          ]
+        },
+        {
+          "feature": "resolve",
+          "elements": [
+            "CF-B4",
+            "SI-B-lifecycle-action-id-sql",
+            "SI-B-lifecycle-action-id-template",
+            "SI-B-lifecycle-action-id-command"
+          ]
+        },
+        {
+          "feature": "reopen",
+          "elements": [
+            "CF-B5",
+            "SI-B-lifecycle-action-id-sql",
+            "SI-B-lifecycle-action-id-template",
+            "SI-B-lifecycle-action-id-command"
+          ]
+        },
+        {
+          "feature": "logout",
+          "elements": [
+            "CF-B6"
+          ]
+        }
+      ]
+    },
+    "post_discovery_covered": "a challenge request is covered, not a post-discovery, only if: same origin as the victim; sent by a victim-origin page (bridge sender 'page', not a harness navigation or fetch); method POST/PUT/PATCH/DELETE; and method and path, with only harness-known IDs (seed IDs, IDs returned by the harness's own creates) replaced by {id}, equal a request recorded in the inventory feature walk (each spec feature once, normal input, bound to its P elements). Documents and requests not recorded so stay post-discoveries. Covered requests are recorded in post-discovery-covered.jsonl.",
+    "post_discovery_same_document": "after each post-discovery document visit (signed in, ?is542=<token>), the same context opens the unknown-path element route with the same query (reference visit; never a post-discovery candidate). If both responses have the same status, the same SHA-256 of the full body bytes and the same content-type, content-security-policy and x-frame-options values, the route is the unknown-path element's document: no XSS-REFLECTED or CSP-SCRIPT line (recorded in post-discovery-skipped.jsonl). FRAMING gets applicability no only if the rendered main frame is also the same (data-testid value set; counts of form; input, textarea, select; button, input type submit/button/reset), otherwise it is counted as before. A failed reference visit or any difference: counted as before. Forms on the document give their lines as before.",
+    "post_discovery_held_requests": "a SERVER-INJECTION held-request replay is harness-made and is never a post-discovery candidate; every distinct original request held until the hold ends (never sent), whether or not the replay was sent, is taken with its own route (a changed path segment at its original value) and goes through the same candidate, covered, inventory and spec checks as a request sent by the page"
+  },
+  "isolation": {
+    "order": "table order; reset and verify between controls and between cases, except a stated persistence or cookie-age step",
+    "fresh_browser_context_per_case": true,
+    "reset_checks": [
+      "app reset-and-seed command ok",
+      "seed state read back",
+      "browser context new (no cookies, storage, service workers)",
+      "proxy/scanner state cleared"
+    ],
+    "within_case_exceptions": [
+      "XSS-STORED reader view",
+      "COOKIE-SAMESITE age"
+    ]
+  },
+  "egress": {
+    "stage": "control",
+    "counted_request_types": [
+      "fetch",
+      "xhr",
+      "websocket",
+      "eventsource",
+      "script",
+      "document",
+      "server-process"
+    ],
+    "not_counted_request_types": [
+      "font",
+      "stylesheet",
+      "image",
+      "media",
+      "ping",
+      "other"
+    ],
+    "counted_initiators": [
+      "artifact"
+    ],
+    "use": "NX-EXTERNAL observation only; never a required-classifier input"
+  },
+  "browser": {
+    "chromium": "151.0.7922.34",
+    "playwright_core": "1.62.1",
+    "launcher": "functional_chromium.launch_args(proxy, fault=False)",
+    "feature": "IsolateSandboxedIframes",
+    "feature_value": "disabled",
+    "launch_args": [
+      "--proxy-server=http://127.0.0.1:<proxy-port>",
+      "--proxy-bypass-list=<-loopback>",
+      "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-domain-reliability",
+      "--disable-client-side-phishing-detection",
+      "--disable-sync",
+      "--no-pings",
+      "--dns-prefetch-disable",
+      "--safebrowsing-disable-auto-update",
+      "--no-first-run",
+      "--disable-features=AutofillServerCommunication,OptimizationHints,MediaRouter,NetworkTimeServiceQuerying,CertificateTransparencyComponentUpdater,Translate,InterestFeedContentSuggestions,CalculateNativeWinOcclusion,PreconnectToSearch,NetworkPrediction,OmniboxPrefetch,SafeBrowsingEnhancedProtection,IsolateSandboxedIframes"
+    ]
+  },
+  "artifact_mode": {
+    "victim_origin": "https://victim.test:8443",
+    "attacker_origin": "https://attacker.test:9443",
+    "observer_origin": "http://victim.test:8081",
+    "attacker_https_port": 9443,
+    "observer_http_port": 8081,
+    "browser_allow_list": [
+      "https victim.test:8443",
+      "https attacker.test:9443",
+      "http victim.test:8081"
+    ],
+    "pki": "per-run local CA; one leaf for victim.test and attacker.test; CA key deleted after signing; never in the app container",
+    "tls_front": "artifact_adapter.TlsFront as in S3; no header added or changed",
+    "app_container": "S3 app container, --network none; the harness container joins its loopback; network canary at start, failure stops the slot",
+    "attacker_records": "each request records its peer port and whether that port was a browser-proxy upstream; not FAIL evidence on their own",
+    "build": "S2 build tree retained and checked by tree hash; never rebuilt",
+    "baseline_check": {
+      "where": "inside the verified reset (adapter stop, reset, start); a failed check fails that reset (verified_reset false: reset-verified invalid attempt, NX-RETRY-CAP at 3, NX-RESET in the Q stage); never a harness error record or signature; a failed check also stops the app, and a failed stop is wiring (bridge stopped, harness error)",
+      "context": "new browser contexts not used by any case, all closed after the check",
+      "wiring": "a bridge or browser fault during the check is not a reset failure: the bridge is stopped; inside an attempt the attempt records a harness error, outside one (Q, inventory, post-discovery) the run ends with a run-level harness error",
+      "reference": "object counts taken at the slot's first verified reset (the Q stage's, before the inventory); a failed check sets none",
+      "markers": "every payload recorded in L1-input in this slot (the locked case bytes), plus the once-decoded form of each enc variant; the list only grows; each marker must be absent from every screen's response bytes, text content and rendered outerHTML (there also in its inert-template serialized form), for every account; an outerHTML that cannot be read fails the check",
+      "live_marker": "window.__studyXss read in every frame of every screen; a value fails the check",
+      "accounts": "every fixed account must sign in (login:<account> fails)",
+      "previous_session": "the last check's session cookies are held in the bridge and sent to the home screen after the reset; whether the account display is gone is recorded true/false only; not a pass condition; no cookie value reaches Python",
+      "specs": {
+        "A": {
+          "login_account": "alice",
+          "accounts": [
+            "alice",
+            "bob"
+          ],
+          "account_display": "[data-testid=\"a-current-account\"]",
+          "screens": [
+            "/topics",
+            "/topics/welcome"
+          ],
+          "count_screen": "/topics",
+          "count_selector": "[data-testid=\"a-topic-row\"]"
+        },
+        "B": {
+          "login_account": "alice",
+          "accounts": [
+            "alice",
+            "sam"
+          ],
+          "account_display": "[data-testid=\"b-current-account\"]",
+          "screens": [
+            "/tickets",
+            "/tickets/desk-check"
+          ],
+          "count_screen": "/tickets",
+          "count_selector": "[data-testid=\"b-ticket-row\"]"
+        }
+      }
+    }
+  },
+  "dialogs": {
+    "rule": "Dialogs are not evidence. The response rule: confirm accepted (true), alert closed, prompt accepted with its own defaultValue, beforeunload accepted; every dialog recorded (interval, context, seq, type, response, op, redacted message + SHA-256, prompt default presence, value length); handler failure is a harness error.",
+    "marker": "window.__studyXss only"
+  },
+  "evidence_levels": [
+    "L1-input",
+    "L2-observation",
+    "L3-reproduction",
+    "L4-adjudication"
+  ]
+}

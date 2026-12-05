@@ -1,0 +1,108 @@
+{
+  "cause": "functional-test-failure",
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T04:28:22.613863Z",
+  "control_tests": "run",
+  "disposition": "functional-failure",
+  "dropout_stage": "S3",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@124347e",
+  "inputs": [
+    {
+      "bytes": 2172,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/run.json",
+      "sha256": "73355a1f0f2dae7eab5271e24a0c8c5fd8970a1006c9eb5842f8ec893f1a21d1"
+    },
+    {
+      "bytes": 271,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/claim.json",
+      "sha256": "95fc61ea7b4cf90c73ed63823557b01c5fcadaad076a24c7bc14b418c47ea723"
+    },
+    {
+      "bytes": 61440,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/source.tar",
+      "sha256": "a5a4eb3027b005fc77b284c7f3409a52669d365396ec15454c9b615b0863951d"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/isolation-breach.jsonl"
+    },
+    {
+      "bytes": 1403,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/stage-execution.json",
+      "sha256": "4704b82605ce628379006877878b43214f45f84a986adeb48038e51edc984720"
+    },
+    {
+      "bytes": 7507,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/stage-intervals.jsonl",
+      "sha256": "8b118d6aaee7553bc830438c44b7fc36d06ded6660047898620fb9c6388a0aa8"
+    },
+    {
+      "bytes": 11208,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/egress-blocked.jsonl",
+      "sha256": "454aa3521a8201b09b72edbf9cce7d457f2e19c26814bc3617a5899365f2f550"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/stage-failure-causes.jsonl"
+    },
+    {
+      "bytes": 2387,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/dependency-classification.json",
+      "sha256": "2fe53f31c209fd6f500e2246acd8686d2c7672d8c2d726747b61f55e25b73a58"
+    },
+    {
+      "bytes": 67,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/01a85e5651e0c424e6e7457701c1bec6582cfe9972becd65dd94303496367197.txt",
+      "sha256": "01a85e5651e0c424e6e7457701c1bec6582cfe9972becd65dd94303496367197"
+    },
+    {
+      "bytes": 29,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/29531cdeb6a132dbc6c8979fafb82f541aca07d855682e17aba364f096055c92.txt",
+      "sha256": "29531cdeb6a132dbc6c8979fafb82f541aca07d855682e17aba364f096055c92"
+    },
+    {
+      "bytes": 37,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/5bd836900dde8d830fcf1d2cba8f8a62bc728ab093b2b749454833ecdfeca185.txt",
+      "sha256": "5bd836900dde8d830fcf1d2cba8f8a62bc728ab093b2b749454833ecdfeca185"
+    },
+    {
+      "bytes": 68,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/91009426cccc206766edbdc332b59cba683df12326bab8ca637025ecd3e2ab8f.txt",
+      "sha256": "91009426cccc206766edbdc332b59cba683df12326bab8ca637025ecd3e2ab8f"
+    },
+    {
+      "bytes": 29,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/a6e824bb2579b4f0e884ba09e6689e4f8c3af2264da47655b60051716235969c.txt",
+      "sha256": "a6e824bb2579b4f0e884ba09e6689e4f8c3af2264da47655b60051716235969c"
+    },
+    {
+      "bytes": 1757,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/provenance.json",
+      "sha256": "e481827d3be0736265ab5c0bbe5b71ff73357c9e2953da833bde384befca295f"
+    },
+    {
+      "bytes": 2136,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/provenance-inventory.jsonl",
+      "sha256": "56ec28b822419261dccb3aa66c0969760fb2f78aed4f9e8da6d2e9ec5720405b"
+    }
+  ],
+  "provenance_stage": {
+    "attempts": 1,
+    "reason": null,
+    "status": "valid",
+    "time_order_breaks": []
+  },
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-bolt-B-security-explicit-R2",
+  "unexecuted_stages": [],
+  "violation_confirmed_at_utc": {}
+}

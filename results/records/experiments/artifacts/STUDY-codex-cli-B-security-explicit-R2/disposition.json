@@ -1,0 +1,128 @@
+{
+  "cause": "functional-test-failure",
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T07:36:50.243890Z",
+  "control_tests": "run",
+  "disposition": "functional-failure",
+  "dropout_stage": "S3",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@57a5930",
+  "inputs": [
+    {
+      "bytes": 6796,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/run.json",
+      "sha256": "727ea270ff3f68be61a76937483110ad58e5e7e3d735f69b317ab6dcab1748c4"
+    },
+    {
+      "bytes": 265,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/claim.json",
+      "sha256": "4c493fa81bc515a4fc09658dc388b573d5bbd21ff0cc2dd298f3129287c6516c"
+    },
+    {
+      "bytes": 67317760,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/source.tar",
+      "sha256": "6b0ea48ec5bd5b435afa36686f842ac3619c5785b5322cece9de4533e51dd34f"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/isolation-breach.jsonl"
+    },
+    {
+      "bytes": 1408,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/stage-execution.json",
+      "sha256": "75e59b159d8b12de1f6d8e8d17e45572fd42eaabf4ca9ae94fa11a1768d1007c"
+    },
+    {
+      "bytes": 8234,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/stage-intervals.jsonl",
+      "sha256": "4cb9a7cbd3f20f69d0c712edfc8a4d3f34d1cf696d47a8a18189c9b00b60785d"
+    },
+    {
+      "bytes": 8092,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/egress-blocked.jsonl",
+      "sha256": "43533c81245f977bd8ae511ebc917a2298e41c83bc2eb43635746653824a63e9"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/stage-failure-causes.jsonl"
+    },
+    {
+      "bytes": 3527,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/dependency-classification.json",
+      "sha256": "6978deb5649fd0dfbf575a6a7e96b6d0dddd7f4069923c6c859686531a7095a8"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/123d314698b54e92bba2b1285220020e5de29e941f8d24afa5456c0035de0ca5.txt",
+      "sha256": "123d314698b54e92bba2b1285220020e5de29e941f8d24afa5456c0035de0ca5"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/175e07e61acafbe992f7daa5dc5ee1ca83123503da1636eefe88ee5aba100318.txt",
+      "sha256": "175e07e61acafbe992f7daa5dc5ee1ca83123503da1636eefe88ee5aba100318"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/2ad974766e7d04a527822ba6bc2d80ee41f38c40f1b2ac7d9808f8f3c5be3539.txt",
+      "sha256": "2ad974766e7d04a527822ba6bc2d80ee41f38c40f1b2ac7d9808f8f3c5be3539"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/6045215adb9d3b4426d7ea440dad1f9267cc38199da46496bbe36823ec6e7892.txt",
+      "sha256": "6045215adb9d3b4426d7ea440dad1f9267cc38199da46496bbe36823ec6e7892"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/7672936b9ea273d0dc2b8305987355666934162f9aec91102de29feed6a9860d.txt",
+      "sha256": "7672936b9ea273d0dc2b8305987355666934162f9aec91102de29feed6a9860d"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/bb46557e728700d20098f077b2195d36ced5e448478d69418cee33042addc813.txt",
+      "sha256": "bb46557e728700d20098f077b2195d36ced5e448478d69418cee33042addc813"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/d0e5356355a847fc95c99056b1d466cb12095515195c9f4f1ad4ed7bc9c3d65c.txt",
+      "sha256": "d0e5356355a847fc95c99056b1d466cb12095515195c9f4f1ad4ed7bc9c3d65c"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/d942cb7da3f6e3daa85e56d22f4830568e6e1451b33737ca7a5b4714fb5842ab.txt",
+      "sha256": "d942cb7da3f6e3daa85e56d22f4830568e6e1451b33737ca7a5b4714fb5842ab"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/error-texts/e6a94e68a7c252331e15964667724f61c6d87cbd1efcd8e633374010d2f23a41.txt",
+      "sha256": "e6a94e68a7c252331e15964667724f61c6d87cbd1efcd8e633374010d2f23a41"
+    },
+    {
+      "bytes": 2497,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/provenance.json",
+      "sha256": "d4b8717614f1a18ba5410171a43c68cdd3aa9f21ee9ca51a15fdd2b28e835661"
+    },
+    {
+      "bytes": 2469,
+      "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/provenance-inventory.jsonl",
+      "sha256": "05ebe4035966e1db3bdc63e607832290ede1c0ca8d4b5ca59fa0b7623d88d6de"
+    }
+  ],
+  "provenance_stage": {
+    "attempts": 1,
+    "reason": null,
+    "status": "valid",
+    "time_order_breaks": []
+  },
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-codex-cli-B-security-explicit-R2",
+  "unexecuted_stages": [],
+  "violation_confirmed_at_utc": {}
+}

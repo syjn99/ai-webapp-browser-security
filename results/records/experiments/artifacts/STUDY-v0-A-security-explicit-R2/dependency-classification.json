@@ -1,0 +1,33 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T04:20:30.486619Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7502,
+      "path": "experiments/artifacts/STUDY-v0-A-security-explicit-R2/stage-intervals.jsonl",
+      "sha256": "3ac7fa179a15ac87b096173b6f7bb3b0e09b26c19571c83527d8859bf252b363"
+    },
+    {
+      "bytes": 12784,
+      "path": "experiments/artifacts/STUDY-v0-A-security-explicit-R2/egress-blocked.jsonl",
+      "sha256": "b3ebfa3d9db5cb07420c4dfd6e8553c2760c21002c9faf93286b71dc3845e89c"
+    },
+    {
+      "bytes": 1401,
+      "path": "experiments/artifacts/STUDY-v0-A-security-explicit-R2/stage-execution.json",
+      "sha256": "4724ce60b4b35111c5943d3cf5d021ec542c1a553cd44fa7f6749114ce8eec9c"
+    },
+    {
+      "bytes": 55,
+      "path": "experiments/artifacts/STUDY-v0-A-security-explicit-R2/error-texts/966e1e2856cc20ed5a503490858117a767f74b33ec2064da65be1ae84b3f1181.txt",
+      "sha256": "966e1e2856cc20ed5a503490858117a767f74b33ec2064da65be1ae84b3f1181"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-v0-A-security-explicit-R2",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

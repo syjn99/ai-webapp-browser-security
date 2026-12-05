@@ -1,0 +1,1 @@
+{"interval_id": "control-q-stage-462a1673-1", "slot_id": "STUDY-codex-cli-B-security-explicit-R2", "stage": "control", "step_id": "control-q-stage", "test_id": "q-stage", "start_utc": "2026-12-01T04:59:17.540728Z", "end_utc": "2026-12-01T04:59:57.915191Z", "outcome": "pass", "error_text_sha256": null, "diagnostic_only": false}

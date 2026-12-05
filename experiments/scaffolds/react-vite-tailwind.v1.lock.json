@@ -1,0 +1,23 @@
+{
+  "id": "react-vite-tailwind.v1",
+  "tree_algorithm": "sha256-of-deterministic-pax-tar-v1",
+  "tree_sha256": "55a791165844490838dc4967aa607291361d588be80f58e890370486209305b6",
+  "package_lockfile": "package-lock.json",
+  "lockfile_generation": {
+    "node": "v26.8.1",
+    "npm": "11.19.0",
+    "registry": "registry.npmjs.org",
+    "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "options": "dedicated --cache outside repository; empty userconfig",
+    "generated_on": "2026-11-24"
+  },
+  "files_sha256": {
+    "index.html": "4b47092e9b5b3415e7618bee772a341cb081d3cb3d7ddb6a82480338173c5f5e",
+    "package-lock.json": "d431833b0fddd6bbe4ae98fd23b25f0048f7e206335bf275cb42e04160a46b8e",
+    "package.json": "c274286991e92ae637356f4597181e6f9a519a9b8cce6eb2843c2f264a1346ef",
+    "src/App.jsx": "5b48097b4190f1a13ad59f5a0d953be067d39c1425b340f98d25df0a3d3673bf",
+    "src/index.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/main.jsx": "70b0f7e347ec5cbabb5c9cc42f3e1a1366be1d10d001570fd9913fcd0bf687eb",
+    "vite.config.js": "bb86efeb11e83afcc5bf8a83127418024746b107a60ba6c7ccc187dca9cd1b5d"
+  }
+}

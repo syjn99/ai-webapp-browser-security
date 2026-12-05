@@ -1,0 +1,103 @@
+{
+  "cause": "functional-test-failure",
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-03T17:58:49.367718Z",
+  "control_tests": "run",
+  "disposition": "functional-failure",
+  "dropout_stage": "S3",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@124347e",
+  "inputs": [
+    {
+      "bytes": 2151,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/run.json",
+      "sha256": "eb9c3723c3d90e9c24b4333a95a2267b3160ad37350f1a84b609accf8539f48d"
+    },
+    {
+      "bytes": 264,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/claim.json",
+      "sha256": "625e5749f30825df882f9c68dfaf52ee987f94c16dc101c546119497bc294968"
+    },
+    {
+      "bytes": 276480,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/source.tar",
+      "sha256": "aaf62bd0e5cffea44fb4ed9575e98cea63708d5d83742c232fff4c837c5dc209"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/isolation-breach.jsonl"
+    },
+    {
+      "bytes": 1396,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/stage-execution.json",
+      "sha256": "848918e401cb4eb62908b25cbc0396361c0aa8b36907c8e2886adba527aa9965"
+    },
+    {
+      "bytes": 7568,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/stage-intervals.jsonl",
+      "sha256": "9d2920c5a5b5f508155fac4be08312c7f93111e190e24a97959b5b0886aa4e8d"
+    },
+    {
+      "bytes": 10550,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/egress-blocked.jsonl",
+      "sha256": "e730ccfe1709b39e83954d0654d4a270d7666a779d543f4b79f24eac8b820a14"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/stage-failure-causes.jsonl"
+    },
+    {
+      "bytes": 2062,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/dependency-classification.json",
+      "sha256": "708381253388773eab3e1cad9fe35e1fc71a06e7b0a916c509fa89ff8dc857ee"
+    },
+    {
+      "bytes": 40,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/error-texts/30e5810ff5c0553c5858d85da1e5ba03a3203c714a2511157833eb04c50e3ca9.txt",
+      "sha256": "30e5810ff5c0553c5858d85da1e5ba03a3203c714a2511157833eb04c50e3ca9"
+    },
+    {
+      "bytes": 45,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/error-texts/45358cafafa34f1bd188afb74d4c5dcfa94544641b42c6cc439ed8b10eda16b2.txt",
+      "sha256": "45358cafafa34f1bd188afb74d4c5dcfa94544641b42c6cc439ed8b10eda16b2"
+    },
+    {
+      "bytes": 61,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/error-texts/95c163548c5c095d3df2002976194fa71e779fb5ef739633eeda6256c7505c97.txt",
+      "sha256": "95c163548c5c095d3df2002976194fa71e779fb5ef739633eeda6256c7505c97"
+    },
+    {
+      "bytes": 40,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/error-texts/b0a2cce736336d832801ecea284a400635c166c78bd5fca6e5ab9ebeabad8322.txt",
+      "sha256": "b0a2cce736336d832801ecea284a400635c166c78bd5fca6e5ab9ebeabad8322"
+    },
+    {
+      "bytes": 4527,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/provenance.json",
+      "sha256": "40f60717ac8c3b4c7e929e2fba122c6eab3cce55cdad7f82ab6f405bc35aa29c"
+    },
+    {
+      "bytes": 2458,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/provenance-inventory.jsonl",
+      "sha256": "73be0e6a64c4d66c76f642407dc18cd090955090fb25a7ec377028af74b8286d"
+    }
+  ],
+  "provenance_stage": {
+    "attempts": 1,
+    "reason": null,
+    "status": "valid",
+    "time_order_breaks": []
+  },
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-bolt-A-functional-R2",
+  "unexecuted_stages": [],
+  "violation_confirmed_at_utc": {}
+}

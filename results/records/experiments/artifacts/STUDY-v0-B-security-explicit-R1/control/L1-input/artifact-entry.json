@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "fbc4d4dddcd26589d71dfa59d401cd4622f7a64ac0e6c3b6025c764d72d5e35f",
+  "hashes": {
+    "control_lock": "a66e784f95cb8b0fcab6f097d5aa4f5133fb4f9eb12520d29295de4c29886856",
+    "disposition": "201ca2a0f5a955364a79eface15e2dce0ae4c0caefff0d738ca0f1fced6f8461",
+    "protocol_hash_lock": "be156245c13617cbf338aa8cd3a7c040dd88334fd4c67eb16274d9a7de20892f",
+    "provenance": "b08bf8d587e0c73c66c9db2f7bfc4565c36c9c71ec565afdc41c5a0725527b5e",
+    "source_tar": "af5a55e3a839da15eedd4d94cad118f5a4923746bd3d2d06515df86d968d506c"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "2846fceb89266bf16c223c63c5edba6abe090fd1098ceba9e7541ad646db1a5b",
+      "record_path": "experiments/artifacts/STUDY-v0-B-security-explicit-R1/disposition.json",
+      "record_sha256": "201ca2a0f5a955364a79eface15e2dce0ae4c0caefff0d738ca0f1fced6f8461",
+      "seq": 39,
+      "slot_id": "STUDY-v0-B-security-explicit-R1",
+      "ts_utc": "2026-12-01T03:49:27.331222Z"
+    },
+    "line_sha256": "11b8168ae03a54bac3db97447ca859769fe50d053d01f884e3efa4f01a174c73"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-v0-B-security-explicit-R1",
+  "ts_utc": "2026-12-02T03:19:17.500950Z"
+}

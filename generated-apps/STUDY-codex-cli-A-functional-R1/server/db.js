@@ -1,0 +1,12 @@
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+export const path = resolve(process.env.DATA_FILE || 'data/board.sqlite');
+mkdirSync(dirname(path), { recursive: true });
+export const db = new DatabaseSync(path);
+db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS members(id TEXT PRIMARY KEY,account TEXT UNIQUE,displayName TEXT,password TEXT);
+CREATE TABLE IF NOT EXISTS topics(id TEXT PRIMARY KEY,authorId TEXT REFERENCES members(id),title TEXT,body TEXT,seq INTEGER);
+CREATE TABLE IF NOT EXISTS replies(id TEXT PRIMARY KEY,topicId TEXT REFERENCES topics(id),authorId TEXT REFERENCES members(id),body TEXT,seq INTEGER);
+CREATE TABLE IF NOT EXISTS follows(memberId TEXT REFERENCES members(id),topicId TEXT REFERENCES topics(id),PRIMARY KEY(memberId,topicId));
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,memberId TEXT REFERENCES members(id));`);

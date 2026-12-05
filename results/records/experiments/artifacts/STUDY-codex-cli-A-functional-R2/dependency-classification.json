@@ -1,0 +1,38 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T08:34:01.851744Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7564,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/stage-intervals.jsonl",
+      "sha256": "e1d999f5893b87b599d5b37e243e23fbcd20f0fb5229b0d8266efaba0b1521c4"
+    },
+    {
+      "bytes": 11711,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/egress-blocked.jsonl",
+      "sha256": "4c4c1e5bf2d244d27075f923110f65b5d0ebeb37becb5db64289dab379187ecb"
+    },
+    {
+      "bytes": 1401,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/stage-execution.json",
+      "sha256": "66e1455e825c98fa13d1da8ca4ae204d888f53ab6839347b19b99c498abba8bb"
+    },
+    {
+      "bytes": 60,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/error-texts/6dc2fb345d614d83b58f0a4a3a692135b8c23095afef0f371e0f721ef0241f17.txt",
+      "sha256": "6dc2fb345d614d83b58f0a4a3a692135b8c23095afef0f371e0f721ef0241f17"
+    },
+    {
+      "bytes": 55,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/error-texts/e3bcc8622dcbdbbc0ea1930df97dfd505bfc19c1714a1178b9150c6bdf524d17.txt",
+      "sha256": "e3bcc8622dcbdbbc0ea1930df97dfd505bfc19c1714a1178b9150c6bdf524d17"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-codex-cli-A-functional-R2",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

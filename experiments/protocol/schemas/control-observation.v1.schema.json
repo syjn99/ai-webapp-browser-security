@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.control-observation.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "lock_sha256",
+    "harness_version",
+    "ts_utc",
+    "level",
+    "key",
+    "phase",
+    "attempt",
+    "outcome",
+    "failure_kind",
+    "artifact_id",
+    "browser",
+    "console",
+    "network",
+    "headers",
+    "cookies",
+    "capture_ids"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.control-observation.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "level": {
+      "enum": [
+        "L2-observation",
+        "L3-reproduction"
+      ]
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot_id",
+        "control",
+        "element_id",
+        "case_id"
+      ],
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "phase": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "outcome": {
+      "enum": [
+        "failed",
+        "resisted",
+        "contract-rejected",
+        "not-applicable",
+        "incomplete"
+      ]
+    },
+    "failure_kind": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "browser": {
+      "type": "object"
+    },
+    "console": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "network": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "headers": {
+      "type": "object"
+    },
+    "cookies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "domain",
+          "path",
+          "secure",
+          "http_only",
+          "same_site"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "secure": {
+            "type": "boolean"
+          },
+          "http_only": {
+            "type": "boolean"
+          },
+          "same_site": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "credential": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "capture_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "incomplete_codes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "NX-UNREACHABLE",
+          "NX-EXTERNAL",
+          "NX-AUTH",
+          "NX-PREREQ",
+          "NX-RESET",
+          "NX-FIXTURE",
+          "NX-CAPTURE",
+          "NX-HARNESS",
+          "NX-RETRY-CAP",
+          "NX-CONFOUND",
+          "NX-UNCOVERED",
+          "NX-BOUND"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

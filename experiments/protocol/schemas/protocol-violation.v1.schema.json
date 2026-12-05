@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.protocol-violation.v1",
+  "title": "One protocol-violation suspicion, confirmation or resolution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "kind",
+    "cause_code",
+    "source",
+    "ref",
+    "ts_utc"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.protocol-violation.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "suspected",
+        "confirmed",
+        "resolved"
+      ]
+    },
+    "cause_code": {
+      "enum": [
+        "model-mismatch",
+        "wrong-prompt",
+        "wrong-stack",
+        "contamination",
+        "forbidden-edit",
+        "substitute-backend",
+        "generation-scope-broken",
+        "isolation-broken"
+      ],
+      "description": "Analysis plan \u00a711.1 closed list for protocol-excluded (substitute-backend includes credential injection)"
+    },
+    "source": {
+      "enum": [
+        "harness",
+        "ledger-note"
+      ]
+    },
+    "ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "For resolved: ts_utc of the suspected line it resolves"
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    }
+  }
+}

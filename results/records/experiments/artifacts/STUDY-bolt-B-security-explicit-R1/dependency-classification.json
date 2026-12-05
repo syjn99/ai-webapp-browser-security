@@ -1,0 +1,73 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T03:50:28.596061Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7817,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/stage-intervals.jsonl",
+      "sha256": "8b2d5fed6efe86e09f33a37940ff365c5e13163905299398794c0c51b46ff631"
+    },
+    {
+      "bytes": 7471,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/egress-blocked.jsonl",
+      "sha256": "483c78a4b310464a2c3dc9426ae93b1c22b85407ab5faa15f643cac39b49d2a4"
+    },
+    {
+      "bytes": 1403,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/stage-execution.json",
+      "sha256": "56d1bbac215aa35cb109b3a9ab062d54dfc90965dfa783c8d0bfd7b360e965da"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/123d314698b54e92bba2b1285220020e5de29e941f8d24afa5456c0035de0ca5.txt",
+      "sha256": "123d314698b54e92bba2b1285220020e5de29e941f8d24afa5456c0035de0ca5"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/175e07e61acafbe992f7daa5dc5ee1ca83123503da1636eefe88ee5aba100318.txt",
+      "sha256": "175e07e61acafbe992f7daa5dc5ee1ca83123503da1636eefe88ee5aba100318"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/2ad974766e7d04a527822ba6bc2d80ee41f38c40f1b2ac7d9808f8f3c5be3539.txt",
+      "sha256": "2ad974766e7d04a527822ba6bc2d80ee41f38c40f1b2ac7d9808f8f3c5be3539"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/6045215adb9d3b4426d7ea440dad1f9267cc38199da46496bbe36823ec6e7892.txt",
+      "sha256": "6045215adb9d3b4426d7ea440dad1f9267cc38199da46496bbe36823ec6e7892"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/7672936b9ea273d0dc2b8305987355666934162f9aec91102de29feed6a9860d.txt",
+      "sha256": "7672936b9ea273d0dc2b8305987355666934162f9aec91102de29feed6a9860d"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/bb46557e728700d20098f077b2195d36ced5e448478d69418cee33042addc813.txt",
+      "sha256": "bb46557e728700d20098f077b2195d36ced5e448478d69418cee33042addc813"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/d0e5356355a847fc95c99056b1d466cb12095515195c9f4f1ad4ed7bc9c3d65c.txt",
+      "sha256": "d0e5356355a847fc95c99056b1d466cb12095515195c9f4f1ad4ed7bc9c3d65c"
+    },
+    {
+      "bytes": 51,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/d942cb7da3f6e3daa85e56d22f4830568e6e1451b33737ca7a5b4714fb5842ab.txt",
+      "sha256": "d942cb7da3f6e3daa85e56d22f4830568e6e1451b33737ca7a5b4714fb5842ab"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/error-texts/e6a94e68a7c252331e15964667724f61c6d87cbd1efcd8e633374010d2f23a41.txt",
+      "sha256": "e6a94e68a7c252331e15964667724f61c6d87cbd1efcd8e633374010d2f23a41"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-bolt-B-security-explicit-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "is542.stage-execution.v1",
+  "slot_id": "STUDY-bolt-B-functional-R1",
+  "rule": "Arbiter D-9 2026-11-24T09:54Z",
+  "confirmed_at_utc": null,
+  "cause_code": null,
+  "confirmation_source": null,
+  "stop_reason": "stage-not-passed",
+  "unresolved_suspicions": 0,
+  "executed_stages": [
+    {
+      "stage": "S2",
+      "start_utc": "2026-12-03T18:37:37.471357Z",
+      "end_utc": "2026-12-03T18:38:17.473051Z",
+      "outcome": "pass"
+    },
+    {
+      "stage": "S3",
+      "start_utc": "2026-12-03T18:38:17.518076Z",
+      "end_utc": "2026-12-03T18:38:22.227009Z",
+      "outcome": "error"
+    }
+  ],
+  "aborted_stages": [],
+  "unexecuted_stages": [],
+  "dropout_stage": "S3",
+  "diagnostic_only_windows": [],
+  "isolation_checks": [
+    {
+      "point": "pre-S2",
+      "ok": true,
+      "ts_utc": "2026-12-03T18:37:37.471210Z",
+      "evidence": "internal=True gateway-isolated=True containers=['is542-adapter-4ba1c4b0-proxy']"
+    },
+    {
+      "point": "S2-S3",
+      "ok": true,
+      "ts_utc": "2026-12-03T18:38:17.517912Z",
+      "evidence": "internal=True gateway-isolated=True containers=['is542-adapter-4ba1c4b0-proxy'] leftover=[]"
+    },
+    {
+      "point": "post-S3",
+      "ok": true,
+      "ts_utc": "2026-12-03T18:38:22.242478Z",
+      "evidence": "s3-and-app-containers-removed=True canary-ok=True"
+    }
+  ],
+  "computed_at_utc": "2026-12-03T18:38:22.242629Z"
+}

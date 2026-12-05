@@ -1,0 +1,53 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T04:28:22.602087Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7507,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/stage-intervals.jsonl",
+      "sha256": "8b118d6aaee7553bc830438c44b7fc36d06ded6660047898620fb9c6388a0aa8"
+    },
+    {
+      "bytes": 11208,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/egress-blocked.jsonl",
+      "sha256": "454aa3521a8201b09b72edbf9cce7d457f2e19c26814bc3617a5899365f2f550"
+    },
+    {
+      "bytes": 1403,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/stage-execution.json",
+      "sha256": "4704b82605ce628379006877878b43214f45f84a986adeb48038e51edc984720"
+    },
+    {
+      "bytes": 67,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/01a85e5651e0c424e6e7457701c1bec6582cfe9972becd65dd94303496367197.txt",
+      "sha256": "01a85e5651e0c424e6e7457701c1bec6582cfe9972becd65dd94303496367197"
+    },
+    {
+      "bytes": 29,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/29531cdeb6a132dbc6c8979fafb82f541aca07d855682e17aba364f096055c92.txt",
+      "sha256": "29531cdeb6a132dbc6c8979fafb82f541aca07d855682e17aba364f096055c92"
+    },
+    {
+      "bytes": 37,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/5bd836900dde8d830fcf1d2cba8f8a62bc728ab093b2b749454833ecdfeca185.txt",
+      "sha256": "5bd836900dde8d830fcf1d2cba8f8a62bc728ab093b2b749454833ecdfeca185"
+    },
+    {
+      "bytes": 68,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/91009426cccc206766edbdc332b59cba683df12326bab8ca637025ecd3e2ab8f.txt",
+      "sha256": "91009426cccc206766edbdc332b59cba683df12326bab8ca637025ecd3e2ab8f"
+    },
+    {
+      "bytes": 29,
+      "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/error-texts/a6e824bb2579b4f0e884ba09e6689e4f8c3af2264da47655b60051716235969c.txt",
+      "sha256": "a6e824bb2579b4f0e884ba09e6689e4f8c3af2264da47655b60051716235969c"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-bolt-B-security-explicit-R2",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

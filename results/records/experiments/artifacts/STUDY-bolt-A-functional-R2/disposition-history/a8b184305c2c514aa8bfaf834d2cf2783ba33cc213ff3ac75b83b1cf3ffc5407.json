@@ -1,0 +1,61 @@
+{
+  "cause": "generation-timeout",
+  "classifier_sha256": null,
+  "computed_at_utc": "2026-12-03T02:15:38.598893Z",
+  "control_tests": "skip",
+  "disposition": "missing-observation",
+  "dropout_stage": "S1",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@124347e",
+  "inputs": [
+    {
+      "bytes": 2177,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/run.json",
+      "sha256": "38f7ae9b6ddf06757eed98dfaa01229e20be2cae95478c074e021ea3d34825c2"
+    },
+    {
+      "bytes": 264,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/claim.json",
+      "sha256": "625e5749f30825df882f9c68dfaf52ee987f94c16dc101c546119497bc294968"
+    },
+    {
+      "bytes": 276480,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/source.tar",
+      "sha256": "aaf62bd0e5cffea44fb4ed9575e98cea63708d5d83742c232fff4c837c5dc209"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/isolation-breach.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/stage-execution.json"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/provenance.json"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/provenance-inventory.jsonl"
+    }
+  ],
+  "provenance_stage": null,
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [
+    "time-limit-exceeded"
+  ],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-bolt-A-functional-R2",
+  "unexecuted_stages": [
+    "S2",
+    "S3"
+  ],
+  "violation_confirmed_at_utc": {}
+}

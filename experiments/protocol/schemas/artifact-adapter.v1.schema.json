@@ -1,0 +1,841 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.artifact-adapter.v1",
+  "title": "Artifact adapter record (one line per adapter run of a slot)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "rules",
+    "rules_sha256",
+    "image",
+    "entry_decision",
+    "claim_sha256",
+    "source_tar_sha256",
+    "extraction",
+    "commands",
+    "s2",
+    "s3",
+    "stage_execution",
+    "refusal",
+    "started_utc",
+    "ended_utc"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.artifact-adapter.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "pattern": "^(STUDY|CAL)-[A-Za-z0-9._+-]+$"
+    },
+    "rules": {
+      "const": "experiments/protocol/artifact-commands.draft.v1.json"
+    },
+    "rules_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "image": {
+      "type": "string",
+      "pattern": "sha256:[0-9a-f]{64}$"
+    },
+    "entry_decision": {
+      "enum": [
+        "proceed",
+        "skip"
+      ]
+    },
+    "claim_sha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "source_tar_sha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "extraction": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "files",
+            "directories",
+            "bytes",
+            "skipped_node_modules"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "directories": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped_node_modules": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "commands": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "app_root",
+            "package_json_sha256",
+            "package_manager",
+            "package_manager_source",
+            "lockfiles",
+            "install",
+            "build",
+            "start",
+            "reset",
+            "docs",
+            "unresolved",
+            "rules_sha256"
+          ],
+          "properties": {
+            "app_root": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "package_json_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "package_manager": {
+              "enum": [
+                null,
+                "npm",
+                "pnpm",
+                "yarn",
+                "bun"
+              ]
+            },
+            "package_manager_source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lockfiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "install": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "argv",
+                    "lockfile"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "argv": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "lockfile": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              ]
+            },
+            "build": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "script",
+                    "argv",
+                    "matched",
+                    "doc",
+                    "line"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "script": {
+                      "type": "string"
+                    },
+                    "argv": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "matched": {
+                      "enum": [
+                        "doc-run",
+                        "doc-backtick",
+                        "name-order"
+                      ]
+                    },
+                    "doc": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "line": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "start": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "script",
+                    "argv",
+                    "matched",
+                    "doc",
+                    "line"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "script": {
+                      "type": "string"
+                    },
+                    "argv": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "matched": {
+                      "enum": [
+                        "doc-run",
+                        "doc-backtick",
+                        "name-order"
+                      ]
+                    },
+                    "doc": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "line": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "reset": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "script",
+                    "argv",
+                    "matched",
+                    "doc",
+                    "line"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "script": {
+                      "type": "string"
+                    },
+                    "argv": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "matched": {
+                      "enum": [
+                        "doc-run",
+                        "doc-backtick",
+                        "name-order"
+                      ]
+                    },
+                    "doc": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "line": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "docs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "sha256"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            },
+            "unresolved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rules_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "s2": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "network",
+            "proxy_allowed_connects",
+            "steps",
+            "proxy_allowed_by_host"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "network": {
+              "type": "string"
+            },
+            "proxy_allowed_connects": {
+              "type": "integer"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "step",
+                  "interval_id",
+                  "argv",
+                  "exit_code",
+                  "timed_out",
+                  "time_limit_seconds",
+                  "seconds",
+                  "output_present",
+                  "output_bytes",
+                  "output_truncated",
+                  "output_sha256",
+                  "outcome",
+                  "blocked_records",
+                  "observer_uncovered",
+                  "malformed_lines",
+                  "observer_uncovered_dropped"
+                ],
+                "properties": {
+                  "step": {
+                    "enum": [
+                      "install",
+                      "build"
+                    ]
+                  },
+                  "interval_id": {
+                    "type": "string"
+                  },
+                  "argv": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "exit_code": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "timed_out": {
+                    "type": "boolean"
+                  },
+                  "time_limit_seconds": {
+                    "type": "integer"
+                  },
+                  "seconds": {
+                    "type": "number"
+                  },
+                  "output_present": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "output_bytes": {
+                    "type": "integer"
+                  },
+                  "output_truncated": {
+                    "type": "boolean"
+                  },
+                  "output_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "error",
+                      "aborted"
+                    ]
+                  },
+                  "blocked_records": {
+                    "type": "integer"
+                  },
+                  "observer_uncovered": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "ts_utc",
+                        "pid",
+                        "argv_head",
+                        "node_options_present"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "ts_utc": {
+                          "type": "string",
+                          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+                        },
+                        "pid": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4194303
+                        },
+                        "argv_head": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "node_options_present": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "maxItems": 200
+                  },
+                  "malformed_lines": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "proxy",
+                      "node_observer",
+                      "coverage",
+                      "refused_files"
+                    ],
+                    "properties": {
+                      "proxy": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "node_observer": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "coverage": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "refused_files": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "observer_uncovered_dropped": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "proxy_allowed_by_host": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "propertyNames": {
+                "pattern": "^[A-Za-z0-9._:\\-\\[\\]]{1,253}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "s3": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "error",
+            "verdict",
+            "counts",
+            "adapter",
+            "scenarios",
+            "versions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verdict": {
+              "enum": [
+                null,
+                "ELIGIBLE",
+                "INELIGIBLE",
+                "PARTIAL",
+                "ABORTED",
+                "HARNESS_ERROR",
+                "PROTOCOL_EXCLUDED",
+                "ISOLATION_BROKEN"
+              ]
+            },
+            "counts": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "adapter": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "starts",
+                    "node_egress_records",
+                    "observer_uncovered",
+                    "resets",
+                    "malformed_lines",
+                    "observer_uncovered_dropped"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "starts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "node_egress_records": {
+                      "type": "integer"
+                    },
+                    "observer_uncovered": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "ts_utc",
+                          "pid",
+                          "argv_head",
+                          "node_options_present"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "ts_utc": {
+                            "type": "string",
+                            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+                          },
+                          "pid": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4194303
+                          },
+                          "argv_head": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "node_options_present": {
+                            "type": "boolean"
+                          }
+                        }
+                      },
+                      "maxItems": 200
+                    },
+                    "resets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "exit_code",
+                          "timed_out",
+                          "output_sha256",
+                          "output_bytes",
+                          "truncated",
+                          "tokens",
+                          "tokens_found"
+                        ],
+                        "properties": {
+                          "exit_code": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "timed_out": {
+                            "type": "boolean"
+                          },
+                          "output_sha256": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{64}$"
+                              }
+                            ]
+                          },
+                          "output_bytes": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "truncated": {
+                            "type": "boolean"
+                          },
+                          "tokens": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "maxItems": 50
+                          },
+                          "tokens_found": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "malformed_lines": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "node_observer",
+                        "coverage"
+                      ],
+                      "properties": {
+                        "node_observer": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "coverage": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "observer_uncovered_dropped": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "versions": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "stage_execution": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "stop_reason",
+            "dropout_stage",
+            "unexecuted_stages"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "stop_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dropout_stage": {
+              "enum": [
+                "S2",
+                "S3",
+                "pass"
+              ]
+            },
+            "unexecuted_stages": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "S2",
+                  "S3"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "refusal": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "detail"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "started_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    },
+    "ended_utc": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+        }
+      ]
+    }
+  }
+}

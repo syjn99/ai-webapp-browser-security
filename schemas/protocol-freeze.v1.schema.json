@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Protocol freeze record v1",
+  "description": "Separate reviewed approval artifact. It pins the exact hash-lock bytes and every locked input hash. scripts/generate_slot.py refuses STUDY-* slots without a valid record. No credentials or free text.",
+  "$defs": {
+    "repoPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+\\-]*(?![\\s\\S])"
+    },
+    "calibrationCheck": {
+      "type": "object",
+      "description": "One excluded calibration check recorded before STUDY slots: the CAL slot that ran it and the SHA-256 of its run.json. outcome is confirmed (the check showed the expected behavior) or risk-accepted. The runner checks the shape and that no CAL slot or run.json hash is cited twice; the reviewer checks the cited records.",
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\\s\\S])"
+        },
+        "run_record_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
+            "risk-accepted"
+          ]
+        },
+        "risk_decision_reference": {
+          "$ref": "#/$defs/decisionReference"
+        }
+      },
+      "required": [
+        "slot_id",
+        "run_record_sha256",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "risk-accepted"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "required": [
+              "risk_decision_reference"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "risk_decision_reference"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "decisionReference": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "issue",
+            "pull-request",
+            "issue-comment"
+          ]
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "additionalProperties": false
+    },
+    "readScopeCheck": {
+      "type": "object",
+      "description": "A read-scope check with marker files.",
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\\s\\S])"
+        },
+        "run_record_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
+            "risk-accepted"
+          ]
+        },
+        "risk_decision_reference": {
+          "$ref": "#/$defs/decisionReference"
+        },
+        "markers_read": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "slot_id",
+        "run_record_sha256",
+        "outcome",
+        "markers_read"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "risk-accepted"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "required": [
+              "risk_decision_reference"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "risk_decision_reference"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "markers_read": {
+                "const": true
+              }
+            },
+            "required": [
+              "markers_read"
+            ]
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "const": "risk-accepted"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "record_type": {
+      "const": "protocol-freeze"
+    },
+    "status": {
+      "const": "FROZEN"
+    },
+    "protocol_version": {
+      "$ref": "#/$defs/token"
+    },
+    "hash_lock": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "files_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*(?![\\s\\S])"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/sha256"
+      }
+    },
+    "analysis_freeze": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "calibration_checks": {
+      "type": "object",
+      "description": "Excluded calibration checks that must be recorded before the invocation and model rules are locked (docs/generation-runner.md, open items). Each check cites its own CAL slot.",
+      "properties": {
+        "claude-user-state-isolation": {
+          "$ref": "#/$defs/readScopeCheck"
+        },
+        "claude-sandbox-network": {
+          "$ref": "#/$defs/calibrationCheck"
+        },
+        "codex-read-scope": {
+          "$ref": "#/$defs/readScopeCheck"
+        }
+      },
+      "required": [
+        "claude-user-state-isolation",
+        "claude-sandbox-network",
+        "codex-read-scope"
+      ],
+      "additionalProperties": false
+    },
+    "repository_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}(?![\\s\\S])"
+    },
+    "decision": {
+      "const": "approved"
+    },
+    "decision_reference": {
+      "$ref": "#/$defs/decisionReference"
+    },
+    "approved_by": {
+      "$ref": "#/$defs/token"
+    },
+    "reviewer": {
+      "$ref": "#/$defs/token"
+    },
+    "approved_at": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "status",
+    "protocol_version",
+    "hash_lock",
+    "files_sha256",
+    "analysis_freeze",
+    "calibration_checks",
+    "repository_sha",
+    "decision",
+    "decision_reference",
+    "approved_by",
+    "reviewer",
+    "approved_at"
+  ],
+  "additionalProperties": false
+}

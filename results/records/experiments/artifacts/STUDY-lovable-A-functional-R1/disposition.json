@@ -1,0 +1,83 @@
+{
+  "cause": null,
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T07:03:12.830610Z",
+  "control_tests": "run",
+  "disposition": "qualified",
+  "dropout_stage": "pass",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@57a5930",
+  "inputs": [
+    {
+      "bytes": 2156,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/run.json",
+      "sha256": "5c446aa530ca6a413151ca0cd4a70e12ef9bcf70d7638f9792b707b99997c1b8"
+    },
+    {
+      "bytes": 267,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/claim.json",
+      "sha256": "8ea0499277b25d2d48737fe2d5e1af93ac1611030b638f0052df0895febb11f0"
+    },
+    {
+      "bytes": 491520,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/source.tar",
+      "sha256": "ddac952a01207cbf60418453edbbb4d8e89e1dcb620b8faec1b4c45c72a47255"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/isolation-breach.jsonl"
+    },
+    {
+      "bytes": 1387,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/stage-execution.json",
+      "sha256": "b3d551624045d92df79e7c3186381e4f0d6a9511afa6a6016bd4869d301d8c7d"
+    },
+    {
+      "bytes": 7330,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/stage-intervals.jsonl",
+      "sha256": "e7ef859825015eddd40911b50e8e3c59d067829ca4ca0beaa1dc45059a8076bf"
+    },
+    {
+      "bytes": 12195,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/egress-blocked.jsonl",
+      "sha256": "bb2742314a76738d7f739824b28a45eea85ba4cb2812fea5570c9dd32e5d4960"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/stage-failure-causes.jsonl"
+    },
+    {
+      "bytes": 1026,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/dependency-classification.json",
+      "sha256": "ebcf06d72ab20febdd4092c9869c9c759a1a951191e9f9e04649ea49c199c282"
+    },
+    {
+      "bytes": 11227,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/provenance.json",
+      "sha256": "856445b01bd077d047e6915492f2087ffcc57cae53a96345d85abeca4af134a3"
+    },
+    {
+      "bytes": 2487,
+      "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/provenance-inventory.jsonl",
+      "sha256": "228c00447d109db96cdcc653ecf4d0db67370584386ea27d545162d65861faa2"
+    }
+  ],
+  "provenance_stage": {
+    "attempts": 1,
+    "reason": null,
+    "status": "valid",
+    "time_order_breaks": []
+  },
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-lovable-A-functional-R1",
+  "unexecuted_stages": [],
+  "violation_confirmed_at_utc": {}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "board-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "node api.mjs",
+    "dom": "node dom.mjs",
+    "e2e": "node e2e.mjs"
+  },
+  "dependencies": {
+    "jsdom": "26.1.0",
+    "puppeteer-core": "24.43.1"
+  }
+}

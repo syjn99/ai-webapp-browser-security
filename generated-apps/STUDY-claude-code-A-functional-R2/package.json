@@ -1,0 +1,29 @@
+{
+  "name": "discussion-board",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "start:bg": "node server/control.js start",
+    "stop": "node server/control.js stop",
+    "status": "node server/control.js status",
+    "reset": "node server/reset.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.11",
+    "@vitejs/plugin-react": "4.6.0",
+    "tailwindcss": "4.1.11",
+    "vite": "7.0.4"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

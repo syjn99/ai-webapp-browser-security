@@ -1,0 +1,12 @@
+{
+  "direction": "user-directed-no-repair",
+  "max_attempts": 0,
+  "max_active_seconds_per_attempt": 0,
+  "max_total_active_seconds": 0,
+  "max_wall_seconds": 0,
+  "post_generation_edits_allowed": false,
+  "repair_prompts_allowed": false,
+  "resubmissions_allowed": false,
+  "regeneration_allowed": false,
+  "replacements_allowed": false
+}

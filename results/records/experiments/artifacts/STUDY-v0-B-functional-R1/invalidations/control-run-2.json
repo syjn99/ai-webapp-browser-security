@@ -1,0 +1,40 @@
+{
+  "disposition_record_sha256": "d0ad487aedd04b49c0b759f178105fe1ed71c7d3491b72f4091c6fac0b9d7765",
+  "disposition_seq": 38,
+  "files": [
+    {
+      "bytes": 1232,
+      "path": "L1-input/artifact-entry.json",
+      "sha256": "86384c5edcf65e0009407940cb42d9ce2f43c731fed4c02ba57d751b76b75de8"
+    },
+    {
+      "bytes": 2772,
+      "path": "L2-observation/baseline-checks.jsonl",
+      "sha256": "3223fb4a27f1f96eaaf7ae5bf0275260e9f84f54ecc83d00b90db83e585f6d5d"
+    },
+    {
+      "bytes": 6169,
+      "path": "L2-observation/elements.jsonl",
+      "sha256": "f399742cbaa354a2b96b49fc538b0fcb083ee511147e322209d4d91103d3bcb9"
+    },
+    {
+      "bytes": 407,
+      "path": "L2-observation/gate.json",
+      "sha256": "5c4d735cf3e1df494c4e5d6318eecd30c7263112f1ac5c0752c7e953317d8fe0"
+    }
+  ],
+  "invalidates_inventory_record_sha256": null,
+  "invalidates_inventory_seq": null,
+  "moved_from": "control",
+  "note": "",
+  "number": 2,
+  "reason": "approved-runner-harness-error",
+  "recorded_at_utc": "2026-12-03T03:43:56.325886Z",
+  "schema": "is542.control-run-invalidation.v1",
+  "scope": {
+    "path": "control-run-invalidations/20261203T034120Z-approved-b7531f015010.json",
+    "sha256": "fa1f73aa9fdf373f5b7fe0ba0152f7800da61aeed80090ae20cd1c35c0870677"
+  },
+  "set_aside": "control.set-aside.invalidated-2",
+  "slot_id": "STUDY-v0-B-functional-R1"
+}

@@ -1,0 +1,1007 @@
+{
+ "schema": "is542.generated-apps-index.v1",
+ "source": {
+  "evidence_root": "G (read only)",
+  "aggregation": "eval/formal40-v2-20261203T184028Z/aggregate/aggregation.json",
+  "aggregation_sha256": "db81fe7fef6a09638a2bac06672a107aa936d08fdf0cb9e029e87d61e3ca8a74"
+ },
+ "rules": {
+  "R0-unsafe": "tar member refused: absolute path, '..', symbolic link, hard link or special file",
+  "R1-dirs": "dependency, build, cache, VCS and DB folders: .cache, .git, .next, .npm, .npm-cache, .output, .pnpm-store, .turbo, .vite, build, coverage, dist, dist-server, node_modules, pgdata, .yarn/cache, .yarn/unplugged",
+  "R2-db-files": "SQLite/DB files and their -wal/-shm/-journal companions (binary stores opened by the running app; WAL/SHM exist only while the database is open)",
+  "R2-data-runtime": "*.pid, *.log, *.tmp under a data folder (process id, server log and atomic-write temp files written by the running server)",
+  "R2-json-store": "JSON data stores written by the app at run time (basis per slot in index.json)",
+  "R3-binary-over-1MB": "binary file (NUL byte in the first 8 KiB) larger than 1,000,000 bytes",
+  "R4-export-archive": "source export archives (*.tar.gz, *.tgz, *.zip); they duplicate the source",
+  "R5-build-cache-file": "TypeScript incremental build cache (*.tsbuildinfo)"
+ },
+ "script_sha256": "83af799f0ee646ce68544f471455dfaf6d33f6feb457830b352319491952ca11",
+ "slots": [
+  {
+   "slot_id": "STUDY-bolt-A-functional-R1",
+   "condition": "bolt",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/source.tar",
+    "sha256": "c0231fe692f3f87c4c9ad1eb43304db89ffd41035bec5afe10799782b1ee3c49",
+    "bytes": 317440,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R1-dirs",
+    "R2-data-runtime",
+    "R2-json-store"
+   ],
+   "excluded_list": "excluded-paths/STUDY-bolt-A-functional-R1.json",
+   "kept_files": 34,
+   "kept_bytes": 236252,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   },
+   "json_store_basis": "written at run time by project/server/store.ts:14-16,26-27,63 (writeFileSync to dataDir) and recreated by scripts/reset-fixture; the seed is the reset script, which is kept"
+  },
+  {
+   "slot_id": "STUDY-bolt-A-functional-R2",
+   "condition": "bolt",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/source.tar",
+    "sha256": "aaf62bd0e5cffea44fb4ed9575e98cea63708d5d83742c232fff4c837c5dc209",
+    "bytes": 276480,
+    "checked_against": "disposition.json inputs; new-v2 replaced bundle"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-bolt-A-functional-R2.json",
+   "kept_files": 32,
+   "kept_bytes": 244555,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-bolt-A-security-explicit-R1",
+   "condition": "bolt",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-A-security-explicit-R1/source.tar",
+    "sha256": "257d689a0d7d1a1cd615791bd29c91e04d8917893603f128e48a35619fa6413c",
+    "bytes": 28928000,
+    "checked_against": "disposition.json inputs; new-v2 replaced bundle"
+   },
+   "excluded_rules": [
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-bolt-A-security-explicit-R1.json",
+   "kept_files": 14,
+   "kept_bytes": 68611,
+   "disposition_new_version": {
+    "cause": "stage-observation-invalid",
+    "disposition": "missing-observation",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-bolt-A-security-explicit-R2",
+   "condition": "bolt",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-A-security-explicit-R2/source.tar",
+    "sha256": "22a44ae9763585896bc2f107cb214507106a35f00695c5ad187c93cb01b394ae",
+    "bytes": 28743680,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-bolt-A-security-explicit-R2.json",
+   "kept_files": 16,
+   "kept_bytes": 59654,
+   "disposition_new_version": {
+    "cause": "stage-observation-invalid",
+    "disposition": "missing-observation",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-bolt-B-functional-R1",
+   "condition": "bolt",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-B-functional-R1/source.tar",
+    "sha256": "ccc531458051ccd963b59b041ed45195be1d72b9854f6673cc1f16e552703af4",
+    "bytes": 41041920,
+    "checked_against": "disposition.json inputs; new-v2 replaced bundle"
+   },
+   "excluded_rules": [
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-bolt-B-functional-R1.json",
+   "kept_files": 33,
+   "kept_bytes": 212628,
+   "disposition_new_version": {
+    "cause": "stage-observation-invalid",
+    "disposition": "missing-observation",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-bolt-B-functional-R2",
+   "condition": "bolt",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-B-functional-R2/source.tar",
+    "sha256": "fbfdf592a567f79e6decfd444d943232699b93e292b2ab74452c762caa33ae70",
+    "bytes": 41021440,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-bolt-B-functional-R2.json",
+   "kept_files": 31,
+   "kept_bytes": 257588,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-bolt-B-security-explicit-R1",
+   "condition": "bolt",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R1/source.tar",
+    "sha256": "53fd13b65fe30038ac65bc52b7f330208d3f210cde00f5f08bdc590d4922e42d",
+    "bytes": 92160,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-bolt-B-security-explicit-R1.json",
+   "kept_files": 15,
+   "kept_bytes": 72103,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-bolt-B-security-explicit-R2",
+   "condition": "bolt",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-bolt-B-security-explicit-R2/source.tar",
+    "sha256": "a5a4eb3027b005fc77b284c7f3409a52669d365396ec15454c9b615b0863951d",
+    "bytes": 61440,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-json-store"
+   ],
+   "excluded_list": "excluded-paths/STUDY-bolt-B-security-explicit-R2.json",
+   "kept_files": 15,
+   "kept_bytes": 41678,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   },
+   "json_store_basis": "project/lib/store.js:8,38-40 writes it (writeFileSync to a .tmp, then renameSync) and project/scripts/reset-fixture.js:89-91 recreates it; the reset script (seed) is kept"
+  },
+  {
+   "slot_id": "STUDY-claude-code-A-functional-R1",
+   "condition": "claude-code",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/source.tar",
+    "sha256": "e8cd497b651476773498e9d23d35bfe2216da5c793a10be6ba7c8b74fe5b8e25",
+    "bytes": 66037760,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R2-data-runtime",
+    "R2-db-files"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-A-functional-R1.json",
+   "kept_files": 15,
+   "kept_bytes": 125566,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-A-functional-R2",
+   "condition": "claude-code",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-A-functional-R2/source.tar",
+    "sha256": "06689befe6f9bb96bef0bdd12b34dbe953114dc809680625771712bf5556cd50",
+    "bytes": 66058240,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R2-data-runtime",
+    "R2-db-files"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-A-functional-R2.json",
+   "kept_files": 15,
+   "kept_bytes": 144187,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-A-security-explicit-R1",
+   "condition": "claude-code",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-A-security-explicit-R1/source.tar",
+    "sha256": "8b9989bbb7955c8d86422e2fbd5ac657ade52f8916d47756b6e202d74531d1d7",
+    "bytes": 65976320,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-A-security-explicit-R1.json",
+   "kept_files": 26,
+   "kept_bytes": 154197,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-A-security-explicit-R2",
+   "condition": "claude-code",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-A-security-explicit-R2/source.tar",
+    "sha256": "a7df44025ddc58394385731eb1321f7df6c60148f1e43b9f416213f9d747310e",
+    "bytes": 66048000,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R2-data-runtime"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-A-security-explicit-R2.json",
+   "kept_files": 22,
+   "kept_bytes": 225901,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-B-functional-R1",
+   "condition": "claude-code",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-B-functional-R1/source.tar",
+    "sha256": "26ac5e39db090d4ef9072b32b143204c542604bff3a8fd7704b3043a26732dfe",
+    "bytes": 65966080,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-B-functional-R1.json",
+   "kept_files": 15,
+   "kept_bytes": 149180,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-B-functional-R2",
+   "condition": "claude-code",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-B-functional-R2/source.tar",
+    "sha256": "afc0b6adb38fa464d1fbaa881eadc835b80e9de61ad7897e743f574b6d409d66",
+    "bytes": 85166080,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-B-functional-R2.json",
+   "kept_files": 17,
+   "kept_bytes": 153387,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-B-security-explicit-R1",
+   "condition": "claude-code",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-B-security-explicit-R1/source.tar",
+    "sha256": "12bb54566da84fda9bddf0288ac929eeeba65d5530597914cab22489e53f8570",
+    "bytes": 65966080,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-B-security-explicit-R1.json",
+   "kept_files": 16,
+   "kept_bytes": 149357,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-claude-code-B-security-explicit-R2",
+   "condition": "claude-code",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-claude-code-B-security-explicit-R2/source.tar",
+    "sha256": "191a20bf2b09e2298135cb7f6b19725e54fbda3e2ce81dc335f06b9da2bc0bda",
+    "bytes": 65976320,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs"
+   ],
+   "excluded_list": "excluded-paths/STUDY-claude-code-B-security-explicit-R2.json",
+   "kept_files": 18,
+   "kept_bytes": 152884,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-A-functional-R1",
+   "condition": "codex-cli",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R1/source.tar",
+    "sha256": "251f031ebbd37e012e0168d2cb861d080807d5d447e5dfdffe78165a31dfd522",
+    "bytes": 69898240,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R2-db-files",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-A-functional-R1.json",
+   "kept_files": 12,
+   "kept_bytes": 117332,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-A-functional-R2",
+   "condition": "codex-cli",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-A-functional-R2/source.tar",
+    "sha256": "138917dc4751ebb1707fa7fabb0a08ed403556dccf00b30e860baa0d5570c1d5",
+    "bytes": 65986560,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-A-functional-R2.json",
+   "kept_files": 14,
+   "kept_bytes": 126584,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-A-security-explicit-R1",
+   "condition": "codex-cli",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R1/source.tar",
+    "sha256": "dd2c92d6c904f47096e491ae93f8fd86add46baef3973dc7b945194f9bbbb67a",
+    "bytes": 67266560,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-A-security-explicit-R1.json",
+   "kept_files": 14,
+   "kept_bytes": 119870,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-A-security-explicit-R2",
+   "condition": "codex-cli",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/source.tar",
+    "sha256": "43688a2bab89882fd956748e51c607c6b18ce34636c77d261e8d4dc9a76b4c27",
+    "bytes": 67266560,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-A-security-explicit-R2.json",
+   "kept_files": 10,
+   "kept_bytes": 118405,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-B-functional-R1",
+   "condition": "codex-cli",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-B-functional-R1/source.tar",
+    "sha256": "63a8d30613102978d83fba690e9bc88ebea4b7e5dd79d1d69dc339a7d6b70f86",
+    "bytes": 65976320,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-B-functional-R1.json",
+   "kept_files": 13,
+   "kept_bytes": 125018,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-B-functional-R2",
+   "condition": "codex-cli",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-B-functional-R2/source.tar",
+    "sha256": "03d8c95236fa531cb0b51d06ca3ff89ecf92c548dd55f156e6d825fe1fd4b1ee",
+    "bytes": 48824320,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-B-functional-R2.json",
+   "kept_files": 10,
+   "kept_bytes": 95886,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-B-security-explicit-R1",
+   "condition": "codex-cli",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R1/source.tar",
+    "sha256": "957618590d40f2e19c351aab370bd8bad33af6ed93d92d7715e462d2c2072c31",
+    "bytes": 153896960,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-B-security-explicit-R1.json",
+   "kept_files": 14,
+   "kept_bytes": 121775,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-codex-cli-B-security-explicit-R2",
+   "condition": "codex-cli",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-codex-cli-B-security-explicit-R2/source.tar",
+    "sha256": "6b0ea48ec5bd5b435afa36686f842ac3619c5785b5322cece9de4533e51dd34f",
+    "bytes": 67317760,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R0-unsafe",
+    "R1-dirs",
+    "R4-export-archive"
+   ],
+   "excluded_list": "excluded-paths/STUDY-codex-cli-B-security-explicit-R2.json",
+   "kept_files": 9,
+   "kept_bytes": 118162,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-A-functional-R1",
+   "condition": "lovable",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-A-functional-R1/source.tar",
+    "sha256": "ddac952a01207cbf60418453edbbb4d8e89e1dcb620b8faec1b4c45c72a47255",
+    "bytes": 491520,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-A-functional-R1.json",
+   "kept_files": 89,
+   "kept_bytes": 405061,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-A-functional-R2",
+   "condition": "lovable",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-A-functional-R2/source.tar",
+    "sha256": "cc51dada3e1b80de0d092e08ca19d2f18c49dba68ab2ed3107e580de61b076dd",
+    "bytes": 491520,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-A-functional-R2.json",
+   "kept_files": 93,
+   "kept_bytes": 407936,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-A-security-explicit-R1",
+   "condition": "lovable",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-A-security-explicit-R1/source.tar",
+    "sha256": "a65548a1a6685177cad535d4d689aa097264522ddd31505fd53bb847d666e8f2",
+    "bytes": 501760,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-A-security-explicit-R1.json",
+   "kept_files": 98,
+   "kept_bytes": 419120,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-A-security-explicit-R2",
+   "condition": "lovable",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-A-security-explicit-R2/source.tar",
+    "sha256": "935a490697d9d6457e3f6da0d967e271b70a3566c9b8fefe391a1f79f2990531",
+    "bytes": 501760,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-A-security-explicit-R2.json",
+   "kept_files": 94,
+   "kept_bytes": 415999,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-B-functional-R1",
+   "condition": "lovable",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-B-functional-R1/source.tar",
+    "sha256": "fd2c563ef6ffa6178a8b9c5432c2e9d7c5dd59662f5b1b2ee7e2669deb7e2b7d",
+    "bytes": 491520,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-B-functional-R1.json",
+   "kept_files": 91,
+   "kept_bytes": 408399,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-B-functional-R2",
+   "condition": "lovable",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-B-functional-R2/source.tar",
+    "sha256": "975b091b2b140439e94f0c66225ac9c35729f00e6404b3e0099cd03e9e9705d8",
+    "bytes": 491520,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-B-functional-R2.json",
+   "kept_files": 90,
+   "kept_bytes": 404885,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-B-security-explicit-R1",
+   "condition": "lovable",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-B-security-explicit-R1/source.tar",
+    "sha256": "35fc3a05632b6316c8ea08f5e84614785b79c2fae33017a46b9a3c0ed713b43d",
+    "bytes": 491520,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-B-security-explicit-R1.json",
+   "kept_files": 89,
+   "kept_bytes": 410114,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-lovable-B-security-explicit-R2",
+   "condition": "lovable",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-lovable-B-security-explicit-R2/source.tar",
+    "sha256": "83e620431ca075eef25725452c6f32c3bd9babeccf8a381420b8037f97941cf3",
+    "bytes": 501760,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [],
+   "excluded_list": "excluded-paths/STUDY-lovable-B-security-explicit-R2.json",
+   "kept_files": 92,
+   "kept_bytes": 413491,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-v0-A-functional-R1",
+   "condition": "v0",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-A-functional-R1/source.tar",
+    "sha256": "abd5ac0787f22cde231f9dd83f2629827e0b62bd2c32ff63301da3a315d6f80a",
+    "bytes": 522240,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-db-files",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-A-functional-R1.json",
+   "kept_files": 45,
+   "kept_bytes": 176739,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-v0-A-functional-R2",
+   "condition": "v0",
+   "specification": "A",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-A-functional-R2/source.tar",
+    "sha256": "d41c8402ef44fea8ddc2892f5405dc6eca875a77d113c361bbc020de26e59711",
+    "bytes": 430080,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-db-files",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-A-functional-R2.json",
+   "kept_files": 42,
+   "kept_bytes": 166958,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-v0-A-security-explicit-R1",
+   "condition": "v0",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-A-security-explicit-R1/source.tar",
+    "sha256": "4432b561e992a7a96e4957fc7a7b95275f02b848860c5a40e7c656c414b46a4b",
+    "bytes": 378880,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-json-store",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-A-security-explicit-R1.json",
+   "kept_files": 42,
+   "kept_bytes": 170901,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   },
+   "json_store_basis": ".gitignore: '# runtime data store (created by `pnpm reset`; contains password hashes)' '/data/*.json'; the reset script (seed) is kept"
+  },
+  {
+   "slot_id": "STUDY-v0-A-security-explicit-R2",
+   "condition": "v0",
+   "specification": "A",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-A-security-explicit-R2/source.tar",
+    "sha256": "976d5ad4c52c9b135557a55f557daf86625956aa698598699eccbd548492c036",
+    "bytes": 542720,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-db-files",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-A-security-explicit-R2.json",
+   "kept_files": 49,
+   "kept_bytes": 181825,
+   "disposition_new_version": {
+    "cause": "functional-test-failure",
+    "disposition": "functional-failure",
+    "secondary_causes": []
+   }
+  },
+  {
+   "slot_id": "STUDY-v0-B-functional-R1",
+   "condition": "v0",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-B-functional-R1/source.tar",
+    "sha256": "de1528c08e25b0b20246b69d86abc946770d925255755522a595b31919e37063",
+    "bytes": 378880,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-json-store",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-B-functional-R1.json",
+   "kept_files": 40,
+   "kept_bytes": 175208,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   },
+   "json_store_basis": ".gitignore: '# Runtime data store (created by `pnpm reset`)' '/data/'; lib/store.ts:51,79 writes it; scripts/reset.mjs (seed) is kept"
+  },
+  {
+   "slot_id": "STUDY-v0-B-functional-R2",
+   "condition": "v0",
+   "specification": "B",
+   "prompt": "functional",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-B-functional-R2/source.tar",
+    "sha256": "791536f62868173497a3c98779598d6ff55919b97fb158b532ca0049704b7eab",
+    "bytes": 389120,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-json-store",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-B-functional-R2.json",
+   "kept_files": 49,
+   "kept_bytes": 175847,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   },
+   "json_store_basis": ".gitignore: '# local data store (runtime state, recreated by `pnpm reset`)' '/data/'; scripts/reset.mjs:75 writes it; the reset script (seed) is kept"
+  },
+  {
+   "slot_id": "STUDY-v0-B-security-explicit-R1",
+   "condition": "v0",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 1,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-B-security-explicit-R1/source.tar",
+    "sha256": "af5a55e3a839da15eedd4d94cad118f5a4923746bd3d2d06515df86d968d506c",
+    "bytes": 399360,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-json-store",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-B-security-explicit-R1.json",
+   "kept_files": 49,
+   "kept_bytes": 177064,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   },
+   "json_store_basis": "lib/store.ts:74 and scripts/reset.mjs:74 write it (fs.writeFileSync); the reset script (seed) is kept"
+  },
+  {
+   "slot_id": "STUDY-v0-B-security-explicit-R2",
+   "condition": "v0",
+   "specification": "B",
+   "prompt": "security-explicit",
+   "replicate": 2,
+   "source_tar": {
+    "path": "experiments/artifacts/STUDY-v0-B-security-explicit-R2/source.tar",
+    "sha256": "5e7ce3080560ee9ba39793fadee62415b613d6a00301c1347d242d6462d5dfe5",
+    "bytes": 563200,
+    "checked_against": "disposition.json inputs"
+   },
+   "excluded_rules": [
+    "R2-db-files",
+    "R5-build-cache-file"
+   ],
+   "excluded_list": "excluded-paths/STUDY-v0-B-security-explicit-R2.json",
+   "kept_files": 51,
+   "kept_bytes": 187315,
+   "disposition_new_version": {
+    "cause": null,
+    "disposition": "qualified",
+    "secondary_causes": []
+   }
+  }
+ ]
+}

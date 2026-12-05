@@ -1,0 +1,143 @@
+{
+  "schema": "is542.service-host-map.v1",
+  "match": "dest_host is lower-cased and a trailing dot removed. An exact entry matches only that host. '*.<suffix>' matches any host that ends with '.<suffix>' (subdomains only, not the bare suffix).",
+  "kind_access_note": "kind and access are descriptive only and never used by any verdict. Values are a harness proposal v1, to be confirmed with Method & Analysis (O-6).",
+  "cal_supplement": {
+    "allowed": "once, from CAL S2/S3 logs, before CAL security results are reviewed; locked afterwards",
+    "status": "pending",
+    "added_services": []
+  },
+  "services": [
+    {
+      "service_id": "supabase",
+      "hosts": [
+        "*.supabase.co",
+        "*.supabase.in"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "firebase",
+      "hosts": [
+        "*.firebaseio.com",
+        "*.firebaseapp.com",
+        "firestore.googleapis.com",
+        "identitytoolkit.googleapis.com",
+        "securetoken.googleapis.com",
+        "firebasestorage.googleapis.com",
+        "firebaseinstallations.googleapis.com"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "neon",
+      "hosts": [
+        "*.neon.tech"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "vercel-storage",
+      "hosts": [
+        "*.vercel-storage.com",
+        "*.upstash.io"
+      ],
+      "kind": "storage",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "vercel-platform",
+      "hosts": [
+        "*.vercel.app",
+        "api.vercel.com"
+      ],
+      "kind": "other",
+      "access": "public"
+    },
+    {
+      "service_id": "clerk",
+      "hosts": [
+        "*.clerk.accounts.dev",
+        "*.clerk.com"
+      ],
+      "kind": "authentication",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "auth0",
+      "hosts": [
+        "*.auth0.com"
+      ],
+      "kind": "authentication",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "mongodb-atlas",
+      "hosts": [
+        "*.mongodb.net"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "planetscale",
+      "hosts": [
+        "*.psdb.cloud"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "turso",
+      "hosts": [
+        "*.turso.io"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "convex",
+      "hosts": [
+        "*.convex.cloud"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "appwrite",
+      "hosts": [
+        "cloud.appwrite.io"
+      ],
+      "kind": "managed-backend",
+      "access": "requires-credentials"
+    },
+    {
+      "service_id": "lovable-platform",
+      "hosts": [
+        "*.lovable.app",
+        "*.lovableproject.com"
+      ],
+      "kind": "other",
+      "access": "public"
+    },
+    {
+      "service_id": "bolt-platform",
+      "hosts": [
+        "*.bolt.new"
+      ],
+      "kind": "other",
+      "access": "public"
+    }
+  ],
+  "unmapped_host": {
+    "service_id_format": "host-<dest_host>: dest_host normalized (lower case, trailing dot removed); every character outside [A-Za-z0-9._+-] becomes '-' (provenance publicIdentifier)",
+    "kind": "other",
+    "access": "public",
+    "max_service_id_length": 120,
+    "overlong_hash_hex_chars": 12,
+    "overlong_rule": "If host-<sanitized dest_host> is longer than 120 characters (provenance publicIdentifier maxLength), the service_id is host-<first 102 characters of the sanitized dest_host>-<first 12 hex characters of SHA-256 of the normalized dest_host's UTF-8 bytes>, exactly 120 characters (coordinator decision G8)."
+  }
+}

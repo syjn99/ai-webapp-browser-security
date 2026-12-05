@@ -1,0 +1,73 @@
+{
+  "attestation": null,
+  "cli": null,
+  "disposition_code": null,
+  "ended_at": "2026-12-01T02:55:40Z",
+  "execution_mode": "web-builder-export",
+  "exit_code": null,
+  "export_input": {
+    "kind": "zip",
+    "sha256": "dbcd6db925d765e129a2ae21b9ac2a8926f21923e07c92847795d7fe26c69461"
+  },
+  "external_dependencies": [],
+  "failure_reasons": [],
+  "hash_lock_sha256": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+  "invocation": null,
+  "isolation": {
+    "auth_copy_removed": null,
+    "env_names": [],
+    "home": "not-applicable",
+    "path_entries": []
+  },
+  "logs": null,
+  "matrix": {
+    "path": "experiments/specs/study-matrix.v2.json",
+    "sha256": "446683374853dfef2a11262bf68ca34156e5206a5248c0275cf82e49313742a9"
+  },
+  "model": {
+    "builder_version": "not-exposed",
+    "generation_date": "2026-12-01",
+    "mode": "default",
+    "pinnable": false,
+    "value": "not pinnable"
+  },
+  "model_usage": null,
+  "namespace": "study",
+  "platform": "v0",
+  "prompt": {
+    "bytes": 17868,
+    "path": "experiments/prompts/app-B.security-explicit.v1.txt",
+    "sha256": "b857706cbbc7f0db4556c79601b4ef429a766d29153d1102f6525eb7288aa666"
+  },
+  "prompt_condition": "security-explicit",
+  "protocol_freeze": {
+    "path": "experiments/protocol/protocol-freeze.v1.json",
+    "sha256": "558d5b3764e6858b25199e72a37e264ebfb9567fda4b0e97a226b74b3a03ba64"
+  },
+  "record_type": "generation-run",
+  "replicate": 2,
+  "runner": {
+    "git_dirty": false,
+    "git_sha": "30065de2b63eb4b53e32726ce1f2d43ba0813c02"
+  },
+  "safety_monitor": null,
+  "safety_stop": null,
+  "scaffold": null,
+  "schedule": {
+    "path": "experiments/protocol/generation-schedule.draft.v1.json",
+    "position": 37,
+    "sha256": "8cd1a29a7d9bc3f5b85017439fdb4ce85f22d3bb66cba9ec950ab190532b294e"
+  },
+  "schema_version": "1",
+  "slot_id": "STUDY-v0-B-security-explicit-R2",
+  "source_tar": {
+    "bytes": 563200,
+    "path": "source.tar",
+    "sha256": "5e7ce3080560ee9ba39793fadee62415b613d6a00301c1347d242d6462d5dfe5"
+  },
+  "specification": "B",
+  "started_at": "2026-12-01T02:44:56Z",
+  "status": "succeeded",
+  "timed_out": false,
+  "timeout_seconds": 1800
+}

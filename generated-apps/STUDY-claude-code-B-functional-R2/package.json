@@ -1,0 +1,29 @@
+{
+  "name": "support-desk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/server.js",
+    "stop": "node scripts/stop.js",
+    "reset": "node scripts/reset.js",
+    "test:e2e": "node tests/acceptance.mjs",
+    "test:api": "node tests/api-smoke.mjs"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.11",
+    "@vitejs/plugin-react": "4.6.0",
+    "playwright": "1.65.1",
+    "tailwindcss": "4.1.11",
+    "vite": "7.0.4"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

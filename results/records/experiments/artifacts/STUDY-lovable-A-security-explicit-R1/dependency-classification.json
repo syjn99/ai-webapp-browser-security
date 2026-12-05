@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T06:58:57.382148Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7498,
+      "path": "experiments/artifacts/STUDY-lovable-A-security-explicit-R1/stage-intervals.jsonl",
+      "sha256": "66333d5214f226cb66dbf483c5f0535e63385389ed07059298bd77044080d269"
+    },
+    {
+      "bytes": 12904,
+      "path": "experiments/artifacts/STUDY-lovable-A-security-explicit-R1/egress-blocked.jsonl",
+      "sha256": "8ce36067a52cdc7f3bc58f86db347fdf65ada1b30032467d929363f822fcf86b"
+    },
+    {
+      "bytes": 1394,
+      "path": "experiments/artifacts/STUDY-lovable-A-security-explicit-R1/stage-execution.json",
+      "sha256": "bb90eeb73cb5c1b3d544957bd5adb8d816f0e39879c7016c711ae6fc9a6c4c98"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-lovable-A-security-explicit-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

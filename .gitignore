@@ -1,0 +1,51 @@
+# Python project environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.uv-cache/
+
+# Generated application dependencies and builds
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Security-tool scans and temporary captures
+.zap/
+*.har
+*.pcap
+
+# Dedicated testbed CA, leaf keys, browser/NSS profiles, synthetic state and logs
+/.local/testbed/
+
+# Secrets and local environment data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python test caches and isolated environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Generated slot evidence: commit deliberately (git add -f) after redaction review
+experiments/artifacts/
+
+# Output folder of the reproduction commands in docs/reproduce.md
+/out/

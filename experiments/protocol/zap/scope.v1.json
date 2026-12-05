@@ -1,0 +1,33 @@
+{
+  "schema": "is542.zap-scope.v1",
+  "purpose": "Scope rules for the local-only ZAP procedure. Only the listed testbed origin may be reached. The scope guard never forwards any other destination. A browser request to another host (a page's subresource or a top-level navigation) is blocked and recorded, and the scan goes on; only a request ZAP builds itself (no browser fetch metadata) or an unreadable request aborts the run. ZAP's pseudo-host 'zap' is answered by the guard itself. ZAP observations are raw leads, never verdict evidence (control adjudication draft, 'Tool observations'; analysis plan 6.2).",
+  "allowed_origins": [
+    {
+      "scheme": "https",
+      "host": "victim.test",
+      "port": 8443
+    }
+  ],
+  "loopback_target": "127.0.0.1",
+  "scope_guard": {
+    "host": "127.0.0.1",
+    "port": 3128,
+    "on_unlisted_destination": "abort",
+    "on_browser_subresource": "block-and-record",
+    "local_pseudo_hosts": [
+      "zap"
+    ]
+  },
+  "container": {
+    "network": "none",
+    "interfaces": [
+      "lo"
+    ]
+  },
+  "plan_files": {
+    "A": "experiments/protocol/zap/plan-A.v1.json",
+    "B": "experiments/protocol/zap/plan-B.v1.json"
+  },
+  "command_file": "experiments/protocol/zap/command.v1.json",
+  "image_pin_file": "experiments/protocol/zap/image-pin.v1.json"
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.version-stop-release.v1",
+  "title": "Release of a CLI version stop v1",
+  "description": "Written once by `scripts/generate_slot.py release-version-stop` in experiments/artifacts/<slot>/. A slot is stopped when its cli-version-after.json does not match (or cannot be read or validated), or when cli-version-check.pending is left after the run (the check never finished). Until it exists, `run`, `prompt` and `receive-export` refuse every next slot in the same output folder. It changes no other file. Exactly one of `cli_version_after_sha256` and `pending_marker_sha256` is set: the SHA-256 of the file that stopped the slot at release time. If that file changes, the stop is in force again. No paths, host names or environment values.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "is542.version-stop-release.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^(?:STUDY-[a-z0-9-]+-[AB]-(?:functional|security-explicit)-R[0-9]+|CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\s\\S])"
+    },
+    "released_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z(?![\\s\\S])"
+    },
+    "released_by": {
+      "description": "Public name token of the person who released the stop.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+\\-]*(?![\\s\\S])"
+    },
+    "reason": {
+      "description": "",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "cli_version_after_sha256": {
+      "description": "SHA-256 of cli-version-after.json in the same folder when the stop was released, or null if the release is based on the pending marker.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      ]
+    },
+    "pending_marker_sha256": {
+      "description": "SHA-256 of cli-version-check.pending in the same folder when the stop was released (no usable cli-version-after.json), or null.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "slot_id",
+    "released_at_utc",
+    "released_by",
+    "reason",
+    "cli_version_after_sha256",
+    "pending_marker_sha256"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "cli_version_after_sha256": {
+          "type": "string"
+        },
+        "pending_marker_sha256": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "cli_version_after_sha256": {
+          "type": "null"
+        },
+        "pending_marker_sha256": {
+          "type": "string"
+        }
+      }
+    }
+  ]
+}

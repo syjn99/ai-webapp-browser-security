@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-03T18:35:27.916596Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 4352,
+      "path": "experiments/artifacts/STUDY-bolt-A-security-explicit-R1/stage-intervals.jsonl",
+      "sha256": "3260b28587fb4c30d30ac28bff142859e75eec69caa7967d87d704c18080197b"
+    },
+    {
+      "bytes": 1404,
+      "path": "experiments/artifacts/STUDY-bolt-A-security-explicit-R1/stage-execution.json",
+      "sha256": "c6ba02cde441d8b020084e9531519e1fa7e2124f6b4aef0c3249f8edb8946007"
+    },
+    {
+      "bytes": 29,
+      "path": "experiments/artifacts/STUDY-bolt-A-security-explicit-R1/error-texts/f096139d6ad47c7aedfcd870e6dfba40cf15712a4e724777925b0a46639d4d74.txt",
+      "sha256": "f096139d6ad47c7aedfcd870e6dfba40cf15712a4e724777925b0a46639d4d74"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-bolt-A-security-explicit-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

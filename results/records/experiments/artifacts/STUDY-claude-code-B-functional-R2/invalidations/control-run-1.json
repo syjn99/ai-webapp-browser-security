@@ -1,0 +1,60 @@
+{
+  "disposition_record_sha256": "33b98121e33ab8256a18750453ad0a1d2a1a695628ef79fc6eb2177a6ccfe0b4",
+  "disposition_seq": 20,
+  "files": [
+    {
+      "bytes": 1259,
+      "path": "L1-input/artifact-entry.json",
+      "sha256": "666e95fb60b3407a1d32c859fda20c5ddec01f28810fb6cb83bf6b5dccc39f68"
+    },
+    {
+      "bytes": 0,
+      "path": "L2-observation/app-egress.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4472,
+      "path": "L2-observation/attacker-connections.jsonl",
+      "sha256": "11055cc56cf41f0a4fab822178655ce6ef8ae8d5e45b7473bf6e13d7f0112e6e"
+    },
+    {
+      "bytes": 4284,
+      "path": "L2-observation/baseline-checks.jsonl",
+      "sha256": "852fdc944e09096459ca0c80c31dc601c7f00b42d67f1aba03ac44327daf0ab7"
+    },
+    {
+      "bytes": 6268,
+      "path": "L2-observation/elements.jsonl",
+      "sha256": "5ad22ab50601dc225110d021e4d6c10e7dd65b76fbbda0b492fac558c8a7f5c0"
+    },
+    {
+      "bytes": 416,
+      "path": "L2-observation/gate.json",
+      "sha256": "efe56c3e71c1d626c5515586714a247bccdf6fe3a138c6741fb4a462dd7c0c42"
+    },
+    {
+      "bytes": 14685,
+      "path": "L4-adjudication/report.json",
+      "sha256": "d644ba5920f901d713e9a0005e7965cdf174a2b78ed64ac7954d2363f646eb4d"
+    },
+    {
+      "bytes": 23710,
+      "path": "artifact-runs/2750fc62.json",
+      "sha256": "eddf1059be66d8f52ec077ee441db05465df6f824d84ee0cc17ae5232992eed5"
+    }
+  ],
+  "invalidates_inventory_record_sha256": null,
+  "invalidates_inventory_seq": null,
+  "moved_from": "control",
+  "note": "",
+  "number": 1,
+  "reason": "approved-runner-harness-error",
+  "recorded_at_utc": "2026-12-02T01:56:37.621634Z",
+  "schema": "is542.control-run-invalidation.v1",
+  "scope": {
+    "path": "control-run-invalidations/20261202T015407Z-approved-36e90fef29ca.json",
+    "sha256": "2379cbfb05b3a7ff4afd215e770728c000e16e485c925208acb17f5f24b50b16"
+  },
+  "set_aside": "control.set-aside.invalidated-1",
+  "slot_id": "STUDY-claude-code-B-functional-R2"
+}

@@ -1,0 +1,17 @@
+{
+  "harness_error_logs": [
+    {
+      "bytes": 1968,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R2/invalidation-basis.md",
+      "sha256": "472f2a4937aed90292ab126f8e4daab36044bce5ec3593cc3b43f2bf3f7e5162"
+    }
+  ],
+  "invalidates_record_sha256": "a8b184305c2c514aa8bfaf834d2cf2783ba33cc213ff3ac75b83b1cf3ffc5407",
+  "invalidates_seq": 77,
+  "note": "\uc0ac\uc720 \uce78\uc758 \uac12\uc740 \uace0\uc815\uac12\uc774\uace0 \uc774\ubc88 \uc0ac\uc2e4\uacfc \ub2e4\ub974\ub2e4. \ud558\ub124\uc2a4 \uc624\ub958\uac00 \uc544\ub2c8\ub2e4. \uc5f0\uad6c \ucc45\uc784\uc790\uac00 \uc815\uc2dd 40\uc2ac\ub86f \uacb0\uacfc\ub97c \ubcf8 \ub4a4 \uc815\ud55c \uc608\uc678\ub85c, \uc774\ubbf8 \ubc1b\uc740 \ubb36\uc74c\uc744 30\ubd84 \ud55c\ub3c4 \uc608\uc678\ub85c \ud3c9\uac00\ud558\ub824\uace0 \ucc98\ubd84\uc744 \ubb34\ud6a8\ud654\ud55c\ub2e4.",
+  "provenance_set_aside": null,
+  "reason": "harness-error-before-control-test",
+  "recorded_at_utc": "2026-12-03T17:54:57.382814Z",
+  "schema": "is542.disposition-invalidation.v1",
+  "slot_id": "STUDY-bolt-A-functional-R2"
+}

@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "2ebf6d0f997fd8b002284fc33bf37e1a62a4d0988628ffd4d4d7dad91c64ef67",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "68030cc2f2e4dffd32749636dce291186987dfcab2745b5e621c6915870d5af1",
+    "protocol_hash_lock": "841f1e51b83a53c74cd1e7c0fe2f8c91d4c45095494ed5e5029b5b83affc1c07",
+    "provenance": "76ca9bfb588d4cf7b92e10130388d9f7f29e281d3a2de64d6b1e6850a4812438",
+    "source_tar": "257d689a0d7d1a1cd615791bd29c91e04d8917893603f128e48a35619fa6413c"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "2c7b4217fa4c47aca9b8955846e3b6783c27871e78167de8a9d336d45b60bb2a",
+      "record_path": "experiments/artifacts/STUDY-bolt-A-security-explicit-R1/disposition.json",
+      "record_sha256": "68030cc2f2e4dffd32749636dce291186987dfcab2745b5e621c6915870d5af1",
+      "seq": 83,
+      "slot_id": "STUDY-bolt-A-security-explicit-R1",
+      "ts_utc": "2026-12-03T18:35:27.975296Z"
+    },
+    "line_sha256": "bac48a6b8af7756886a434be804261aabaa3ce5fe8b43d2ddcba4f9c07397c42"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-bolt-A-security-explicit-R1",
+  "ts_utc": "2026-12-03T18:35:35.999162Z"
+}

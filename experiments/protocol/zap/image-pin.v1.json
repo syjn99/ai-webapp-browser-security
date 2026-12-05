@@ -1,0 +1,39 @@
+{
+  "schema": "is542.zap-image-pin.v1",
+  "purpose": "ZAP container image pin for the local-only procedure. Recorded from an anonymous read of the Docker Hub registry manifests before any pull. The image is pulled and run only by this arm64 manifest digest.",
+  "repository": "docker.io/zaproxy/zap-stable",
+  "registry_read": {
+    "retrieved_utc": "2026-11-24T13:16:33Z",
+    "tags_resolving_to_index": [
+      "2.17.0",
+      "latest",
+      "20261103"
+    ],
+    "index_media_type": "application/vnd.oci.image.index.v1+json",
+    "index_digest": "sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+    "index_body_sha256_matches_digest": true,
+    "platforms": {
+      "linux/amd64": "sha256:c2d63bbb2d907a5c5257914fb20e26e969c92b25f265def7f89f08203f912882",
+      "linux/arm64": "sha256:0b8847b2c722b16f0964431aabcbb499560a1f17e8698d52326d82db29efac1d"
+    },
+    "arm64_manifest_body_sha256_matches_digest": true,
+    "arm64_config_digest": "sha256:2233a572133cd69f1d3c610400b2b6ff56c5bc7615b193bca9dd8999214c3070",
+    "arm64_config_body_sha256_matches_digest": true,
+    "arm64_layers": 20,
+    "arm64_compressed_bytes": 1169359316,
+    "config_created_utc": "2026-11-03T12:32:26.654521686Z",
+    "config_user": "zap",
+    "config_java_home": "/usr/lib/jvm/java-17-openjdk-arm64",
+    "config_base": "debian bookworm (arm64)",
+    "config_apt_packages_include": [
+      "openjdk-17-jdk",
+      "python3-pip",
+      "firefox-esr",
+      "xvfb"
+    ],
+    "source_commit_label": "528bdf4c8c808342cb1f12314a2492c8d3e0b551"
+  },
+  "pinned_reference": "zaproxy/zap-stable@sha256:0b8847b2c722b16f0964431aabcbb499560a1f17e8698d52326d82db29efac1d",
+  "expected_architecture": "arm64",
+  "pull": null
+}

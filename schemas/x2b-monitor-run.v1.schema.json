@@ -1,0 +1,672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "X-2b monitor-only run record v1",
+  "description": "A prompt-less CLI reproduction (step 2) or a 1800 s idle watch (step 3) under the X-2 monitor of scripts/generate_slot.py. No slot is claimed. HOME paths are lstat only and never hashed.",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+\\-]*(?![\\s\\S])"
+    },
+    "repoPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*(?![\\s\\S])"
+    },
+    "statValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "f",
+                "d",
+                "l",
+                "o"
+              ]
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mtime_ns": {
+              "type": "integer"
+            },
+            "ctime_ns": {
+              "type": "integer"
+            },
+            "inode": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "size",
+            "mtime_ns",
+            "ctime_ns",
+            "inode"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "record_type": {
+      "const": "x2b-monitor-run"
+    },
+    "purpose": {
+      "enum": [
+        "cli-reproduction",
+        "idle-watch"
+      ]
+    },
+    "platform": {
+      "enum": [
+        "codex-cli",
+        "claude-code",
+        null
+      ]
+    },
+    "invocation_file_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "runner": {
+      "type": "object",
+      "properties": {
+        "git_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}(?![\\s\\S])"
+        },
+        "git_dirty": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "git_sha",
+        "git_dirty"
+      ],
+      "additionalProperties": false
+    },
+    "started_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ended_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "static_check": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "first_read_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "second_read_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "interval_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "first_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "second_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "entries": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "first_read_at",
+            "second_read_at",
+            "interval_seconds",
+            "first_sha256",
+            "second_sha256",
+            "entries"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "executable": {
+              "enum": [
+                "codex",
+                "claude"
+              ]
+            },
+            "binary_path": {
+              "type": "string",
+              "maxLength": 300,
+              "pattern": "^/[A-Za-z0-9._/+@-]*(?![\\s\\S])"
+            },
+            "args": {
+              "type": "array",
+              "maxItems": 1,
+              "items": {
+                "enum": [
+                  "--version",
+                  "-v",
+                  "-V",
+                  "--help",
+                  "-h"
+                ]
+              },
+              "minItems": 1
+            },
+            "cli_version": {
+              "$ref": "#/$defs/token"
+            },
+            "started_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "ended_at": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/timestamp"
+                }
+              ]
+            },
+            "exit_code": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "timed_out": {
+              "type": "boolean"
+            },
+            "logs": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "stdout_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "stderr_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "complete": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "stdout_sha256",
+                    "stderr_sha256",
+                    "complete"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "executable",
+            "binary_path",
+            "args",
+            "cli_version",
+            "started_at",
+            "ended_at",
+            "exit_code",
+            "timed_out",
+            "logs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "watch_seconds": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ]
+    },
+    "interrupted": {
+      "type": "boolean"
+    },
+    "safety_monitor": {
+      "type": "object",
+      "properties": {
+        "poll_seconds": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 60
+        },
+        "stopped": {
+          "type": "boolean"
+        },
+        "gaps": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "started_at": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "ended_at": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/timestamp"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "started_at",
+              "ended_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 204,
+          "items": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "enum": [
+                  "trigger",
+                  "record"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "repository",
+                  "home"
+                ]
+              },
+              "path": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/repoPath"
+                  }
+                ]
+              },
+              "change": {
+                "enum": [
+                  "created",
+                  "modified",
+                  "deleted",
+                  "ctime-only"
+                ]
+              },
+              "before": {
+                "$ref": "#/$defs/statValue"
+              },
+              "after": {
+                "$ref": "#/$defs/statValue"
+              },
+              "sha256": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/sha256"
+                  }
+                ]
+              },
+              "detected_at": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "during_run": {
+                "type": "boolean"
+              },
+              "triggers": {
+                "type": "boolean"
+              },
+              "last_unchanged_at": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/timestamp"
+                  }
+                ],
+                "description": "Start of the last successful poll before detection; the path still had its previous value then."
+              },
+              "last_detected_at": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "observations": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "list",
+              "scope",
+              "path",
+              "change",
+              "before",
+              "after",
+              "sha256",
+              "detected_at",
+              "during_run",
+              "triggers",
+              "last_unchanged_at",
+              "last_detected_at",
+              "observations"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "scope": {
+                      "const": "home"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "sha256": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "list": {
+                      "const": "trigger"
+                    },
+                    "change": {
+                      "enum": [
+                        "created",
+                        "modified",
+                        "deleted"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "triggers": {
+                      "const": true
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "triggers": {
+                      "const": false
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "last_poll_at": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/timestamp"
+            }
+          ]
+        },
+        "dropped_events": {
+          "type": "object",
+          "description": "Paths with a change that got no event because their bucket was full (one event per path; caps: trigger 50, ctime 50, record 100, credential 4). trigger > 0 means some trigger events are missing.",
+          "properties": {
+            "trigger": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ctime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "record": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "credential": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "trigger",
+            "ctime",
+            "record",
+            "credential"
+          ],
+          "additionalProperties": false
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "true if any dropped_events count is above 0."
+        },
+        "first_trigger": {
+          "description": "The first trigger-list change other than ctime, kept even when its event did not fit; null if none.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "enum": [
+                    "repository",
+                    "home"
+                  ]
+                },
+                "path": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/repoPath"
+                    }
+                  ]
+                },
+                "detected_at": {
+                  "$ref": "#/$defs/timestamp"
+                },
+                "last_unchanged_at": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/timestamp"
+                    }
+                  ]
+                },
+                "during_run": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "scope",
+                "path",
+                "detected_at",
+                "last_unchanged_at",
+                "during_run"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "poll_seconds",
+        "last_poll_at",
+        "dropped_events",
+        "stopped",
+        "gaps",
+        "events",
+        "truncated",
+        "first_trigger"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stopped": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "first_trigger": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "first_trigger": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stopped": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trigger_changes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "purpose",
+    "platform",
+    "invocation_file_sha256",
+    "runner",
+    "started_at",
+    "ended_at",
+    "static_check",
+    "command",
+    "watch_seconds",
+    "interrupted",
+    "safety_monitor",
+    "trigger_changes"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "cli-reproduction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "platform": {
+            "enum": [
+              "codex-cli",
+              "claude-code"
+            ]
+          },
+          "static_check": {
+            "type": "object"
+          },
+          "command": {
+            "type": "object"
+          },
+          "watch_seconds": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "platform": {
+            "type": "null"
+          },
+          "static_check": {
+            "type": "null"
+          },
+          "command": {
+            "type": "null"
+          },
+          "watch_seconds": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  ]
+}

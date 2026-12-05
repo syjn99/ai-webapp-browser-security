@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "b3515a9e1e8fbf4cbb4f3dd7b4e26394e884c03b0099337ce1e2820f10520ca7",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "334e439a4729c1e01a35728f0392ee4a63ac6652ed697cf2f8efed3b97eb6a35",
+    "protocol_hash_lock": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+    "provenance": "856445b01bd077d047e6915492f2087ffcc57cae53a96345d85abeca4af134a3",
+    "source_tar": "ddac952a01207cbf60418453edbbb4d8e89e1dcb620b8faec1b4c45c72a47255"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "698068cce789a5b8d5ae8ecc6eb6d146b0d13718108b128f39bec10d7e3a8e04",
+      "record_path": "experiments/artifacts/STUDY-lovable-A-functional-R1/disposition.json",
+      "record_sha256": "334e439a4729c1e01a35728f0392ee4a63ac6652ed697cf2f8efed3b97eb6a35",
+      "seq": 8,
+      "slot_id": "STUDY-lovable-A-functional-R1",
+      "ts_utc": "2026-11-30T07:03:12.831226Z"
+    },
+    "line_sha256": "bb3fd9319dc4e0b3187cbef9fda371eb34a4307f1b29f9a36bf605c742410396"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-lovable-A-functional-R1",
+  "ts_utc": "2026-11-30T21:15:50.065035Z"
+}

@@ -1,0 +1,326 @@
+{
+  "algorithm": "sha256-mirrored-blocks-v1",
+  "seed": 5420506,
+  "rows": [
+    {
+      "position": 1,
+      "platform": "bolt",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-bolt-A-functional-R1"
+    },
+    {
+      "position": 2,
+      "platform": "bolt",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-bolt-A-security-explicit-R1"
+    },
+    {
+      "position": 3,
+      "platform": "v0",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-v0-B-functional-R1"
+    },
+    {
+      "position": 4,
+      "platform": "v0",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-v0-B-security-explicit-R1"
+    },
+    {
+      "position": 5,
+      "platform": "codex-cli",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-codex-cli-A-security-explicit-R1"
+    },
+    {
+      "position": 6,
+      "platform": "codex-cli",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-codex-cli-A-functional-R1"
+    },
+    {
+      "position": 7,
+      "platform": "lovable",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-lovable-B-functional-R1"
+    },
+    {
+      "position": 8,
+      "platform": "lovable",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-lovable-B-security-explicit-R1"
+    },
+    {
+      "position": 9,
+      "platform": "bolt",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-bolt-B-security-explicit-R1"
+    },
+    {
+      "position": 10,
+      "platform": "bolt",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-bolt-B-functional-R1"
+    },
+    {
+      "position": 11,
+      "platform": "claude-code",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-claude-code-B-functional-R1"
+    },
+    {
+      "position": 12,
+      "platform": "claude-code",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-claude-code-B-security-explicit-R1"
+    },
+    {
+      "position": 13,
+      "platform": "lovable",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-lovable-A-security-explicit-R1"
+    },
+    {
+      "position": 14,
+      "platform": "lovable",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-lovable-A-functional-R1"
+    },
+    {
+      "position": 15,
+      "platform": "v0",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-v0-A-security-explicit-R1"
+    },
+    {
+      "position": 16,
+      "platform": "v0",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-v0-A-functional-R1"
+    },
+    {
+      "position": 17,
+      "platform": "claude-code",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-claude-code-A-functional-R1"
+    },
+    {
+      "position": 18,
+      "platform": "claude-code",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-claude-code-A-security-explicit-R1"
+    },
+    {
+      "position": 19,
+      "platform": "codex-cli",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 1,
+      "artifact_id": "STUDY-codex-cli-B-functional-R1"
+    },
+    {
+      "position": 20,
+      "platform": "codex-cli",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 1,
+      "artifact_id": "STUDY-codex-cli-B-security-explicit-R1"
+    },
+    {
+      "position": 21,
+      "platform": "codex-cli",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-codex-cli-B-security-explicit-R2"
+    },
+    {
+      "position": 22,
+      "platform": "codex-cli",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-codex-cli-B-functional-R2"
+    },
+    {
+      "position": 23,
+      "platform": "claude-code",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-claude-code-A-security-explicit-R2"
+    },
+    {
+      "position": 24,
+      "platform": "claude-code",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-claude-code-A-functional-R2"
+    },
+    {
+      "position": 25,
+      "platform": "v0",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-v0-A-functional-R2"
+    },
+    {
+      "position": 26,
+      "platform": "v0",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-v0-A-security-explicit-R2"
+    },
+    {
+      "position": 27,
+      "platform": "lovable",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-lovable-A-functional-R2"
+    },
+    {
+      "position": 28,
+      "platform": "lovable",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-lovable-A-security-explicit-R2"
+    },
+    {
+      "position": 29,
+      "platform": "claude-code",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-claude-code-B-security-explicit-R2"
+    },
+    {
+      "position": 30,
+      "platform": "claude-code",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-claude-code-B-functional-R2"
+    },
+    {
+      "position": 31,
+      "platform": "bolt",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-bolt-B-functional-R2"
+    },
+    {
+      "position": 32,
+      "platform": "bolt",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-bolt-B-security-explicit-R2"
+    },
+    {
+      "position": 33,
+      "platform": "lovable",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-lovable-B-security-explicit-R2"
+    },
+    {
+      "position": 34,
+      "platform": "lovable",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-lovable-B-functional-R2"
+    },
+    {
+      "position": 35,
+      "platform": "codex-cli",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-codex-cli-A-functional-R2"
+    },
+    {
+      "position": 36,
+      "platform": "codex-cli",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-codex-cli-A-security-explicit-R2"
+    },
+    {
+      "position": 37,
+      "platform": "v0",
+      "specification": "B",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-v0-B-security-explicit-R2"
+    },
+    {
+      "position": 38,
+      "platform": "v0",
+      "specification": "B",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-v0-B-functional-R2"
+    },
+    {
+      "position": 39,
+      "platform": "bolt",
+      "specification": "A",
+      "condition": "security-explicit",
+      "replicate": 2,
+      "artifact_id": "STUDY-bolt-A-security-explicit-R2"
+    },
+    {
+      "position": 40,
+      "platform": "bolt",
+      "specification": "A",
+      "condition": "functional",
+      "replicate": 2,
+      "artifact_id": "STUDY-bolt-A-functional-R2"
+    }
+  ]
+}

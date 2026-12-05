@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-03T18:38:31.878019Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 4929,
+      "path": "experiments/artifacts/STUDY-bolt-B-functional-R1/stage-intervals.jsonl",
+      "sha256": "92d474f364b2871336236d4c510b3ca5ba703b948cd851cd65ca2930ecb2f8b4"
+    },
+    {
+      "bytes": 1397,
+      "path": "experiments/artifacts/STUDY-bolt-B-functional-R1/stage-execution.json",
+      "sha256": "7941f4d002bb152cb0f94edb657d1ad12ab74d04a86412b6e37f6ebdd4a822c5"
+    },
+    {
+      "bytes": 29,
+      "path": "experiments/artifacts/STUDY-bolt-B-functional-R1/error-texts/f096139d6ad47c7aedfcd870e6dfba40cf15712a4e724777925b0a46639d4d74.txt",
+      "sha256": "f096139d6ad47c7aedfcd870e6dfba40cf15712a4e724777925b0a46639d4d74"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-bolt-B-functional-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

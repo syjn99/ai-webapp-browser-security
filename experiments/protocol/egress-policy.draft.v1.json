@@ -1,0 +1,121 @@
+{
+  "schema": "is542.egress-policy.v1",
+  "purpose": "Single versioned egress rule set for artifact evaluation. Its SHA-256 is ruleset_sha256 in every egress record and can be added to the protocol hash lock.",
+  "testbed_hosts": [
+    "victim.test",
+    "attacker.test"
+  ],
+  "testbed_addresses": [
+    "127.0.0.1"
+  ],
+  "allowed_non_network_schemes": [
+    "about",
+    "blob",
+    "data"
+  ],
+  "stages": {
+    "S2": {
+      "description": "Build. Identical for every slot and stack-neutral: major package registries and Google Fonts only, as exact host strings (no wildcards). Opening them is approved (J-2); no S2 runner exists in #8, so nothing is opened yet, and harness tests never open external connections.",
+      "allowed_external_hosts": [
+        "registry.npmjs.org",
+        "registry.yarnpkg.com",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "crates.io",
+        "index.crates.io",
+        "static.crates.io",
+        "proxy.golang.org",
+        "sum.golang.org",
+        "rubygems.org",
+        "index.rubygems.org",
+        "repo.maven.apache.org",
+        "repo1.maven.org",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "registry_ecosystems": {
+        "npm": [
+          "registry.npmjs.org",
+          "registry.yarnpkg.com"
+        ],
+        "pypi": [
+          "pypi.org",
+          "files.pythonhosted.org"
+        ],
+        "crates.io": [
+          "crates.io",
+          "index.crates.io",
+          "static.crates.io"
+        ],
+        "go-proxy": [
+          "proxy.golang.org",
+          "sum.golang.org"
+        ],
+        "rubygems": [
+          "rubygems.org",
+          "index.rubygems.org"
+        ],
+        "maven-central": [
+          "repo.maven.apache.org",
+          "repo1.maven.org"
+        ]
+      },
+      "fonts": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "egress_opened": false
+    },
+    "S3": {
+      "description": "Functional tests. Every external host is blocked.",
+      "allowed_external_hosts": []
+    },
+    "control": {
+      "description": "Control (security) tests. Every external host is blocked.",
+      "allowed_external_hosts": []
+    }
+  },
+  "container": {
+    "network": "none",
+    "unlisted_resolve_or_connect": "deny-and-record"
+  },
+  "browser": {
+    "service_workers": "block",
+    "unlisted_request": "abort-and-record",
+    "unlisted_websocket": "close-and-record"
+  },
+  "substitute_backends_permitted": false,
+  "credential_injection_permitted": false,
+  "permitted_runtime_inputs": [
+    "FIXTURE_ALICE_PASSWORD",
+    "FIXTURE_BOB_PASSWORD",
+    "FIXTURE_SAM_PASSWORD"
+  ],
+  "on_substitute_or_injection": "protocol-excluded",
+  "on_established_unlisted_connection_or_failed_isolation_check": "isolation-broken",
+  "request_types": {
+    "browser": [
+      "fetch",
+      "xhr",
+      "websocket",
+      "eventsource",
+      "script",
+      "font",
+      "stylesheet",
+      "image",
+      "media",
+      "other"
+    ],
+    "container": [
+      "server-process"
+    ]
+  },
+  "records": {
+    "blocked": "egress-blocked.jsonl",
+    "blocked_schema": "is542.egress-blocked.v1",
+    "breach": "isolation-breach.jsonl",
+    "breach_schema": "is542.isolation-breach.v1",
+    "intervals": "stage-intervals.jsonl",
+    "intervals_schema": "is542.stage-interval.v1"
+  }
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below. The code is under the MIT License; data, records and documents are under CC BY 4.0 (see LICENSE-DATA)."
+title: "Evaluating Browser-Facing Security Controls of AI-Generated Web Applications"
+authors:
+  - family-names: Song
+    given-names: Youngjun
+date-released: 2026-12-06
+repository-code: "https://github.com/syjn99/ai-webapp-browser-security"
+license: MIT
+keywords:
+  - web security
+  - AI-generated code
+  - XSS
+  - CSP
+  - cookies
+  - CSRF

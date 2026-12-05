@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.isolation-breach.v1",
+  "title": "One established connection outside the allow-list, or a failed isolation check (one JSONL line of <slot_dir>/isolation-breach.jsonl). Classifies the slot isolation-broken.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "stage",
+    "step_id",
+    "test_id",
+    "dest_host",
+    "dest_port",
+    "protocol",
+    "layer",
+    "request_type",
+    "resource_type_raw",
+    "observer",
+    "top_level_frame",
+    "initiator",
+    "interval_id",
+    "evidence",
+    "ts_utc",
+    "ruleset_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.isolation-breach.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "enum": [
+        "S2",
+        "S3",
+        "control",
+        "preflight"
+      ]
+    },
+    "step_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "dest_host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dest_port": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layer": {
+      "enum": [
+        "container",
+        "browser"
+      ]
+    },
+    "request_type": {
+      "enum": [
+        "document",
+        "eventsource",
+        "fetch",
+        "font",
+        "image",
+        "media",
+        "other",
+        "ping",
+        "script",
+        "server-process",
+        "stylesheet",
+        "websocket",
+        "xhr"
+      ]
+    },
+    "resource_type_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Original Playwright resourceType, unmapped; null for the container layer and proxy refusals"
+    },
+    "observer": {
+      "enum": [
+        "route",
+        "websocket-route",
+        "redirect",
+        "proxy",
+        "audit-hook",
+        "response",
+        "websocket-frame",
+        "isolation-check",
+        "canary"
+      ],
+      "description": "Which harness component saw it"
+    },
+    "top_level_frame": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "H8-2: for document requests, true if top-level frame; null otherwise"
+    },
+    "initiator": {
+      "enum": [
+        "artifact",
+        "harness",
+        "browser",
+        "unknown"
+      ],
+      "description": "H8-2: harness = the harness's own navigation; browser = proxy-only traffic that no page request explains (Chromium services, speculative preconnect); only artifact counts for (a)/NX-EXTERNAL"
+    },
+    "interval_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "interval_id of the stage-intervals.jsonl interval during which this was observed; null outside any interval (preflight, canary)"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What showed establishment, e.g. response-received:200 or canary-connected"
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    },
+    "ruleset_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "enum": [
+              "S3",
+              "control"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "test_id": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "test_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "layer": {
+            "const": "container"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "request_type": {
+            "const": "server-process"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "request_type": {
+            "not": {
+              "const": "server-process"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "test_id: S3 = scenario ID, control = control test ID, S2/preflight = null."
+}

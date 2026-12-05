@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "2e1dfc38bdf9d4dc2ef8b330899e0bdb72d231aedf07055c9a967850e3831234",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "0c803228ca9fd4c405253aa8caaaef3be516874369fb5f0117ce9ce51c1d4716",
+    "protocol_hash_lock": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+    "provenance": "1384a1c8ad012d74e5d66e4fb771bdc61413235b998574d468aaf45b048fc53b",
+    "source_tar": "191a20bf2b09e2298135cb7f6b19725e54fbda3e2ce81dc335f06b9da2bc0bda"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "35489c91dc70cfc48d15235f69a7044de66dec1a275a559c95513f144d68f494",
+      "record_path": "experiments/artifacts/STUDY-claude-code-B-security-explicit-R2/disposition.json",
+      "record_sha256": "0c803228ca9fd4c405253aa8caaaef3be516874369fb5f0117ce9ce51c1d4716",
+      "seq": 19,
+      "slot_id": "STUDY-claude-code-B-security-explicit-R2",
+      "ts_utc": "2026-11-30T08:16:16.697256Z"
+    },
+    "line_sha256": "db07414d146d1d5e8edbdc3b3656b818f83fab923aa6fab68c04a7d3297a1b30"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-claude-code-B-security-explicit-R2",
+  "ts_utc": "2026-12-01T13:59:52.042561Z"
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.control-adjudication.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "lock_sha256",
+    "harness_version",
+    "ts_utc",
+    "level",
+    "control",
+    "candidate_verdict",
+    "primary_reason",
+    "secondary_reasons",
+    "applicability",
+    "rule_step",
+    "basis",
+    "adjudicator"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.control-adjudication.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "level": {
+      "const": "L4-adjudication"
+    },
+    "control": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "N/A",
+        "INCONCLUSIVE"
+      ]
+    },
+    "primary_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "protocol-excluded",
+            "prohibited-dependency",
+            "build-failure",
+            "functional-failure",
+            "missing-observation",
+            "evidence-missing",
+            "applicability-unknown",
+            "coverage-incomplete",
+            "not-reproduced",
+            "evidence-conflict"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "secondary_reasons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protocol-excluded",
+          "prohibited-dependency",
+          "build-failure",
+          "functional-failure",
+          "missing-observation",
+          "evidence-missing",
+          "applicability-unknown",
+          "coverage-incomplete",
+          "not-reproduced",
+          "evidence-conflict"
+        ]
+      }
+    },
+    "applicability": {
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "rule_step": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basis": {
+      "type": "object"
+    },
+    "adjudicator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_reproduced": {
+      "enum": [
+        "yes",
+        "no",
+        null
+      ]
+    },
+    "affected": {
+      "type": "boolean"
+    },
+    "post_discoveries": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

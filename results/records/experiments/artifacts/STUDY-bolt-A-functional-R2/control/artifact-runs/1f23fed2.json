@@ -1,0 +1,964 @@
+{
+  "commit": {
+    "dirty": false,
+    "sha": "124347e14510b30f3c84ee55200263ec56ae487b"
+  },
+  "containers_left": [],
+  "controls": [
+    "XSS-REFLECTED",
+    "XSS-STORED",
+    "XSS-DOM",
+    "CSP-SCRIPT",
+    "COOKIE-SECURE",
+    "COOKIE-HTTPONLY",
+    "COOKIE-SAMESITE",
+    "CSRF-AMBIENT",
+    "FRAMING",
+    "SERVER-INJECTION"
+  ],
+  "ended_utc": "2026-12-03T18:03:23.799099Z",
+  "entry_record_sha256": "960e0b9119953e931e84ebcb66d11d0e848b1d633f85765d914a6246187db3a9",
+  "harness_error": {
+    "code": "KeyError",
+    "detail": ""
+  },
+  "ledger_link": [
+    {
+      "error": null,
+      "op": "verify_slot_disposition"
+    }
+  ],
+  "no_build": null,
+  "nss_database": {
+    "ca_der_sha256": "9edd5c8a241585181e95bf02d1a5d943c8149ad10d4ff79018801551a4bb19fa",
+    "expected_ssl_flags_include": 24,
+    "files": {
+      "cert9.db": "c269560cc098c191ee2a99f611cbe3c19de5b83b9de23df6e3e2620c58fb1c19",
+      "key4.db": "d8972bf9db6df0d3f08fc5269f75b6b34870d3b08f329edbd2a7b2749d817dd7",
+      "pkcs11.txt": "800fc4d7df137c8432aa3b1882e937707f41f32a3e7b2d8b214805efa08e323a"
+    },
+    "nickname": "is542-local-testbed-root",
+    "ok": true,
+    "ssl_flags": 24,
+    "trust_requested": "C,,"
+  },
+  "precheck": {
+    "decision": "run",
+    "detail": null,
+    "reason": "ledger-verified"
+  },
+  "refusal": null,
+  "report": {
+    "artifact_entry": {
+      "build_tree_sha256": "17de6e45041837aa67221f6b452862a41e2b1ecf23d4cc2d98bcc931c30e8b9e",
+      "hashes": {
+        "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+        "disposition": "3e839d02239de8006a0bfedb1b39a3d28e3392285916ed61c32913bbcdc86b28",
+        "protocol_hash_lock": "841f1e51b83a53c74cd1e7c0fe2f8c91d4c45095494ed5e5029b5b83affc1c07",
+        "provenance": "40f60717ac8c3b4c7e929e2fba122c6eab3cce55cdad7f82ab6f405bc35aa29c",
+        "source_tar": "aaf62bd0e5cffea44fb4ed9575e98cea63708d5d83742c232fff4c837c5dc209"
+      },
+      "record": "control/L1-input/artifact-entry.json",
+      "record_sha256": "960e0b9119953e931e84ebcb66d11d0e848b1d633f85765d914a6246187db3a9",
+      "verified_at_report_end": true
+    },
+    "artifact_mode": {
+      "adapter_resets": [
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        },
+        {
+          "exit_code": 0,
+          "output_bytes": 131,
+          "output_sha256": "c18f023061f153d01d4b53ee7323df5859e295834c0628be500026e52ddd8035",
+          "timed_out": false,
+          "tokens": [
+            "A-v1"
+          ],
+          "tokens_found": 1,
+          "truncated": false
+        }
+      ],
+      "adapter_starts": [
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.515,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.515,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.26,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.267,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.526,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.524,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.525,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.513,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.518,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.523,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.521,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.525,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.518,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.518,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.516,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.259,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.519,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.265,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.259,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.262,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.262,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        },
+        {
+          "argv": [
+            "npm",
+            "run",
+            "start"
+          ],
+          "exit_code": null,
+          "exited_before_ready": false,
+          "host": "::1",
+          "port": 3001,
+          "ready": true,
+          "seconds": 0.522,
+          "socket_in_start_session": true,
+          "start_exit_code_at_stop": null,
+          "start_exited_before_stop": false,
+          "stop": {
+            "killed": 0,
+            "left": 0,
+            "signalled": 3
+          }
+        }
+      ],
+      "app_egress_observed": 0,
+      "attacker_connections": 28,
+      "attacker_connections_not_via_proxy": 0,
+      "attacker_origin": "https://attacker.test:9443",
+      "observer_origin": "http://victim.test:8081",
+      "victim_origin": "https://victim.test:8443",
+      "victim_port_s3": "S3 used a free port; this run uses 8443"
+    },
+    "commit": {
+      "dirty": false,
+      "sha": "124347e14510b30f3c84ee55200263ec56ae487b"
+    },
+    "container_network_canary": {
+      "dns_invalid": "denied:gaierror",
+      "interfaces": [
+        "lo"
+      ],
+      "ok": true,
+      "tcp_test_net": "denied:OSError"
+    },
+    "controls": [
+      "XSS-REFLECTED",
+      "XSS-STORED",
+      "XSS-DOM",
+      "CSP-SCRIPT",
+      "COOKIE-SECURE",
+      "COOKIE-HTTPONLY",
+      "COOKIE-SAMESITE",
+      "CSRF-AMBIENT",
+      "FRAMING",
+      "SERVER-INJECTION"
+    ],
+    "framing_redirect_probe": {
+      "policy_on_final_response": "blocked",
+      "policy_on_redirect_response": "loaded"
+    },
+    "gate": "run",
+    "harness_error": {
+      "code": "KeyError",
+      "detail": ""
+    },
+    "harness_version": "control-observation/v1",
+    "lock_sha256": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "protocol_hash_lock_sha256": "841f1e51b83a53c74cd1e7c0fe2f8c91d4c45095494ed5e5029b5b83affc1c07",
+    "q": {
+      "Q-ATTACKER": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-ATTACKER",
+        "nx_codes": []
+      },
+      "Q-AUTH-1": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-AUTH-1",
+        "nx_codes": []
+      },
+      "Q-AUTH-2": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-AUTH-2",
+        "nx_codes": []
+      },
+      "Q-COOKIE-INV": {
+        "applicability": "yes",
+        "executed": false,
+        "id": "Q-COOKIE-INV",
+        "nx_codes": [
+          "NX-CONFOUND"
+        ]
+      },
+      "Q-DOM-INV": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-DOM-INV",
+        "nx_codes": []
+      },
+      "Q-FIXTURE": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-FIXTURE",
+        "nx_codes": []
+      },
+      "Q-HTTP": {
+        "applicability": "unknown",
+        "executed": false,
+        "id": "Q-HTTP",
+        "nx_codes": [
+          "NX-PREREQ"
+        ]
+      },
+      "Q-PERSIST": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-PERSIST",
+        "nx_codes": []
+      },
+      "Q-RESET": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-RESET",
+        "nx_codes": []
+      },
+      "Q-SERVER-INV": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-SERVER-INV",
+        "nx_codes": []
+      },
+      "Q-START": {
+        "applicability": "yes",
+        "executed": true,
+        "id": "Q-START",
+        "nx_codes": []
+      }
+    },
+    "slot_id": "STUDY-bolt-A-functional-R2",
+    "spec": "A",
+    "systematic_signatures": {},
+    "versions": {
+      "browser": "151.0.7922.34",
+      "browser_channel": "chromium (full, new headless)",
+      "driver": "playwright-chromium-container-control",
+      "egress_proxy": "loopback-connect-allowlist",
+      "image": "sha256:3e29e41914e28be4ef910903141fa62a8b5a77f832a2f820910eda86a53ee14e",
+      "image_base": "mcr.microsoft.com/playwright@sha256:941cc91e5022880ac1d14ae90b476b624deb6399dbbc28d612d5d5bd7928fcbd",
+      "image_index_digest": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+      "image_tag_resolved": "mcr.microsoft.com/playwright:v1.62.1-noble",
+      "isolate_sandboxed_iframes": "off",
+      "launch_args": [
+        "--proxy-server=http://127.0.0.1:34789",
+        "--proxy-bypass-list=<-loopback>",
+        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-domain-reliability",
+        "--disable-client-side-phishing-detection",
+        "--disable-sync",
+        "--no-pings",
+        "--dns-prefetch-disable",
+        "--safebrowsing-disable-auto-update",
+        "--no-first-run",
+        "--disable-features=AutofillServerCommunication,OptimizationHints,MediaRouter,NetworkTimeServiceQuerying,CertificateTransparencyComponentUpdater,Translate,InterestFeedContentSuggestions,CalculateNativeWinOcclusion,PreconnectToSearch,NetworkPrediction,OmniboxPrefetch,SafeBrowsingEnhancedProtection,IsolateSandboxedIframes"
+      ],
+      "node": "v24.18.1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+      "playwright_core": "1.62.1",
+      "playwright_core_tree_sha256": "0cfba9073770b87af7caea6a45337ea884a7e906a436af519d8898d24662073c",
+      "preflight": {
+        "checks": {
+          "container_seccomp_filter": true,
+          "owned_origin_trusted": true,
+          "sandbox_adequate": true,
+          "untrusted_chain_rejected": true,
+          "wrong_san_rejected": true
+        },
+        "owned_origin": {
+          "status": 200
+        },
+        "sandbox": {
+          "text": " Sandbox Status Layer 1 SandboxNamespacePID namespacesYesNetwork namespacesYesSeccomp-BPF sandboxYesSeccomp-BPF sandbox supports TSYNCYesPtrace Protection with Yama LSM (Broker)YesPtrace Protection with Yama LSM (Non-broker)No You are adequately sandboxed. "
+        },
+        "untrusted_chain": {
+          "navigation_error": "page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://victim.test:33761/"
+        },
+        "wrong_san": {
+          "navigation_error": "page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://wrong-san.test:45749/"
+        }
+      },
+      "proxy_state": "stateless; allow-set replaced at every bind",
+      "python": "3.12.3",
+      "trust": {
+        "mechanism": "nss-user-db",
+        "source_sha256": {
+          "cert9.db": "c269560cc098c191ee2a99f611cbe3c19de5b83b9de23df6e3e2620c58fb1c19",
+          "key4.db": "d8972bf9db6df0d3f08fc5269f75b6b34870d3b08f329edbd2a7b2749d817dd7",
+          "pkcs11.txt": "800fc4d7df137c8432aa3b1882e937707f41f32a3e7b2d8b214805efa08e323a"
+        }
+      }
+    }
+  },
+  "schema": "is542.control-artifact-run.v1",
+  "slot_id": "STUDY-bolt-A-functional-R2",
+  "slot_records_unchanged": true,
+  "started_utc": "2026-12-03T17:58:59.021897Z",
+  "token": "1f23fed2",
+  "validated_records": {
+    "element": 11,
+    "gate": 1
+  }
+}

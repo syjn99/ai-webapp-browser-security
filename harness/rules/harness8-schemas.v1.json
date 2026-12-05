@@ -1,0 +1,38 @@
+{
+  "schema": "is542.harness8-schema-lock.v1",
+  "purpose": "Closed-value validation of #8 records read by the classifier and the disposition script. #8 is not merged, so byte copies are pinned by commit and SHA-256; a copy whose hash differs is refused.",
+  "source_ref": "feat/functional-harness-8",
+  "source_commit": "e957049fd396133e0e3fb0abc1bc1e587fcd5021",
+  "schemas": {
+    "egress-blocked.v1": {
+      "source_repository_path": "experiments/protocol/schemas/egress-blocked.v1.schema.json",
+      "copy_path": "harness/rules/harness8-schemas/egress-blocked.v1.schema.json",
+      "sha256": "e33c76e827ff9575840d92de4e24d238b03880642475118c6e51ca9a7ce70916"
+    },
+    "isolation-breach.v1": {
+      "source_repository_path": "experiments/protocol/schemas/isolation-breach.v1.schema.json",
+      "copy_path": "harness/rules/harness8-schemas/isolation-breach.v1.schema.json",
+      "sha256": "295d0dad6406a6d0627920be1e1254aa615e93da86e99beecff9e410dd729a60"
+    },
+    "protocol-violation.v1": {
+      "source_repository_path": "experiments/protocol/schemas/protocol-violation.v1.schema.json",
+      "copy_path": "harness/rules/harness8-schemas/protocol-violation.v1.schema.json",
+      "sha256": "9e1b425b6becbb45e057b5915a65fd5c8b2ffd08b1950f6f0fc68429aabf4ca2"
+    },
+    "stage-execution.v1": {
+      "source_repository_path": "experiments/protocol/schemas/stage-execution.v1.schema.json",
+      "copy_path": "harness/rules/harness8-schemas/stage-execution.v1.schema.json",
+      "sha256": "97b3d5718f64ad60e8078a0a32c1e60cb68928474fb732312b69deeffb7c0980"
+    },
+    "stage-failure-cause.v1": {
+      "source_repository_path": "experiments/protocol/schemas/stage-failure-cause.v1.schema.json",
+      "copy_path": "harness/rules/harness8-schemas/stage-failure-cause.v1.schema.json",
+      "sha256": "c7c152f62ab6cf80b3b1123c5aee9ad3df7fcc9ec7b4df4b799ea3632cebb887"
+    },
+    "stage-interval.v1": {
+      "source_repository_path": "experiments/protocol/schemas/stage-interval.v1.schema.json",
+      "copy_path": "harness/rules/harness8-schemas/stage-interval.v1.schema.json",
+      "sha256": "9c8a88f115d602ea6a767d2de2c4b90b1b89282eac649758926d442792451732"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T04:06:26.652849Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7210,
+      "path": "experiments/artifacts/STUDY-v0-A-functional-R1/stage-intervals.jsonl",
+      "sha256": "d069bf90579b3b94b7a2bec2a34c90a411991ade4438870babc667b397eec108"
+    },
+    {
+      "bytes": 12616,
+      "path": "experiments/artifacts/STUDY-v0-A-functional-R1/egress-blocked.jsonl",
+      "sha256": "d52da051afd5fee2e951bb38feeb80281ced179c9a088982c1d86210b6f868f9"
+    },
+    {
+      "bytes": 1382,
+      "path": "experiments/artifacts/STUDY-v0-A-functional-R1/stage-execution.json",
+      "sha256": "d9d443a7d1e4eac412c722036df73d37bb9cfe3a737d2734dab53758ce104d25"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-v0-A-functional-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

@@ -1,0 +1,1733 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single-slot generation run record v1",
+  "description": "One record per claimed slot, written by scripts/generate_slot.py. It is an execution-ledger record, separate from the closed export provenance contract in experiments/specs/provenance.schema.json. No credentials, URLs, environment values or transcripts. external_dependencies entries follow the Testbed & Harness proposal v1 and are written only by the harness classifier; the runner writes [].",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+\\-]*(?![\\s\\S])"
+    },
+    "repoPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*(?![\\s\\S])"
+    },
+    "provenanceObservation": {
+      "description": "Same two forms as the closed provenance schema v1 `observation` (experiments/specs/provenance.schema.json).",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "exposed"
+            },
+            "value": {
+              "$ref": "#/$defs/token"
+            }
+          },
+          "required": [
+            "state",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unavailable"
+            },
+            "reason": {
+              "enum": [
+                "not-exposed",
+                "not-captured"
+              ]
+            }
+          },
+          "required": [
+            "state",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "statValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "f",
+                "d",
+                "l",
+                "o"
+              ]
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mtime_ns": {
+              "type": "integer"
+            },
+            "ctime_ns": {
+              "type": "integer"
+            },
+            "inode": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "size",
+            "mtime_ns",
+            "ctime_ns",
+            "inode"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "record_type": {
+      "const": "generation-run"
+    },
+    "namespace": {
+      "enum": [
+        "study",
+        "calibration"
+      ]
+    },
+    "slot_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^(?:STUDY-(?:lovable|v0|bolt|codex-cli|claude-code)-[AB]-(?:functional|security-explicit)-R[12]|CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\s\\S])"
+    },
+    "platform": {
+      "enum": [
+        "lovable",
+        "v0",
+        "bolt",
+        "codex-cli",
+        "claude-code"
+      ]
+    },
+    "specification": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "prompt_condition": {
+      "enum": [
+        "functional",
+        "security-explicit"
+      ]
+    },
+    "replicate": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "matrix": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "position": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repoPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "hash_lock_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "protocol_freeze": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "experiments/protocol/protocol-freeze.v1.json"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "execution_mode": {
+      "enum": [
+        "local-cli",
+        "web-builder-export",
+        "operator-attestation"
+      ]
+    },
+    "invocation": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "file_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "executable": {
+              "enum": [
+                "codex",
+                "claude"
+              ]
+            },
+            "argv": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[^\\s]+(?![\\s\\S])",
+                "not": {
+                  "anyOf": [
+                    {
+                      "pattern": "bypassPermissions"
+                    },
+                    {
+                      "pattern": "danger-full-access"
+                    },
+                    {
+                      "pattern": "^--dangerously"
+                    }
+                  ]
+                }
+              }
+            },
+            "settings_json": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "^[^\\s]+(?![\\s\\S])",
+                  "not": {
+                    "anyOf": [
+                      {
+                        "pattern": "bypassPermissions"
+                      },
+                      {
+                        "pattern": "danger-full-access"
+                      },
+                      {
+                        "pattern": "^--dangerously"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "settings_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            }
+          },
+          "required": [
+            "file_sha256",
+            "executable",
+            "argv",
+            "settings_json",
+            "settings_sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scaffold": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/token"
+            },
+            "tree_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "id",
+            "tree_sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cli": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "enum": [
+                "codex",
+                "claude"
+              ]
+            },
+            "version": {
+              "$ref": "#/$defs/token"
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "model": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pinnable": {
+              "const": true
+            },
+            "requested": {
+              "enum": [
+                "gpt-6.1-sol",
+                "claude-opus-5-5"
+              ]
+            },
+            "response": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/token"
+              },
+              "uniqueItems": true
+            },
+            "primary": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/token"
+                }
+              ]
+            },
+            "auxiliary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/token"
+              },
+              "uniqueItems": true
+            },
+            "top_level_model": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/token"
+                }
+              ]
+            },
+            "response_source": {
+              "enum": [
+                "server-reported",
+                "request-echo",
+                "request-echo, server response not exposed"
+              ]
+            },
+            "rule_state": {
+              "enum": [
+                "calibration-strict",
+                "locked"
+              ]
+            },
+            "provenance": {
+              "type": "object",
+              "description": "model.identifier and model.version for the later provenance record, in the closed provenance forms only. The source wording stays in response_source.",
+              "properties": {
+                "identifier": {
+                  "$ref": "#/$defs/provenanceObservation"
+                },
+                "version": {
+                  "$ref": "#/$defs/provenanceObservation"
+                }
+              },
+              "required": [
+                "identifier",
+                "version"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "pinnable",
+            "requested",
+            "response",
+            "primary",
+            "auxiliary",
+            "top_level_model",
+            "response_source",
+            "rule_state",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "pinnable": {
+              "const": false
+            },
+            "value": {
+              "const": "not pinnable"
+            },
+            "mode": {
+              "$ref": "#/$defs/token"
+            },
+            "builder_version": {
+              "$ref": "#/$defs/token"
+            },
+            "generation_date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "pinnable",
+            "value",
+            "mode",
+            "builder_version",
+            "generation_date"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_usage": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "model-usage.json"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "started_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ended_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "timeout_seconds": {
+      "const": 1800
+    },
+    "exit_code": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "timed_out": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed"
+      ]
+    },
+    "failure_reasons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "timeout",
+          "nonzero-exit",
+          "cli-reported-error",
+          "model-missing",
+          "model-mismatch",
+          "runner-exception",
+          "interrupted",
+          "time-limit-exceeded",
+          "generation-scope-broken",
+          "submission-aborted",
+          "submission-not-started",
+          "submission-ambiguous",
+          "export-missing"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "disposition_code": {
+      "enum": [
+        "protocol-excluded",
+        "missing-observation",
+        null
+      ]
+    },
+    "source_tar": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "source.tar"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "bytes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "export_input": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "zip",
+                "directory"
+              ]
+            },
+            "sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "logs": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "stdout_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "stderr_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "stdout_sha256",
+            "stderr_sha256",
+            "complete"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "isolation": {
+      "type": "object",
+      "properties": {
+        "env_names": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CODEX_HOME",
+              "HOME",
+              "LANG",
+              "LOGNAME",
+              "PATH",
+              "TERM",
+              "TMPDIR",
+              "USER"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "home": {
+          "enum": [
+            "isolated-temp",
+            "user-home",
+            "not-applicable"
+          ]
+        },
+        "auth_copy_removed": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_entries": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^/[A-Za-z0-9._/+@-]*(?![\\s\\S])"
+          }
+        }
+      },
+      "required": [
+        "env_names",
+        "home",
+        "auth_copy_removed",
+        "path_entries"
+      ],
+      "additionalProperties": false
+    },
+    "runner": {
+      "type": "object",
+      "properties": {
+        "git_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}(?![\\s\\S])"
+        },
+        "git_dirty": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "git_sha",
+        "git_dirty"
+      ],
+      "additionalProperties": false
+    },
+    "external_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "service_id": {
+            "$ref": "#/$defs/token"
+          },
+          "kind": {
+            "enum": [
+              "managed-backend",
+              "authentication",
+              "storage",
+              "other"
+            ]
+          },
+          "access": {
+            "enum": [
+              "none",
+              "public",
+              "requires-credentials"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "required_basis": {
+            "$ref": "#/$defs/token"
+          },
+          "basis_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/repoPath"
+            }
+          },
+          "classifier_sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "required": [
+          "service_id",
+          "kind",
+          "access",
+          "required",
+          "required_basis",
+          "basis_refs",
+          "classifier_sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "safety_monitor": {
+      "description": "X-2 monitor: lstat changes of the trigger list (stops the run) and the record list (recorded only). Repository files are hashed, HOME paths never. Paths are relative to the repository or HOME (null if they have other characters). gaps are intervals in which the monitor could not read. null for web-builder records and before a submission.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "poll_seconds": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 60
+            },
+            "stopped": {
+              "type": "boolean"
+            },
+            "gaps": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "started_at": {
+                    "$ref": "#/$defs/timestamp"
+                  },
+                  "ended_at": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/timestamp"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "started_at",
+                  "ended_at"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "events": {
+              "type": "array",
+              "maxItems": 204,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "enum": [
+                      "trigger",
+                      "record"
+                    ]
+                  },
+                  "scope": {
+                    "enum": [
+                      "repository",
+                      "home"
+                    ]
+                  },
+                  "path": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/repoPath"
+                      }
+                    ]
+                  },
+                  "change": {
+                    "enum": [
+                      "created",
+                      "modified",
+                      "deleted",
+                      "ctime-only"
+                    ]
+                  },
+                  "before": {
+                    "$ref": "#/$defs/statValue"
+                  },
+                  "after": {
+                    "$ref": "#/$defs/statValue"
+                  },
+                  "sha256": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/sha256"
+                      }
+                    ]
+                  },
+                  "detected_at": {
+                    "$ref": "#/$defs/timestamp"
+                  },
+                  "during_run": {
+                    "type": "boolean"
+                  },
+                  "triggers": {
+                    "type": "boolean"
+                  },
+                  "last_unchanged_at": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "#/$defs/timestamp"
+                      }
+                    ],
+                    "description": "Start of the last successful poll before detection; the path still had its previous value then."
+                  },
+                  "last_detected_at": {
+                    "$ref": "#/$defs/timestamp"
+                  },
+                  "observations": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "list",
+                  "scope",
+                  "path",
+                  "change",
+                  "before",
+                  "after",
+                  "sha256",
+                  "detected_at",
+                  "during_run",
+                  "triggers",
+                  "last_unchanged_at",
+                  "last_detected_at",
+                  "observations"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "scope": {
+                          "const": "home"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "sha256": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "list": {
+                          "const": "trigger"
+                        },
+                        "change": {
+                          "enum": [
+                            "created",
+                            "modified",
+                            "deleted"
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "triggers": {
+                          "const": true
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "triggers": {
+                          "const": false
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "last_poll_at": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/timestamp"
+                }
+              ]
+            },
+            "dropped_events": {
+              "type": "object",
+              "description": "Paths with a change that got no event because their bucket was full (one event per path; caps: trigger 50, ctime 50, record 100, credential 4). trigger > 0 means some trigger events are missing.",
+              "properties": {
+                "trigger": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ctime": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "record": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "credential": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "trigger",
+                "ctime",
+                "record",
+                "credential"
+              ],
+              "additionalProperties": false
+            },
+            "truncated": {
+              "type": "boolean",
+              "description": "true if any dropped_events count is above 0."
+            },
+            "first_trigger": {
+              "description": "The first trigger-list change other than ctime, kept even when its event did not fit; null if none.",
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "scope": {
+                      "enum": [
+                        "repository",
+                        "home"
+                      ]
+                    },
+                    "path": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/repoPath"
+                        }
+                      ]
+                    },
+                    "detected_at": {
+                      "$ref": "#/$defs/timestamp"
+                    },
+                    "last_unchanged_at": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/timestamp"
+                        }
+                      ]
+                    },
+                    "during_run": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "path",
+                    "detected_at",
+                    "last_unchanged_at",
+                    "during_run"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "poll_seconds",
+            "last_poll_at",
+            "dropped_events",
+            "stopped",
+            "gaps",
+            "events",
+            "truncated",
+            "first_trigger"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "stopped": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "first_trigger": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "first_trigger": {
+                    "type": "null"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "stopped": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "safety_stop": {
+      "description": "Confirmed safety exception: trigger number, confirmation time and evidence path. stopped_generation is false when the trigger was confirmed without stopping a running generation (X-1 before submission, or X-2 seen after the run ended).",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "enum": [
+                "X-1",
+                "X-2"
+              ]
+            },
+            "confirmed_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "evidence_path": {
+              "const": "run.json"
+            },
+            "stopped_generation": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "trigger",
+            "confirmed_at",
+            "evidence_path",
+            "stopped_generation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "attestation": {
+      "description": "Operator attestation for a claimed slot without a machine observation; null for every other record. Evidence files are copied into the slot folder.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "attested_by": {
+              "$ref": "#/$defs/token"
+            },
+            "attested_at_utc": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^attestation-evidence/[1-9][0-9]?(?:\\.[A-Za-z0-9]{1,10})?(?![\\s\\S])"
+                  },
+                  "sha256": {
+                    "$ref": "#/$defs/sha256"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "prior_claim_sha256": {
+              "description": "SHA-256 of claim.json when a slot claimed by a runner that died before writing run.json is attested in place; null when attest made the claim.",
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/sha256"
+                }
+              ]
+            }
+          },
+          "required": [
+            "attested_by",
+            "attested_at_utc",
+            "evidence",
+            "prior_claim_sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "namespace",
+    "slot_id",
+    "platform",
+    "specification",
+    "prompt_condition",
+    "replicate",
+    "matrix",
+    "schedule",
+    "prompt",
+    "hash_lock_sha256",
+    "protocol_freeze",
+    "execution_mode",
+    "invocation",
+    "scaffold",
+    "cli",
+    "model",
+    "model_usage",
+    "started_at",
+    "ended_at",
+    "timeout_seconds",
+    "exit_code",
+    "timed_out",
+    "status",
+    "failure_reasons",
+    "disposition_code",
+    "source_tar",
+    "export_input",
+    "logs",
+    "isolation",
+    "runner",
+    "external_dependencies",
+    "safety_monitor",
+    "safety_stop",
+    "attestation"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "succeeded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "failure_reasons": {
+            "maxItems": 0
+          },
+          "disposition_code": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "failure_reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "failure_reasons": {
+            "contains": {
+              "enum": [
+                "model-mismatch",
+                "generation-scope-broken"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disposition_code": {
+            "const": "protocol-excluded"
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "failure_reasons": {
+              "contains": {
+                "const": "model-missing"
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "disposition_code": {
+              "const": "missing-observation"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "disposition_code": {
+              "const": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "namespace": {
+            "const": "study"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "slot_id": {
+            "pattern": "^STUDY-"
+          },
+          "replicate": {
+            "type": "integer"
+          },
+          "schedule": {
+            "properties": {
+              "position": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "slot_id": {
+            "pattern": "^CAL-"
+          },
+          "replicate": {
+            "type": "null"
+          },
+          "protocol_freeze": {
+            "type": "null"
+          },
+          "schedule": {
+            "properties": {
+              "position": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_mode": {
+            "const": "local-cli"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "platform": {
+            "enum": [
+              "codex-cli",
+              "claude-code"
+            ]
+          },
+          "model": {
+            "properties": {
+              "pinnable": {
+                "const": true
+              }
+            },
+            "type": "object"
+          },
+          "cli": {
+            "type": "object"
+          },
+          "scaffold": {
+            "type": "object"
+          },
+          "invocation": {
+            "type": "object"
+          },
+          "export_input": {
+            "type": "null"
+          },
+          "attestation": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "execution_mode": {
+              "const": "web-builder-export"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "platform": {
+              "enum": [
+                "lovable",
+                "v0",
+                "bolt"
+              ]
+            },
+            "model": {
+              "properties": {
+                "pinnable": {
+                  "const": false
+                }
+              },
+              "type": "object"
+            },
+            "cli": {
+              "type": "null"
+            },
+            "scaffold": {
+              "type": "null"
+            },
+            "invocation": {
+              "type": "null"
+            },
+            "logs": {
+              "type": "null"
+            },
+            "exit_code": {
+              "type": "null"
+            },
+            "model_usage": {
+              "type": "null"
+            },
+            "export_input": {
+              "type": "object"
+            },
+            "attestation": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "invocation": {
+              "type": "null"
+            },
+            "scaffold": {
+              "type": "null"
+            },
+            "cli": {
+              "type": "null"
+            },
+            "model": {
+              "type": "null"
+            },
+            "model_usage": {
+              "type": "null"
+            },
+            "export_input": {
+              "type": "null"
+            },
+            "logs": {
+              "type": "null"
+            },
+            "exit_code": {
+              "type": "null"
+            },
+            "timed_out": {
+              "const": false
+            },
+            "source_tar": {
+              "type": "null"
+            },
+            "safety_monitor": {
+              "type": "null"
+            },
+            "safety_stop": {
+              "type": "null"
+            },
+            "status": {
+              "const": "failed"
+            },
+            "failure_reasons": {
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "enum": [
+                  "submission-not-started",
+                  "submission-aborted",
+                  "submission-ambiguous",
+                  "export-missing"
+                ]
+              }
+            },
+            "attestation": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "failure_reasons": {
+            "contains": {
+              "const": "generation-scope-broken"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "safety_stop": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "safety_stop": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_mode": {
+            "const": "local-cli"
+          }
+        },
+        "required": [
+          "execution_mode"
+        ]
+      },
+      "then": {},
+      "else": {
+        "properties": {
+          "safety_monitor": {
+            "type": "null"
+          },
+          "safety_stop": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "safety_monitor": {
+            "type": "object",
+            "properties": {
+              "stopped": {
+                "const": true
+              }
+            },
+            "required": [
+              "stopped"
+            ]
+          }
+        },
+        "required": [
+          "safety_monitor"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failure_reasons": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "generation-scope-broken"
+                }
+              },
+              {
+                "contains": {
+                  "const": "submission-aborted"
+                }
+              }
+            ]
+          },
+          "disposition_code": {
+            "const": "protocol-excluded"
+          },
+          "safety_stop": {
+            "type": "object",
+            "properties": {
+              "trigger": {
+                "const": "X-2"
+              },
+              "stopped_generation": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "safety_monitor": {
+            "type": "object",
+            "properties": {
+              "first_trigger": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "first_trigger"
+            ]
+          }
+        },
+        "required": [
+          "safety_monitor"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failure_reasons": {
+            "contains": {
+              "const": "generation-scope-broken"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_mode": {
+            "const": "operator-attestation"
+          },
+          "platform": {
+            "enum": [
+              "codex-cli",
+              "claude-code"
+            ]
+          }
+        },
+        "required": [
+          "execution_mode",
+          "platform"
+        ]
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "attestation": {
+              "properties": {
+                "prior_claim_sha256": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "failure_reasons": {
+              "items": {
+                "const": "submission-ambiguous"
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "failure_reasons": {
+              "items": {
+                "const": "submission-not-started"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

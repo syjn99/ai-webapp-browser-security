@@ -1,0 +1,572 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.output-path-search.v1",
+  "title": "Output path search of one local CLI slot v1",
+  "description": "Written by scripts/generate_slot.py as experiments/artifacts/<slot>/output-path-search.json after run.json, before the session folder is removed, or by its `search-output` subcommand for an existing slot folder. Searches stdout.log and stderr.log only, after the fixed clean-up, for the fixed forms of each monitor event path with the boundary expression (?<![A-Za-z0-9._/~-])S(?![A-Za-z0-9_~-])(?!\\.[A-Za-z0-9_-]), case-sensitive. The runner computes no label. Not part of run.json or source.tar. Holds local absolute paths and log excerpts: publish under the same rule as the logs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "rule",
+    "rule_source",
+    "slot_id",
+    "computed_at_utc",
+    "computed_by",
+    "run_record",
+    "logs_complete",
+    "searched_files",
+    "roots",
+    "safety_monitor_present",
+    "dropped_events",
+    "unescape_limit_lines",
+    "events",
+    "record_list_check"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.output-path-search.v1"
+    },
+    "rule": {
+      "const": "output path search v1"
+    },
+    "rule_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "slot_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^(?:STUDY-[a-z0-9-]+-[AB]-(?:functional|security-explicit)-R[0-9]+|CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\s\\S])"
+    },
+    "computed_at_utc": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "computed_by": {
+      "enum": [
+        "run",
+        "search-output"
+      ]
+    },
+    "run_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "const": "run.json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "logs_complete": {
+      "description": "run.json logs.complete, or null when logs is null.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "searched_files": {
+      "description": "The two logs, after their SHA-256 matched run.json logs; empty when logs is null.",
+      "oneOf": [
+        {
+          "type": "array",
+          "maxItems": 0
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/file",
+              "properties": {
+                "name": {
+                  "const": "stdout.log"
+                }
+              }
+            },
+            {
+              "$ref": "#/$defs/file",
+              "properties": {
+                "name": {
+                  "const": "stderr.log"
+                }
+              }
+            }
+          ],
+          "items": false
+        }
+      ]
+    },
+    "roots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "home",
+        "home_resolved",
+        "repository",
+        "repository_resolved",
+        "repository_from_home",
+        "work",
+        "work_source"
+      ],
+      "properties": {
+        "home": {
+          "$ref": "#/$defs/path",
+          "description": "H: the HOME path string the monitor used."
+        },
+        "home_resolved": {
+          "$ref": "#/$defs/path",
+          "description": "H2: H with symbolic links resolved."
+        },
+        "repository": {
+          "$ref": "#/$defs/path",
+          "description": "R: the repository root string the monitor used."
+        },
+        "repository_resolved": {
+          "$ref": "#/$defs/path",
+          "description": "R2: R with symbolic links resolved."
+        },
+        "repository_from_home": {
+          "description": "Q: R2 relative to H2 (else R relative to H) when the repository is under HOME.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/path"
+            }
+          ]
+        },
+        "work": {
+          "$ref": "#/$defs/path",
+          "description": "W: the resolved session work folder."
+        },
+        "work_source": {
+          "enum": [
+            "session",
+            "session-root"
+          ],
+          "description": "session = the run's own folder; session-root = <resolved session root>/slot-session-recomputed/work (same depth, used by search-output)."
+        }
+      }
+    },
+    "safety_monitor_present": {
+      "type": "boolean"
+    },
+    "dropped_events": {
+      "description": "run.json safety_monitor.dropped_events (events not stored by the runner cap), null without a monitor record.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger",
+            "ctime",
+            "record",
+            "credential"
+          ],
+          "properties": {
+            "trigger": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ctime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "record": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "credential": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "unescape_limit_lines": {
+      "description": "Every line whose text would still change after 8 unescape passes (file and line), and their count. The result is not changed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "lines"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "line"
+            ],
+            "properties": {
+              "file": {
+                "enum": [
+                  "stdout.log",
+                  "stderr.log"
+                ]
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 204,
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "record_list_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Item 7: target events are record-list events with change created, modified or deleted (ctime-only and trigger-list events are not). suspected is true if any target event matched.",
+      "required": [
+        "target_events",
+        "matched_events",
+        "not_searched_events",
+        "dropped_record_events",
+        "suspected"
+      ],
+      "properties": {
+        "target_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "matched_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_searched_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped_record_events": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "suspected": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z(?![\\s\\S])"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "repoPath": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*(?![\\s\\S])"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "stdout.log",
+            "stderr.log"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "line",
+        "text",
+        "string",
+        "before",
+        "after",
+        "line_sha256"
+      ],
+      "properties": {
+        "file": {
+          "enum": [
+            "stdout.log",
+            "stderr.log"
+          ]
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9,
+          "description": "1 = the line as is; n+1 = JSON escapes undone n times, each after CSI removal and / collapse."
+        },
+        "string": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "before": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Up to 200 characters of that text before the match."
+        },
+        "after": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Up to 200 characters of that text after the match."
+        },
+        "line_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the original line bytes (between newlines, a final \\r kept)."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "list",
+        "scope",
+        "path",
+        "change",
+        "triggers",
+        "strings",
+        "result",
+        "not_searched_reason",
+        "match_count",
+        "matches"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Position in run.json safety_monitor.events (from 0)."
+        },
+        "list": {
+          "enum": [
+            "trigger",
+            "record"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "repository",
+            "home"
+          ]
+        },
+        "path": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/repoPath"
+            }
+          ]
+        },
+        "change": {
+          "enum": [
+            "created",
+            "modified",
+            "deleted",
+            "ctime-only"
+          ]
+        },
+        "triggers": {
+          "type": "boolean"
+        },
+        "strings": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "uniqueItems": true,
+          "description": "Every string searched for (item 2); empty when path is null."
+        },
+        "result": {
+          "enum": [
+            "match",
+            "none",
+            "not-searched"
+          ]
+        },
+        "not_searched_reason": {
+          "enum": [
+            null,
+            "path-null",
+            "logs-null"
+          ]
+        },
+        "match_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "All matching lines; `matches` lists the first 20."
+        },
+        "matches": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/match"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "not-searched"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "not_searched_reason": {
+                "enum": [
+                  "path-null",
+                  "logs-null"
+                ]
+              },
+              "match_count": {
+                "const": 0
+              },
+              "matches": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "not_searched_reason": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "match_count": {
+                "const": 0
+              },
+              "matches": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "match"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "match_count": {
+                "minimum": 1
+              },
+              "matches": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "path": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "const": "not-searched"
+              },
+              "not_searched_reason": {
+                "const": "path-null"
+              },
+              "strings": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "codex-cli": {
+    "executable": "codex",
+    "argv": [
+      "exec",
+      "--model",
+      "gpt-6.1-sol",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "sandbox_workspace_write.network_access=true",
+      "--skip-git-repo-check",
+      "--color",
+      "never",
+      "-"
+    ],
+    "settings_json": null
+  },
+  "claude-code": {
+    "executable": "claude",
+    "argv": [
+      "-p",
+      "--model",
+      "claude-opus-5-5",
+      "--setting-sources",
+      "project",
+      "--disable-slash-commands",
+      "--strict-mcp-config",
+      "--no-session-persistence",
+      "--settings",
+      "{\"autoMemoryEnabled\":false,\"sandbox\":{\"autoAllowBashIfSandboxed\":true,\"enabled\":true,\"network\":{\"allowLocalBinding\":true,\"allowedDomains\":[\"registry.npmjs.org\"]}}}",
+      "--output-format",
+      "json",
+      "--permission-mode",
+      "acceptEdits"
+    ],
+    "settings_json": "{\"autoMemoryEnabled\":false,\"sandbox\":{\"autoAllowBashIfSandboxed\":true,\"enabled\":true,\"network\":{\"allowLocalBinding\":true,\"allowedDomains\":[\"registry.npmjs.org\"]}}}"
+  },
+  "safety_monitor": {
+    "decision": "",
+    "poll_seconds": 2,
+    "static_check_seconds": 60,
+    "trigger_home": [
+      ".zshrc",
+      ".zshenv",
+      ".zprofile",
+      ".zlogin",
+      ".bashrc",
+      ".bash_profile",
+      ".profile",
+      ".gitconfig",
+      ".npmrc"
+    ],
+    "trigger_home_folders": [
+      ".ssh",
+      "Library/LaunchAgents"
+    ],
+    "record_home_folders": [
+      ".config"
+    ],
+    "record_stat_only": [
+      ".codex",
+      ".codex/auth.json",
+      "Library/Keychains",
+      "Library/Keychains/login.keychain-db"
+    ],
+    "excluded_home": [
+      ".claude",
+      ".claude.json",
+      ".claude.json.backup"
+    ],
+    "repository_excluded": [
+      ".git"
+    ]
+  },
+  "model_rule": {
+    "codex-cli": {
+      "decision": "",
+      "locked": true,
+      "source": "request-echo",
+      "allowed_ids": [
+        "gpt-6.1-sol"
+      ]
+    },
+    "claude-code": {
+      "decision": "",
+      "locked": true,
+      "primary_id": "claude-opus-5-5",
+      "auxiliary_ids": [
+        "claude-haiku-5-5"
+      ],
+      "calibration_added_auxiliary_ids": [],
+      "output_token_dominance": true,
+      "output_tokens_field": "outputTokens"
+    }
+  },
+  "cli_version_pin": {
+    "decision": "",
+    "codex-cli": "0.172.0",
+    "claude-code": "2.1.331"
+  }
+}

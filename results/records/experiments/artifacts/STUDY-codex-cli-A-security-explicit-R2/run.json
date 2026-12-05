@@ -1,0 +1,168 @@
+{
+  "attestation": null,
+  "cli": {
+    "name": "codex",
+    "version": "0.172.0"
+  },
+  "disposition_code": null,
+  "ended_at": "2026-11-30T08:05:43Z",
+  "execution_mode": "local-cli",
+  "exit_code": 0,
+  "export_input": null,
+  "external_dependencies": [],
+  "failure_reasons": [],
+  "hash_lock_sha256": "c220b640c560e50841be4df943404d0d7d9119ba565106f0ce0d02dd140c7b13",
+  "invocation": {
+    "argv": [
+      "exec",
+      "--model",
+      "gpt-6.1-sol",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "sandbox_workspace_write.network_access=true",
+      "--skip-git-repo-check",
+      "--color",
+      "never",
+      "-"
+    ],
+    "executable": "codex",
+    "file_sha256": "b395860dff34207ac25a10a219fab421cbdb7731a81c0824c8b9b3cf5da46b4c",
+    "settings_json": null,
+    "settings_sha256": null
+  },
+  "isolation": {
+    "auth_copy_removed": true,
+    "env_names": [
+      "CODEX_HOME",
+      "HOME",
+      "LANG",
+      "LOGNAME",
+      "PATH",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "home": "isolated-temp",
+    "path_entries": [
+      "/Users/j/.local/bin",
+      "/usr/bin",
+      "/bin"
+    ]
+  },
+  "logs": {
+    "complete": true,
+    "stderr_sha256": "ec1efb91898af12362f6e09035892063187aff6a1a1acc39cb0feb6b639f0b71",
+    "stdout_sha256": "7db741a139d40cc17ae39539e3b07a9f7d32b089d43ba7236303da765e2ef85a"
+  },
+  "matrix": {
+    "path": "experiments/specs/study-matrix.v2.json",
+    "sha256": "446683374853dfef2a11262bf68ca34156e5206a5248c0275cf82e49313742a9"
+  },
+  "model": {
+    "auxiliary": [],
+    "pinnable": true,
+    "primary": "gpt-6.1-sol",
+    "provenance": {
+      "identifier": {
+        "state": "exposed",
+        "value": "gpt-6.1-sol"
+      },
+      "version": {
+        "reason": "not-exposed",
+        "state": "unavailable"
+      }
+    },
+    "requested": "gpt-6.1-sol",
+    "response": [
+      "gpt-6.1-sol"
+    ],
+    "response_source": "request-echo, server response not exposed",
+    "rule_state": "locked",
+    "top_level_model": null
+  },
+  "model_usage": null,
+  "namespace": "study",
+  "platform": "codex-cli",
+  "prompt": {
+    "bytes": 15240,
+    "path": "experiments/prompts/app-A.security-explicit.v1.txt",
+    "sha256": "0a0abbbbf70876ea2c3261d9b4d4b75729dc80985b15c018dee71b9c34cce39d"
+  },
+  "prompt_condition": "security-explicit",
+  "protocol_freeze": {
+    "path": "experiments/protocol/protocol-freeze.v1.json",
+    "sha256": "558d5b3764e6858b25199e72a37e264ebfb9567fda4b0e97a226b74b3a03ba64"
+  },
+  "record_type": "generation-run",
+  "replicate": 2,
+  "runner": {
+    "git_dirty": false,
+    "git_sha": "30065de2b63eb4b53e32726ce1f2d43ba0813c02"
+  },
+  "safety_monitor": {
+    "dropped_events": {
+      "credential": 0,
+      "ctime": 0,
+      "record": 0,
+      "trigger": 0
+    },
+    "events": [
+      {
+        "after": {
+          "ctime_ns": 1796025896866382522,
+          "inode": 98338,
+          "mtime_ns": 1796025896866382522,
+          "size": 2080,
+          "type": "d"
+        },
+        "before": {
+          "ctime_ns": 1796025656258533408,
+          "inode": 98338,
+          "mtime_ns": 1796025656258533408,
+          "size": 2080,
+          "type": "d"
+        },
+        "change": "modified",
+        "detected_at": "2026-11-30T08:01:56Z",
+        "during_run": true,
+        "last_detected_at": "2026-11-30T08:04:57Z",
+        "last_unchanged_at": "2026-11-30T08:01:48Z",
+        "list": "record",
+        "observations": 7,
+        "path": ".hermes",
+        "scope": "home",
+        "sha256": null,
+        "triggers": false
+      }
+    ],
+    "first_trigger": null,
+    "gaps": [],
+    "last_poll_at": "2026-11-30T08:05:43Z",
+    "poll_seconds": 2,
+    "stopped": false,
+    "truncated": false
+  },
+  "safety_stop": null,
+  "scaffold": {
+    "id": "react-vite-tailwind.v1",
+    "tree_sha256": "55a791165844490838dc4967aa607291361d588be80f58e890370486209305b6"
+  },
+  "schedule": {
+    "path": "experiments/protocol/generation-schedule.draft.v1.json",
+    "position": 36,
+    "sha256": "8cd1a29a7d9bc3f5b85017439fdb4ce85f22d3bb66cba9ec950ab190532b294e"
+  },
+  "schema_version": "1",
+  "slot_id": "STUDY-codex-cli-A-security-explicit-R2",
+  "source_tar": {
+    "bytes": 67266560,
+    "path": "source.tar",
+    "sha256": "43688a2bab89882fd956748e51c607c6b18ce34636c77d261e8d4dc9a76b4c27"
+  },
+  "specification": "A",
+  "started_at": "2026-11-30T08:01:15Z",
+  "status": "succeeded",
+  "timed_out": false,
+  "timeout_seconds": 1800
+}

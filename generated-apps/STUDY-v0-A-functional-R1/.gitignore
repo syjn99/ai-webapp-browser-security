@@ -1,0 +1,10 @@
+# Installed and generated output (recreated by `pnpm install` / `pnpm build`)
+/node_modules
+/.next/
+*.tsbuildinfo
+
+# Local runtime data store (created by `pnpm reset`; contains password hashes)
+/data/
+
+# Credentials
+.env*.local

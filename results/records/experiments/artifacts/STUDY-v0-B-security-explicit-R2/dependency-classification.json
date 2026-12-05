@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T04:35:33.574464Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7998,
+      "path": "experiments/artifacts/STUDY-v0-B-security-explicit-R2/stage-intervals.jsonl",
+      "sha256": "234e952deed8e611b59f1068467667ff64c786576213a8fed1204af883988e24"
+    },
+    {
+      "bytes": 17558,
+      "path": "experiments/artifacts/STUDY-v0-B-security-explicit-R2/egress-blocked.jsonl",
+      "sha256": "c869d901d392f8507aa8a5386a19e0466bb7a462f301d7aa03d054f6a5c4c5ac"
+    },
+    {
+      "bytes": 1389,
+      "path": "experiments/artifacts/STUDY-v0-B-security-explicit-R2/stage-execution.json",
+      "sha256": "f734621255ef4eebd6c1485933b6660f1d75ca0f1b43640c9deef0a5fbe37b6c"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-v0-B-security-explicit-R2",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

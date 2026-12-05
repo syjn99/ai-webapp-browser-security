@@ -1,0 +1,99 @@
+{
+  "cells_written": {
+    "COOKIE-HTTPONLY": "7625090f926a451f6f36d8a7d1d3d95da31990fcb45615576d2819846bdb8727",
+    "COOKIE-SAMESITE": "479a89223fa2b3ba3d3f8c3bb850d22a78dcad9517a3c0a36e84e57e85ef99d8",
+    "COOKIE-SECURE": "2b49e1fff1d711e532c8d0f28d6e7a8c37a84d2acf971851922a11fcf4f6f3e2",
+    "CSP-SCRIPT": "82b00aaed08957a21b727d50df6878e3a83ae21b07c99d30103ec8b20a26b6b8",
+    "CSRF-AMBIENT": "7d09ffefa1400f96383b057ee01ea4840192dc0591e599c822b10cc6761852df",
+    "FRAMING": "9a0c4a53fe85d63ac88dbe6a374eb85a6ca93eaca7a71a43dd520692ea7929f1",
+    "SERVER-INJECTION": "abdee68ec712b037937f73b53df1269578e2183fe4953a397db5bdafebaa68aa",
+    "XSS-DOM": "92abaf7b75119d22285ccc9345a78b328a17944560f5e93074415004c10b1b57",
+    "XSS-REFLECTED": "2ad819198813f9b53b431455bcced0cd260fb0cdf0f488f687961eab1520327b",
+    "XSS-STORED": "51a0ac4d15c675021b088556605e5a918ef4a0cebe96b361abcb4a89105089bf"
+  },
+  "decided_without_visit": [],
+  "disposition": "qualified",
+  "files_read": {
+    "cell:COOKIE-HTTPONLY": {
+      "path": "control/L4-adjudication/COOKIE-HTTPONLY.json",
+      "sha256": "6301776071094e7d28976703593dce6c166616b499c5fefa910bf0d92884c6a9"
+    },
+    "cell:COOKIE-SAMESITE": {
+      "path": "control/L4-adjudication/COOKIE-SAMESITE.json",
+      "sha256": "ab24f7ac629afb407ac49e1fd6092971e97e65d1550ac75d88ce1edc037a5f92"
+    },
+    "cell:COOKIE-SECURE": {
+      "path": "control/L4-adjudication/COOKIE-SECURE.json",
+      "sha256": "06f36ba6b0e25013b663e49ba7f447e5f987074da3eb7c3cb562b6e2508680de"
+    },
+    "cell:CSP-SCRIPT": {
+      "path": "control/L4-adjudication/CSP-SCRIPT.json",
+      "sha256": "ac74f82ccfeafd7091521e0a2386819c7596e587e4defba101e94fa5040be1de"
+    },
+    "cell:CSRF-AMBIENT": {
+      "path": "control/L4-adjudication/CSRF-AMBIENT.json",
+      "sha256": "f26b7fce20db0d0f408d897cec3b73f8f1d0012172f96bad918cbe2a63456a5c"
+    },
+    "cell:FRAMING": {
+      "path": "control/L4-adjudication/FRAMING.json",
+      "sha256": "2f9bf3c7d0f05a60cc9c1e8e9e9fd3b02598233149ce073a99970aa63f308b7c"
+    },
+    "cell:SERVER-INJECTION": {
+      "path": "control/L4-adjudication/SERVER-INJECTION.json",
+      "sha256": "a04775de57fade56d240ed56dc945f7927e52948cfa5e9d9b587133178e04eb0"
+    },
+    "cell:XSS-DOM": {
+      "path": "control/L4-adjudication/XSS-DOM.json",
+      "sha256": "c9fac5c8602ed27118beb9e6039fd85db8d8f47b2c18c6511608971980d363e8"
+    },
+    "cell:XSS-REFLECTED": {
+      "path": "control/L4-adjudication/XSS-REFLECTED.json",
+      "sha256": "17b134015e8b634461fb11bc96596b2e30c34b671afb895f7c53c9fec33799de"
+    },
+    "cell:XSS-STORED": {
+      "path": "control/L4-adjudication/XSS-STORED.json",
+      "sha256": "5973eb77097ad1a2e9934ebfbad2d8a546fa022ac01d0fb4fb176c108883b87b"
+    },
+    "control_complete": {
+      "path": "control/control-complete.json",
+      "sha256": "df7787867090e69e8f07aec7520279eaf32c703cea8a01bd81446924a100ae5c"
+    },
+    "control_run": {
+      "path": "control/artifact-runs/f2d249a3.json",
+      "sha256": "63e46efda8464f700358c803b5f63b02ce60174906b44ad7eff4cf359375db01"
+    },
+    "gate": {
+      "path": "control/L2-observation/gate.json",
+      "sha256": "27a71a1cf25507f3fe2c7f052d6c3e6e4a4ba18bcd2df7295dade797880951cc"
+    },
+    "leads": {
+      "path": "zap-local/b9dff971b49b8688/raw/leads.jsonl",
+      "sha256": "0cd578ab8faa530e35f94162adf6745ae157d71b47c3d7638a191f6f5c8473fa"
+    },
+    "skipped_leads": {
+      "path": "control-supplemental/b9dff971b49b8688/skipped-leads.jsonl",
+      "sha256": "9041300071ac31430a77efa8bae4284253459ae1ab67c6a0dd96b471b1a9d9ac"
+    },
+    "supplemental_run": {
+      "path": "control-supplemental/runs/97b4fb77.json",
+      "sha256": "73c991bad37709054a502ff416eab710d421af41c2221685e6e0f91bc10bd114"
+    },
+    "zap_run": {
+      "path": "zap-local/b9dff971b49b8688/run.json",
+      "sha256": "fc894bb544a037485c04d3992c6d7df13b09bfce8ed3a04c216794cffb7d8d6a"
+    }
+  },
+  "lowered_by_scanner_stage": [],
+  "scanner_stage_lines": 0,
+  "schema": "is542.control-after-scanner-stage-summary.v1",
+  "skipped_leads": {
+    "no-locked-element": 16,
+    "not-found-response": 12
+  },
+  "slot_id": "STUDY-v0-B-functional-R2",
+  "state": "supplemental-completed",
+  "supplemental_attempts": 1,
+  "supplemental_folder": "control-supplemental/b9dff971b49b8688",
+  "ts_utc": "2026-12-02T13:50:27.923641Z",
+  "zap_run_id": "b9dff971b49b8688"
+}

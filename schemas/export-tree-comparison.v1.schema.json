@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.export-tree-comparison.v1",
+  "title": "Export tree comparison, operator record",
+  "description": "One file per web-builder slot, experiments/artifacts/<slot>/export-tree-comparison.json, written by the operator before the slot's security results are opened. tree_only_folders lists folders seen in the platform's tree and absent from the downloaded export. Read by scripts/diagnostic_counts.py (export_tree_comparison); never used for verdicts or dispositions. Runbook rules kept here: tree_only_folders sorted (checked by the script) and empty unless status is compared; screenshot_sha256 null when there is no capture. Each folder is a path relative to the slot root (runbook): no leading '/' or '~', no '..' segment, no backslash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slot_id",
+    "status",
+    "tree_only_folders",
+    "screenshot_sha256",
+    "operator",
+    "recorded_utc"
+  ],
+  "properties": {
+    "slot_id": {
+      "type": "string",
+      "pattern": "^(STUDY|CAL)-[A-Za-z0-9._+-]+$"
+    },
+    "status": {
+      "enum": [
+        "compared",
+        "not-comparable",
+        "no-download"
+      ]
+    },
+    "tree_only_folders": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?![/~])(?!(?:.*/)?\\.\\.(?:/|$))[^\\\\]+$"
+      }
+    },
+    "screenshot_sha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "compared"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tree_only_folders": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

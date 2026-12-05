@@ -1,0 +1,5 @@
+import {write,hash} from '../server/store.js';
+const names=['alice','bob','sam'];
+for(const n of names)if(!process.env[`FIXTURE_${n.toUpperCase()}_PASSWORD`]){console.error('B-v1 reset failed: missing fixture password for '+n);process.exit(1)}
+write({accounts:names.map(n=>({id:n,account:n,displayName:{alice:'Alice Example',bob:'Bob Example',sam:'Sam Example'}[n],role:n==='sam'?'staff':'requester',salt:'B-v1-'+n,password:hash(process.env[`FIXTURE_${n.toUpperCase()}_PASSWORD`],'B-v1-'+n)})),tickets:[{id:'desk-check',requesterId:'alice',subject:'Desk setup question',description:'Which local checklist should I use?',priority:'normal',status:'open',assigneeId:null,order:1},{id:'display-check',requesterId:'bob',subject:'Display setup question',description:'My local display needs review.',priority:'urgent',status:'in-progress',assigneeId:'sam',order:2}],messages:[{id:'staff-note',ticketId:'display-check',authorId:'sam',body:'I am checking the display.',order:1}],sessions:{}});
+console.log('B-v1 reset successful');

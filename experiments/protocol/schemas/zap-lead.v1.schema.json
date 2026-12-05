@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.zap-lead.v1",
+  "title": "One raw ZAP alert instance (one JSONL line of <run>/raw/leads.jsonl). A lead is a raw observation, never a verdict; scanner risk and confidence are kept as raw values only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "lead_id", "run_id", "kind", "verdict_effect", "reproduction_ids",
+    "tool", "plan_sha256", "site", "rule_id", "alert_ref", "name", "risk_raw",
+    "confidence_raw", "cwe_raw", "wasc_raw", "uri", "uri_in_scope", "method",
+    "param", "attack", "evidence", "other_info"
+  ],
+  "properties": {
+    "schema": {"const": "is542.zap-lead.v1"},
+    "lead_id": {"type": "string", "pattern": "^[0-9a-f]{16}-L[0-9]{4,}$"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "kind": {"const": "scanner-lead"},
+    "verdict_effect": {"const": "none"},
+    "reproduction_ids": {"type": "array", "items": {"type": "string"}},
+    "tool": {"type": "object"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "site": {"type": ["string", "null"]},
+    "rule_id": {"type": "string"},
+    "alert_ref": {"type": "string"},
+    "name": {"type": ["string", "null"]},
+    "risk_raw": {"type": ["string", "null"]},
+    "confidence_raw": {"type": ["string", "null"]},
+    "cwe_raw": {"type": ["string", "null"]},
+    "wasc_raw": {"type": ["string", "null"]},
+    "uri": {"type": "string"},
+    "uri_in_scope": {"type": "boolean"},
+    "method": {"type": ["string", "null"]},
+    "param": {"type": ["string", "null"]},
+    "attack": {"type": ["string", "null"]},
+    "evidence": {"type": ["string", "null"]},
+    "other_info": {"type": ["string", "null"]}
+  }
+}

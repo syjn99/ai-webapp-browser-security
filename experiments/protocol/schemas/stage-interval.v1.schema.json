@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.stage-interval.v1",
+  "title": "One stage step or test interval (one JSONL line of <slot_dir>/stage-intervals.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "interval_id",
+    "slot_id",
+    "stage",
+    "step_id",
+    "test_id",
+    "start_utc",
+    "end_utc",
+    "outcome",
+    "error_text_sha256",
+    "diagnostic_only"
+  ],
+  "properties": {
+    "interval_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique within the slot: <stage>-<step_or_test>-<token>-<seq>"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "enum": [
+        "S2",
+        "S3",
+        "control"
+      ]
+    },
+    "step_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "start_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    },
+    "end_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "error",
+        "aborted"
+      ]
+    },
+    "error_text_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "diagnostic_only": {
+      "type": "boolean",
+      "description": "True for an aborted stage; such records must not feed cause codes or the required classifier"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "S2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "test_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error_text_sha256": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "error_text_sha256": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "aborted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "diagnostic_only": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

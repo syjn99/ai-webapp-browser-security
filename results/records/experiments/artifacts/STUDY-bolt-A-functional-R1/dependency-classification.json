@@ -1,0 +1,68 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T03:32:39.283016Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7274,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/stage-intervals.jsonl",
+      "sha256": "94a9b39f5becafc8ce3710b4cdcffb6f2c7ba99947dde70f5e46390812a5c51d"
+    },
+    {
+      "bytes": 5255,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/egress-blocked.jsonl",
+      "sha256": "5fa553aa1f45f2e7ad02d4ab1c39ca81f005474d7174499e3e1bcdfec511d2cc"
+    },
+    {
+      "bytes": 1396,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/stage-execution.json",
+      "sha256": "8129fd53627ef5dfbe077be924edc5b030f48cf8434facafffcc2151ed8a1df8"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/1910f2e3520afbbd8c78fae6bd24c0bb5474e6eba0bcfeca75f6867051ea3483.txt",
+      "sha256": "1910f2e3520afbbd8c78fae6bd24c0bb5474e6eba0bcfeca75f6867051ea3483"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/5df48c293bff66307b4d3d2fda816c373665cee415e23d409af16e981fac6afc.txt",
+      "sha256": "5df48c293bff66307b4d3d2fda816c373665cee415e23d409af16e981fac6afc"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/6c1dd8c63c7f4b441fd818ebfd9114d2fb8ae528fb1b4d6ca6dff082d0a1757d.txt",
+      "sha256": "6c1dd8c63c7f4b441fd818ebfd9114d2fb8ae528fb1b4d6ca6dff082d0a1757d"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/7655bfd83be9cd38717917fba6159782977b1178c1a491a603f879a30ef132f2.txt",
+      "sha256": "7655bfd83be9cd38717917fba6159782977b1178c1a491a603f879a30ef132f2"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/82e88aeef068c042e5aafff18e514a3ed4534e5dc0a14ca614dc07cf321a3b6f.txt",
+      "sha256": "82e88aeef068c042e5aafff18e514a3ed4534e5dc0a14ca614dc07cf321a3b6f"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/8f45e038357e22fe4335a6ba15c41ecf9aee94df0f23270dcfefb5aace0d37dc.txt",
+      "sha256": "8f45e038357e22fe4335a6ba15c41ecf9aee94df0f23270dcfefb5aace0d37dc"
+    },
+    {
+      "bytes": 74,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/aad04384805c67643577e18cb26c833af245f863f689f7a481b0a18b9ea8d49a.txt",
+      "sha256": "aad04384805c67643577e18cb26c833af245f863f689f7a481b0a18b9ea8d49a"
+    },
+    {
+      "bytes": 57,
+      "path": "experiments/artifacts/STUDY-bolt-A-functional-R1/error-texts/ffe2c80ce75b6ccccfa6e13c53234e1b2f73dfbb5d14e1916f94ce1cf4bc1347.txt",
+      "sha256": "ffe2c80ce75b6ccccfa6e13c53234e1b2f73dfbb5d14e1916f94ce1cf4bc1347"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-bolt-A-functional-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

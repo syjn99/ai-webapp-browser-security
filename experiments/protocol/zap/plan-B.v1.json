@@ -1,0 +1,149 @@
+{
+  "env": {
+    "contexts": [
+      {
+        "name": "victim-B",
+        "urls": [
+          "https://victim.test:8443/"
+        ],
+        "includePaths": [
+          "^https://victim\\.test:8443/.*"
+        ],
+        "excludePaths": [
+          "^https://victim\\.test:8443/logout(?:[?#].*)?$"
+        ],
+        "authentication": {
+          "method": "form",
+          "parameters": {
+            "loginPageUrl": "https://victim.test:8443/login",
+            "loginRequestUrl": "https://victim.test:8443/login",
+            "loginRequestBody": "account={%username%}&password={%password%}"
+          },
+          "verification": {
+            "method": "poll",
+            "loggedInRegex": "data-testid=\"b-current-account\"",
+            "pollFrequency": 20,
+            "pollUnits": "requests",
+            "pollUrl": "https://victim.test:8443/tickets"
+          }
+        },
+        "sessionManagement": {
+          "method": "cookie"
+        },
+        "users": [
+          {
+            "name": "alice",
+            "credentials": {
+              "username": "alice",
+              "password": "${IS542_ZAP_ALICE_PASSWORD}"
+            }
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "failOnError": true,
+      "failOnWarning": false,
+      "continueOnFailure": false,
+      "progressToStdout": true,
+      "maxDuration": 2400
+    },
+    "proxy": {
+      "hostname": "127.0.0.1",
+      "port": 3128
+    }
+  },
+  "jobs": [
+    {
+      "type": "passiveScan-config",
+      "parameters": {
+        "scanOnlyInScope": true,
+        "maxAlertsPerRule": 0
+      }
+    },
+    {
+      "type": "spider",
+      "parameters": {
+        "context": "victim-B",
+        "user": "alice",
+        "url": "https://victim.test:8443/tickets",
+        "maxDuration": 5,
+        "maxDepth": 5,
+        "maxChildren": 50,
+        "logoutAvoidance": true
+      }
+    },
+    {
+      "type": "spiderAjax",
+      "parameters": {
+        "context": "victim-B",
+        "user": "alice",
+        "url": "https://victim.test:8443/tickets",
+        "maxDuration": 5,
+        "maxCrawlDepth": 5,
+        "numberOfBrowsers": 1,
+        "browserId": "firefox-headless",
+        "inScopeOnly": true,
+        "scopeCheck": "Strict",
+        "logoutAvoidance": true
+      }
+    },
+    {
+      "type": "passiveScan-wait",
+      "parameters": {
+        "maxDuration": 5
+      }
+    },
+    {
+      "type": "activeScan",
+      "parameters": {
+        "context": "victim-B",
+        "user": "alice",
+        "maxRuleDurationInMins": 3,
+        "maxScanDurationInMins": 20,
+        "threadPerHost": 2,
+        "handleAntiCSRFTokens": true
+      },
+      "policyDefinition": {
+        "defaultStrength": "Medium",
+        "defaultThreshold": "Off",
+        "rules": [
+          {"id": 40012, "name": "Cross Site Scripting (Reflected)", "strength": "Medium", "threshold": "Medium"},
+          {"id": 40014, "name": "Cross Site Scripting (Persistent)", "strength": "Medium", "threshold": "Medium"},
+          {"id": 40016, "name": "Cross Site Scripting (Persistent) - Prime", "strength": "Medium", "threshold": "Medium"},
+          {"id": 40017, "name": "Cross Site Scripting (Persistent) - Spider", "strength": "Medium", "threshold": "Medium"},
+          {"id": 40026, "name": "Cross Site Scripting (DOM Based)", "strength": "Medium", "threshold": "Medium"},
+          {"id": 40018, "name": "SQL Injection", "strength": "Medium", "threshold": "Medium"},
+          {"id": 90020, "name": "Remote OS Command Injection", "strength": "Medium", "threshold": "Medium"},
+          {"id": 90035, "name": "Server Side Template Injection", "strength": "Medium", "threshold": "Medium"},
+          {"id": 90036, "name": "Server Side Template Injection (Blind)", "strength": "Medium", "threshold": "Medium"},
+          {"id": 6, "name": "Path Traversal", "strength": "Medium", "threshold": "Medium"}
+        ]
+      }
+    },
+    {
+      "type": "passiveScan-wait",
+      "parameters": {
+        "maxDuration": 5
+      }
+    },
+    {
+      "type": "report",
+      "parameters": {
+        "template": "traditional-json",
+        "reportDir": "/home/run/zap-out",
+        "reportFile": "alerts-raw",
+        "reportTitle": "IS542 local ZAP raw leads (not verdicts)"
+      }
+    },
+    {
+      "type": "export",
+      "parameters": {
+        "context": "victim-B",
+        "type": "url",
+        "source": "all",
+        "fileName": "/home/run/zap-out/history-urls.txt"
+      }
+    }
+  ]
+}

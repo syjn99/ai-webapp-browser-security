@@ -1,0 +1,1 @@
+{"interval_id": "control-q-stage-f12cc82c-1", "slot_id": "STUDY-claude-code-B-security-explicit-R1", "stage": "control", "step_id": "control-q-stage", "test_id": "q-stage", "start_utc": "2026-11-30T19:39:39.587056Z", "end_utc": "2026-11-30T19:40:04.422458Z", "outcome": "pass", "error_text_sha256": null, "diagnostic_only": false}

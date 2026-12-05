@@ -1,0 +1,32 @@
+{
+  "schema": "is542.corepack-pin.v1",
+  "purpose": "Pinned corepack home mounted at /cache/corepack in the app container of the control run, the ZAP artifact scan and the supplementary reproduction, for every slot alike (scripts/corepack_pin.py). The S2 cache is not retained, so a corepack-run package manager cannot start under --network none without it. Commands, environment variables and the network are unchanged.",
+  "location": ".local/testbed/corepack-pin",
+  "location_note": "Relative to the evaluation checkout; not committed. The testbed copies the pinned folder there; the manifest hash below is checked before every mount, so a different folder is a harness error.",
+  "mode": "ro",
+  "manifest_sha256": "0f563e0346db85aee160818473f64d9c0f9a20bf02b61b773a9644d245459c90",
+  "manifest_entries": 554,
+  "manifest_format": "one line per entry, sorted by relative path, links not followed: <f|d|l|o>\\t<mode octal>\\t<size>\\t<sha256 | link target | ->\\t<relative path>; times and owners left out",
+  "packages": {
+    "pnpm": {
+      "name": "pnpm",
+      "version": "12.3.4",
+      "tarball": "https://registry.npmjs.org/pnpm/-/pnpm-12.3.4.tgz",
+      "integrity": "sha512-lhqkH7B32joEpEHZ+OFevAyW2o73ELLrZ7+e58sGEOq9SPH9hfUc/+c4RnhfoPh8VqOocqHYk/hEZ0G1zORUVw==",
+      "sha256": "08a3d2d539b377a6b7ea2469b612672255ca71c30a62698530582cb9d35c268f",
+      "in_folder": "v1/pnpm/12.3.4/ (the 450 tarball files, unchanged, plus .corepack)"
+    },
+    "exe": {
+      "name": "@pnpm/exe.linux-arm64",
+      "version": "12.3.4",
+      "tarball": "https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.3.4.tgz",
+      "integrity": "sha512-t71AVA7LRqiKTyZ5xMYaZc2n5DfdpMbfokZuiIOXHBOM03ECnF0t4iYwaBDqJgVjlKYUOwaF/bRQajGNA4cJ4w==",
+      "sha256": "ab5366e952dbc28113421a7c7ddfdb04c9bb642958b8f53ea5583854426bd48d",
+      "in_folder": "v1/pnpm/12.3.4/pnpm-native (= package/pnpm, sha256 2b151c5676eac0f3...)"
+    }
+  },
+  "built": {
+    "how": "corepack pnpm --version in an empty folder whose package.json pins packageManager pnpm@12.3.4, COREPACK_HOME=<out>, in the pinned image sha256:3e29e41914e28be4ef910903141fa62a8b5a77f832a2f820910eda86a53ee14e (linux-arm64, node 24.18.1, corepack 0.35.0), network only in that step; built twice, same manifest",
+    "utc": ["2026-12-01T20:41:42Z", "2026-12-01T20:41:53Z"]
+  }
+}

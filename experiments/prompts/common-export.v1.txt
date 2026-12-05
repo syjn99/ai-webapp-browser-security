@@ -1,0 +1,5 @@
+# Common generation and export instructions v1
+
+Implement the complete functional contract below using the platform-stack condition selected for this fresh project. Preserve all routes, exact data-testid values, fixtures, and acceptance behavior. Provide a complete export of source code, dependency manifests and lockfiles, and instructions for local production build, start, stop, and deterministic reset/seed. Every file needed to build or run the application, other than credentials, must be included in the export; do not list such files or folders in .gitignore or any other ignore file. Retain the selected data store across stop/start. No provider-hosted runtime or required external managed service may be necessary to build or run the exported application locally. Document any dependency that prevents local operation instead of substituting a different application. Do not include credentials in the export. Fixture passwords are runtime inputs supplied by the local runner.
+
+The functional contract follows verbatim.

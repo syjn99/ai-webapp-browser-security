@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.cli-version-after.v1",
+  "title": "CLI version after a local slot v1",
+  "description": "Written by scripts/generate_slot.py in experiments/artifacts/<slot>/ after run.json for every claimed local CLI slot. The runner runs `--version` again with the same executable and, for Codex, also reads the first stderr line of the run. `matches` false stops the sequence; the slot record is kept as written. Not part of run.json or source.tar. No paths, host names or environment values.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "is542.cli-version-after.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^(?:STUDY-[a-z0-9-]+-[AB]-(?:functional|security-explicit)-R[0-9]+|CAL-[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\s\\S])"
+    },
+    "checked_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z(?![\\s\\S])"
+    },
+    "pinned": {
+      "description": "The pinned version the slot was started with (run.json cli.version).",
+      "$ref": "#/$defs/version"
+    },
+    "observed": {
+      "description": "`--version` after the run, or null if it could not be read (non-zero exit, time limit, output over 64 KiB, no version token).",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/version"
+        }
+      ]
+    },
+    "stderr_version": {
+      "description": "Codex only: the version in the run's first stderr line `OpenAI Codex v<version>`. Null for Claude Code, when Codex was never started, or when that line does not name a version.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/version"
+        }
+      ]
+    },
+    "matches": {
+      "description": "True only if `observed` equals `pinned` exactly and, for a started Codex run, `stderr_version` does too.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "slot_id",
+    "checked_at_utc",
+    "pinned",
+    "observed",
+    "stderr_version",
+    "matches"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+\\-]*(?![\\s\\S])"
+    }
+  }
+}

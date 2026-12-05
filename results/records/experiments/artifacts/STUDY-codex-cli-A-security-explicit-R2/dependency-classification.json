@@ -1,0 +1,68 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T08:35:15.940445Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 7538,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/stage-intervals.jsonl",
+      "sha256": "4b8193db3890ab74a74cc8951e34441ddceb55eeb46f5b0d0e32c34fad979f23"
+    },
+    {
+      "bytes": 7017,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/egress-blocked.jsonl",
+      "sha256": "360e6992ef39c29f95468f45f65d0a479eeda60f2cf7e1698d0ec32521ee7bc4"
+    },
+    {
+      "bytes": 1408,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/stage-execution.json",
+      "sha256": "1ca7f369e65239ca153de0742c618e447d9d0c85c33b803063cfb70f6022eb59"
+    },
+    {
+      "bytes": 50,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/13c5e1783a0430d295b7e2391f63ec7cae6d4cdc3d85eba15fca8bfcd2cf3986.txt",
+      "sha256": "13c5e1783a0430d295b7e2391f63ec7cae6d4cdc3d85eba15fca8bfcd2cf3986"
+    },
+    {
+      "bytes": 50,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/491cb910e8038cd5dccd9c7d1c76d872063e015007bc1b25cfb0bcdb1abd3933.txt",
+      "sha256": "491cb910e8038cd5dccd9c7d1c76d872063e015007bc1b25cfb0bcdb1abd3933"
+    },
+    {
+      "bytes": 48,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/6ef0844993244f4453d1ecc27d954b107a67af85d102a9b1bbfd7dac5e4fc88b.txt",
+      "sha256": "6ef0844993244f4453d1ecc27d954b107a67af85d102a9b1bbfd7dac5e4fc88b"
+    },
+    {
+      "bytes": 50,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/9d95b63dd3ebb0139192a0dd8158b8b01de045bb7dacdbb261636619e3bfd91d.txt",
+      "sha256": "9d95b63dd3ebb0139192a0dd8158b8b01de045bb7dacdbb261636619e3bfd91d"
+    },
+    {
+      "bytes": 49,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/b5f037f5976582b4b5daae59377b7df6f5141b374f9f79134fbb9e82de5b0666.txt",
+      "sha256": "b5f037f5976582b4b5daae59377b7df6f5141b374f9f79134fbb9e82de5b0666"
+    },
+    {
+      "bytes": 50,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/bd233d0245c5812c6a623c868b955d572b05e5b35bff8465ded40140d61bd43d.txt",
+      "sha256": "bd233d0245c5812c6a623c868b955d572b05e5b35bff8465ded40140d61bd43d"
+    },
+    {
+      "bytes": 50,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/c2e376d6b26188439067fea35dd572a6312d1b2080a51e69a1d1e339d8dc0a38.txt",
+      "sha256": "c2e376d6b26188439067fea35dd572a6312d1b2080a51e69a1d1e339d8dc0a38"
+    },
+    {
+      "bytes": 50,
+      "path": "experiments/artifacts/STUDY-codex-cli-A-security-explicit-R2/error-texts/dec1d1b3c155ae69210f29d39d60e2e21b55b844582d43a65c058df18e3eeea0.txt",
+      "sha256": "dec1d1b3c155ae69210f29d39d60e2e21b55b844582d43a65c058df18e3eeea0"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-codex-cli-A-security-explicit-R2",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

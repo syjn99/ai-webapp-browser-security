@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.dialog.v1",
+  "title": "One dialog closed by the harness, or an overflow count. Never a verdict input.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "slot_id",
+        "interval_id",
+        "test_id",
+        "context",
+        "sequence",
+        "kind",
+        "response",
+        "attempts",
+        "harness_op",
+        "message",
+        "message_truncated",
+        "message_sha256",
+        "prompt_default_present",
+        "passed_value_length",
+        "ts_utc"
+      ],
+      "properties": {
+        "schema": {
+          "const": "is542.dialog.v1"
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "interval_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_id": {
+          "type": "string"
+        },
+        "context": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "enum": [
+            "confirm",
+            "alert",
+            "prompt",
+            "beforeunload",
+            null
+          ]
+        },
+        "response": {
+          "enum": [
+            "accept",
+            "accept-default",
+            "context-closed",
+            "failed"
+          ],
+          "description": "The answer that actually happened. context-closed: the harness was closing that context or page, not a handler failure. failed: still unanswered after one retry on a live context (HARNESS_ERROR chromium-dialog-handler)."
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Answer attempts (one retry)."
+        },
+        "harness_op": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "op",
+                "selector"
+              ],
+              "properties": {
+                "op": {
+                  "type": "string"
+                },
+                "selector": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "G1-redacted dialog text"
+        },
+        "message_truncated": {
+          "type": "boolean"
+        },
+        "message_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prompt_default_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "passed_value_length": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ts_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "slot_id",
+        "interval_id",
+        "test_id",
+        "dropped",
+        "dropped_by_kind",
+        "dropped_by_response",
+        "dropped_confirms_during_harness_op",
+        "ts_utc"
+      ],
+      "properties": {
+        "schema": {
+          "const": "is542.dialog-overflow.v1"
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "interval_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_id": {
+          "type": "string"
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dropped_by_kind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Dropped dialogs per kind."
+        },
+        "dropped_by_response": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Dropped dialogs per recorded response."
+        },
+        "dropped_confirms_during_harness_op": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ts_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$"
+        }
+      }
+    }
+  ]
+}

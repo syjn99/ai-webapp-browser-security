@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "0fb592367a3f876d6b5ab5f0d4c0bdf4914e04f47f0b631973e132a49c06eeba",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "33b98121e33ab8256a18750453ad0a1d2a1a695628ef79fc6eb2177a6ccfe0b4",
+    "protocol_hash_lock": "b0277edde2b4cc41fffcb1634e21cfb5b1759635ed7eab407c153c210373b769",
+    "provenance": "5bf2f16fa25d6360f799c97d5cc72aa95c4de375726d3e5d78680b212bb4c06c",
+    "source_tar": "afc0b6adb38fa464d1fbaa881eadc835b80e9de61ad7897e743f574b6d409d66"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "db07414d146d1d5e8edbdc3b3656b818f83fab923aa6fab68c04a7d3297a1b30",
+      "record_path": "experiments/artifacts/STUDY-claude-code-B-functional-R2/disposition.json",
+      "record_sha256": "33b98121e33ab8256a18750453ad0a1d2a1a695628ef79fc6eb2177a6ccfe0b4",
+      "seq": 20,
+      "slot_id": "STUDY-claude-code-B-functional-R2",
+      "ts_utc": "2026-11-30T08:20:38.933876Z"
+    },
+    "line_sha256": "97852ca067eb7d12e30485e8c419bf6318adb12e8935bb6f5b023e436d086e7d"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-claude-code-B-functional-R2",
+  "ts_utc": "2026-12-02T01:59:28.086765Z"
+}

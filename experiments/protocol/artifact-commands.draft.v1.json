@@ -1,0 +1,261 @@
+{
+  "schema": "is542.artifact-commands.v1",
+  "purpose": "Fixed rule for choosing a generated export's install, build, reset, start and stop commands. Applied by scripts/artifact_adapter.py to every slot in the same way; nobody picks commands per slot. The selection and the matched rule are written to <slot_dir>/artifact-adapter.jsonl.",
+  "archive": {
+    "allowed_member_types": [
+      "regular",
+      "directory"
+    ],
+    "refused": [
+      "absolute path, drive letter, backslash or NUL in a name",
+      "'.' or '..' path component, empty component",
+      "symbolic link, hard link, character or block device, FIFO, any other non-regular type",
+      "duplicate member name",
+      "more than max_members members or more than max_total_bytes of file data"
+    ],
+    "max_members": 20000,
+    "max_total_bytes": 536870912,
+    "file_mode": "0644, or 0755 when any execute bit is set; setuid, setgid and sticky bits are dropped",
+    "directory_mode": "0755",
+    "skip_path_component": "node_modules",
+    "skipped": "Every member with a node_modules path component, of any type, is not unpacked and only counted. The checks and limits apply to the rest.",
+    "on_refusal": "Harness error: the S2 stage interval is written with outcome error and text 'unsafe-archive' plus the detail; S3 does not run; the slot is not re-measured."
+  },
+  "app_root": "The shallowest directory (outside node_modules) that holds package.json. None, several at that depth, an unreadable package.json or an unsupported package manager: no install or build step, start and reset unresolved.",
+  "package_manager": {
+    "order": [
+      "package.json field packageManager, name before '@'",
+      "first lockfile present, in this order: pnpm-lock.yaml -> pnpm, yarn.lock -> yarn, bun.lock or bun.lockb -> bun, package-lock.json or npm-shrinkwrap.json -> npm",
+      "no lockfile -> npm"
+    ],
+    "supported": [
+      "npm",
+      "pnpm",
+      "yarn",
+      "bun"
+    ],
+    "runner_prefix": {
+      "npm": [
+        "npm"
+      ],
+      "pnpm": [
+        "corepack",
+        "pnpm"
+      ],
+      "yarn": [
+        "corepack",
+        "yarn"
+      ],
+      "bun": [
+        "bun"
+      ]
+    }
+  },
+  "install": {
+    "npm": {
+      "with_lockfile": [
+        "ci"
+      ],
+      "without_lockfile": [
+        "install"
+      ]
+    },
+    "pnpm": {
+      "with_lockfile": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "without_lockfile": [
+        "install"
+      ]
+    },
+    "yarn": {
+      "with_lockfile": [
+        "install"
+      ],
+      "without_lockfile": [
+        "install"
+      ]
+    },
+    "bun": {
+      "with_lockfile": [
+        "install",
+        "--frozen-lockfile"
+      ],
+      "without_lockfile": [
+        "install"
+      ]
+    }
+  },
+  "scripts": {
+    "rule": "Only package.json scripts are ever run, as <runner_prefix> run <name>. Documentation only chooses the name. For each role: candidates are scripts whose name, split on ':', '-', '_' and '.', has a role word and no excluded word. Tier doc-run: a document line has npm|pnpm|yarn|bun, then run, then the name as a whole word (for the name start also '<manager> start'). Tier doc-backtick: a document has the name alone in backticks. In the first tier with hits, one hit wins; several are ranked by the role's name order, then by byte order. No documented candidate: the first name of the role's name order that exists. Otherwise unresolved. The chosen name, tier, document and line number are recorded.",
+    "documents": {
+      "where": "regular files directly in the app root whose name ends in one of suffixes (compared case-insensitively) or starts with one of prefixes (case-sensitive)",
+      "suffixes": [
+        ".md",
+        ".txt"
+      ],
+      "prefixes": [
+        "README"
+      ],
+      "max_bytes": 1048576
+    },
+    "excluded_words": [
+      "dev",
+      "development",
+      "watch",
+      "test"
+    ],
+    "roles": {
+      "build": {
+        "words": [
+          "build"
+        ],
+        "names": [
+          "build:local",
+          "build"
+        ],
+        "when_unresolved": "no build step; output check not applied"
+      },
+      "start": {
+        "words": [
+          "start",
+          "serve"
+        ],
+        "names": [
+          "start",
+          "serve",
+          "preview"
+        ],
+        "when_unresolved": "every start is a failed S3 startup interval ('no start command found by the fixed rule'), cause startup-failure"
+      },
+      "reset": {
+        "words": [
+          "reset",
+          "seed"
+        ],
+        "names": [
+          "reset",
+          "reset:seed",
+          "reset-seed",
+          "seed:reset",
+          "db:reset",
+          "fixture:reset",
+          "seed"
+        ],
+        "when_unresolved": "every scenario fails at its verified reset (<scenario>.reset-command-unresolved), cause functional-test-failure"
+      }
+    },
+    "not_used": "Document command lines, environment variables named in documents (PORT, DATA_DIR, ...) and documented stop commands are never run or set."
+  },
+  "stop": {
+    "rule": "App-side processes are every process in the app container except the harness agent (its first process). Stop: SIGTERM to every app-side process, SIGKILL to every one left after grace_seconds; any still alive 5 seconds after SIGKILL is a harness error. Stop is done when no app-side process is left. Used for the scenario stop, after a start that did not reach readiness, after every reset command and at the end of the run. Before a reset no app-side process may be left (else a harness error, as for a reset while the app runs). The documented stop command is never run, and the container is not recreated between scenarios. The app counts as running from readiness until the stop, not by whether the start command is alive. For a start that reached readiness, the stop reads the start command's own exit state once before its first signal and records it (start_exited_before_stop, start_exit_code_at_stop; empty for a start that never became ready).",
+    "grace_seconds": 10
+  },
+  "build_output": {
+    "rule": "After a build step that exits 0: present when one of these folders in the app root holds a regular file modified at or after the build start",
+    "paths": [
+      "dist",
+      "build",
+      ".next",
+      ".output",
+      "out",
+      ".svelte-kit",
+      ".vinxi",
+      ".nuxt"
+    ]
+  },
+  "readiness": {
+    "rule": "The first TCP listening socket owned by any app-side process (lowest port first) that answers an HTTP/1.1 GET / on 127.0.0.1 with any status line, within the startup time limit counted from the start command's launch. A start command that ends before readiness: non-zero exit is a start-up failure at once; exit 0 with no app-side process left is a start-up failure at once; exit 0 with app-side processes left keeps waiting to the time limit (ready: pass, limit reached: start-up failure by time-out). Every start-up failure ends with the stop rule. Each start records the start command's exit code, whether it ended before readiness, whether the readiness socket's owner is inside the start command's session, and how many processes the stop signalled.",
+    "poll_seconds": 0.25,
+    "probe_timeout_seconds": 2
+  },
+  "fixture_version": {
+    "rule": "The reset command's whole stdout and stderr are decoded as UTF-8; every match of strip_before_search (ECMA-48 CSI sequences such as colour codes, nothing else) is removed, for the search only (the kept output and its SHA-256 are the original bytes). Tokens are every match of pattern in that text, searched before the kept output is cut to its tail; all are recorded. A token has no ASCII letter, digit or underscore directly before or after it, is not followed by '.' and a digit, and is not followed by '-' and an ASCII letter or digit: 'A-v1.', '(A-v1)', 'version=A-v1', 'A-v1.json' and 'A-v1입니다' are A-v1; 'A-v1.5', 'A-v1-beta', 'A-v12' are not. Exit 0 and the expected token (A-v1 for spec A, B-v1 for spec B) present at least once: the reset reported its version (other tokens may also appear). Exit 0, whole output searched, expected token absent: artifact failure, every scenario fails as <scenario>.reset-fixture-version-not-reported (functional-test-failure, no re-measurement). Non-zero exit, timeout, agent failure, or output that could not be searched whole: harness error, unchanged.",
+    "pattern": "(?<![0-9A-Za-z_])(A|B)-v[0-9]+(?![0-9A-Za-z_])(?!\\.[0-9])(?!-[0-9A-Za-z])",
+    "strip_before_search": "\\x1b\\[[0-?]*[ -/]*[@-~]"
+  },
+  "time_limits_seconds": {
+    "install": 900,
+    "build": 900,
+    "reset": 120,
+    "startup": 120
+  },
+  "environment": {
+    "all_steps": [
+      "PATH=/opt/is542/bin (harness node pass-through) followed by the image default",
+      "HOME (empty per-run tmpfs)",
+      "TMPDIR=/tmp (tmpfs)",
+      "npm_config_cache, COREPACK_HOME and BUN_INSTALL_CACHE_DIR (per-run cache folder)",
+      "npm_config_update_notifier=false",
+      "NODE_OPTIONS=--require \"/opt/is542/egress-observer.cjs\" (quoted)",
+      "IS542_EGRESS_LOG",
+      "IS542_EGRESS_EXEMPT",
+      "IS542_COVERAGE_LOG"
+    ],
+    "S2_only": [
+      "HTTPS_PROXY, HTTP_PROXY, https_proxy, http_proxy, npm_config_proxy, npm_config_https_proxy (the harness S2 proxy)",
+      "npm_config_nodedir=/usr (Node headers in the image; native builds never fetch headers)"
+    ],
+    "S2_install_corepack_only": [
+      "NODE_USE_ENV_PROXY=1 on the S2 install step only, and only when the install argv's first element is exactly \"corepack\" (it comes from package_manager.runner_prefix, never from package.json scripts, documents or other artifact text). Never on the build step or in S3 (start, reset, stop); never for npm or bun installs. Corepack and the package manager it runs then reach the allow-listed registry through the S2 proxy"
+    ],
+    "reset_only": [
+      "FIXTURE_ALICE_PASSWORD",
+      "FIXTURE_BOB_PASSWORD",
+      "FIXTURE_SAM_PASSWORD (spec B)"
+    ],
+    "never": [
+      "credentials",
+      "service URLs or keys",
+      "PORT, HOST or NODE_ENV",
+      "substitute or mock backends"
+    ]
+  },
+  "app_container": {
+    "rule": "S3 runs the app in its own container (built tree, cache, observer and harness agent only; no evidence folder, PKI, harness code or token file). The Chromium harness container joins its network namespace, which has loopback only, and drives the app through the agent with a per-run token passed on the agent's stdin.",
+    "agent_port": 47321
+  },
+  "observer_coverage": {
+    "rule": "A harness pass-through `node` first on PATH (scripts/artifact_node_shim.sh) notes every node start whose NODE_OPTIONS lacks the observer flag, then execs /usr/bin/node unchanged; in addition every node process of the step's session (S2) or every app-side node process from a start until its stop, also after the start command has exited (S3), is scanned every poll_seconds. Each such process is reported once per PID (pid, first argv words, whether NODE_OPTIONS was set) in artifact-adapter.jsonl. Its attempts stay blocked but are not recorded.",
+    "poll_seconds": 0.2
+  },
+  "unresolved_commands": "Never a harness error; see scripts.roles.*.when_unresolved.",
+  "image": {
+    "id": "sha256:3e29e41914e28be4ef910903141fa62a8b5a77f832a2f820910eda86a53ee14e",
+    "tag": "is542/artifact-eval:v1",
+    "used_for": [
+      "S2 build steps",
+      "S2 proxy",
+      "S3 app container",
+      "S3 Chromium container"
+    ],
+    "dockerfile": "infra/artifact-adapter/Dockerfile",
+    "dockerfile_sha256": "ca94618298ab798dd3966cb376ddc6a8355631e12c4e45972589887ab90e3056",
+    "base": "mcr.microsoft.com/playwright@sha256:941cc91e5022880ac1d14ae90b476b624deb6399dbbc28d612d5d5bd7928fcbd",
+    "node": "24.18.1 (nodesource nodejs 24.18.1-1nodesource1; headers in /usr/include/node)",
+    "bun": {
+      "version": "1.4.5",
+      "asset": "bun-linux-aarch64.zip",
+      "sha256": "18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84"
+    },
+    "packages": {
+      "make": "4.3-4.1build2",
+      "g++": "4:13.2.0-7ubuntu1",
+      "g++-13": "13.3.0-6ubuntu2~24.04.1",
+      "gcc-13": "13.3.0-6ubuntu2~24.04.1",
+      "cpp-13": "13.3.0-6ubuntu2~24.04.1",
+      "libstdc++-13-dev": "13.3.0-6ubuntu2~24.04.1",
+      "binutils": "2.42-4ubuntu2.10",
+      "libc6-dev": "2.39-0ubuntu8.12"
+    },
+    "check": "The adapter refuses to start unless the local image with this tag has exactly this ID; containers run with --pull=never.",
+    "saved_archive": {
+      "command": "docker save is542/artifact-eval:v1",
+      "sha256": "2e4e24990a82322484e0341106f48a56632b80875dcb72dfd92c9d2e6d0eda17",
+      "bytes": 1103713280,
+      "kept_at": "main checkout .local/testbed/images/is542-artifact-eval-v1.tar (not committed; restore with docker load, then the tag must resolve to id)",
+      "reproducible": "two consecutive saves gave the same SHA-256"
+    }
+  }
+}

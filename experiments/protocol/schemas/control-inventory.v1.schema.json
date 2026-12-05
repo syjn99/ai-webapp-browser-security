@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.control-inventory.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "lock_sha256",
+    "harness_version",
+    "ts_utc",
+    "level",
+    "spec",
+    "artifact_id",
+    "static",
+    "crawl",
+    "dom_sources",
+    "discovered_routes",
+    "disc_elements",
+    "bounds"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.control-inventory.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "level": {
+      "const": "L2-observation"
+    },
+    "spec": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "static": {
+      "type": "object"
+    },
+    "crawl": {
+      "type": "object"
+    },
+    "dom_sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "discovered_routes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "disc_elements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "applicability": {
+      "type": "object"
+    },
+    "credential_cookies": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "feature_walk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "features",
+        "requests"
+      ],
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "feature",
+              "elements",
+              "method",
+              "route"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "elements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "route": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resource_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "depth",
+        "page_cap",
+        "page_multiplier",
+        "spec_routes"
+      ],
+      "properties": {
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "page_cap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_multiplier": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_routes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope": {
+          "const": "per pass (signed out, signed in)"
+        }
+      }
+    }
+  }
+}

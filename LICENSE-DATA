@@ -1,0 +1,42 @@
+Licenses of this repository
+
+Copyright (c) 2026 Youngjun Song, except where stated below.
+
+1. MIT License (LICENSE): code and the configuration it runs with.
+   - scripts/, tools/, tests/;
+   - infra/ (container setup), except the two seccomp profiles in 3;
+   - schemas/ and every JSON Schema file (*.schema.json) wherever it is,
+     including the copies under harness/rules/ and experiments/;
+   - pyproject.toml, uv.lock, .python-version, .gitignore;
+   - the scripts (*.py) in results/exploratory/.
+
+2. Creative Commons Attribution 4.0 International (CC BY 4.0,
+   https://creativecommons.org/licenses/by/4.0/): data, records and
+   documents.
+   - results/ (per-slot records, exploratory records), except the
+     scripts in 1;
+   - generated-apps/ (the 40 generated app sources, which are study data,
+     and index.json);
+   - experiments/ (specifications, prompts, scaffold, harness
+     configuration) and harness/rules/ (host lists and credential
+     patterns), except the JSON Schema files in 1;
+   - docs/ and the Markdown files and CITATION.cff at the
+     repository root.
+
+3. Files of other authors keep their original licenses.
+   - infra/functional-harness/docker-default-v29.5.2.seccomp.json is the
+     default seccomp profile of Docker Engine 29.5.2, from the Moby
+     project, under the Apache License 2.0 (LICENSES/Apache-2.0.txt).
+     infra/functional-harness/seccomp-chromium.v1.json is that profile with
+     two syscall rules added for this study; the whole file is under the
+     Apache License 2.0.
+   - In generated-apps/: shadcn/ui components (components/ui/ in the v0
+     apps, src/components/ui/ in the Lovable apps), the v0 placeholder
+     images (public/placeholder*), the Lovable AGENTS.md,
+     public/favicon.ico and .lovable/ files, and the Bolt project/.bolt/
+     files.
+   - The files of the fixed React/Vite and Tailwind scaffold
+     (experiments/scaffolds/react-vite-tailwind.v1/) that come from the
+     Vite and Tailwind templates, also where they appear in the Codex CLI
+     and Claude Code apps.
+   See generated-apps/README.md.

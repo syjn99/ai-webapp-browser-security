@@ -1,0 +1,9 @@
+{
+  "name": "owned-zap-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "python3 fixture_app.py serve",
+    "reset": "python3 fixture_app.py reset"
+  }
+}

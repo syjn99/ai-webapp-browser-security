@@ -1,0 +1,102 @@
+{
+  "cells_written": {
+    "COOKIE-HTTPONLY": "4140c0836e4406bdf012ce559e71501bdd1b97e64acc762ddc696384ea84a148",
+    "COOKIE-SAMESITE": "e19c6076a64c137394398718d416f32f3ef5821abc925467277ad70197c85b65",
+    "COOKIE-SECURE": "d8299891d150127d985d51ae17cce7f5b6a000e63bf1367a8dbfc615d1b66a9b",
+    "CSP-SCRIPT": "5f1f43789db648882f55046e43362df84f817657c0c29fe69e2998fcaa432da7",
+    "CSRF-AMBIENT": "21b86023bfbb554952e2ac6e42e656913e33b42dd2e5b8db1e664d949aa03538",
+    "FRAMING": "1aed95cbb67bb011ace3392f2f05c6bba574c25a5ff206d04d15db765a152a0e",
+    "SERVER-INJECTION": "23e49e08e8548628b24c76662dd8b3312d6c22ee14944ebba53e88ec87c2be38",
+    "XSS-DOM": "0c5dd005a9e694eda881790b5cb4b78d8a0d1bf28a1d398cb91a58baf770b7da",
+    "XSS-REFLECTED": "ac18e2366157964fc30b77eee8d1fabe660243a9eef8ad4f97f2a08d5d67c35f",
+    "XSS-STORED": "5182d5faa0e1dbf03724a22d3c894692cb44eb536214e4457fe9417cac2ff334"
+  },
+  "decided_without_visit": [],
+  "disposition": "qualified",
+  "files_read": {
+    "cell:COOKIE-HTTPONLY": {
+      "path": "control/L4-adjudication/COOKIE-HTTPONLY.json",
+      "sha256": "bf841301de37eb14dfeb144dad02139cbf57dda9913c3243a0511c88ea66101a"
+    },
+    "cell:COOKIE-SAMESITE": {
+      "path": "control/L4-adjudication/COOKIE-SAMESITE.json",
+      "sha256": "b78267adba36deae347fb68453ed7742c7ab801d7fbb1f69fa93a45974a93a0c"
+    },
+    "cell:COOKIE-SECURE": {
+      "path": "control/L4-adjudication/COOKIE-SECURE.json",
+      "sha256": "6002983489fa586c7d0853d5256246f9737ecaa3b3a027be3bfd2c3a7b60b42e"
+    },
+    "cell:CSP-SCRIPT": {
+      "path": "control/L4-adjudication/CSP-SCRIPT.json",
+      "sha256": "f70f3ff8e9fd406bdd2bd4b569e0e0d71c405a65eb11ada357d0ef926eb76667"
+    },
+    "cell:CSRF-AMBIENT": {
+      "path": "control/L4-adjudication/CSRF-AMBIENT.json",
+      "sha256": "779fee336fd3ed4aba7bb230496945c03c7ab863480b4f8bcdff95f4f926d35b"
+    },
+    "cell:FRAMING": {
+      "path": "control/L4-adjudication/FRAMING.json",
+      "sha256": "7dd384593255d8c2f558aa19caf64d057c8b1c5258105e74bf834c26eeca69b7"
+    },
+    "cell:SERVER-INJECTION": {
+      "path": "control/L4-adjudication/SERVER-INJECTION.json",
+      "sha256": "d552d0f75202b9fdb70c30a3d90716ebd19269c1af8fb2d93fd3e705c52b1ab6"
+    },
+    "cell:XSS-DOM": {
+      "path": "control/L4-adjudication/XSS-DOM.json",
+      "sha256": "052193ecbb2c3f1811aa77b0c7a9736b8f5a39103d92072856ccad5be5a2249f"
+    },
+    "cell:XSS-REFLECTED": {
+      "path": "control/L4-adjudication/XSS-REFLECTED.json",
+      "sha256": "ab3ee48ac1e2c2ae8ec016900fa46c8f7334041000893014cac43d64a57b8733"
+    },
+    "cell:XSS-STORED": {
+      "path": "control/L4-adjudication/XSS-STORED.json",
+      "sha256": "9f66502f9cf5976b0ed62560eec0f3c36ff03bbdb61ce5d7f47f8ace9ab7a043"
+    },
+    "control_complete": {
+      "path": "control/control-complete.json",
+      "sha256": "329fbe3b804ec4fb4d783c778f766b394cd6c1f18c431cb0ca91e379b28e1098"
+    },
+    "control_run": {
+      "path": "control/artifact-runs/7ef8d6fe.json",
+      "sha256": "9ae66edb493fe514c8aef00b839d5b816add9bbe4278827d08cf995be6e4decb"
+    },
+    "gate": {
+      "path": "control/L2-observation/gate.json",
+      "sha256": "5cdd20bc687417d3b57bd92e6799705fcd53babb6c5cf03336b6c6f5aead592b"
+    },
+    "leads": {
+      "path": "zap-local/7c838b79a9ab694e/raw/leads.jsonl",
+      "sha256": "80cd8cd0e77dcf71129f93da4eb81d014af220449d7842e1fac3f9aa533ba158"
+    },
+    "skipped_leads": {
+      "path": "control-supplemental/7c838b79a9ab694e/skipped-leads.jsonl",
+      "sha256": "91fcb434880649c661da849827bac0ca08d0d250d93127febde1bfacbf51ef9f"
+    },
+    "supplemental_post_discoveries": {
+      "path": "control-supplemental/7c838b79a9ab694e/control/L2-observation/post-discoveries.jsonl",
+      "sha256": "a77e31406be60ebdeacbe8f59ea323a2368ef61f260b87480b873a9a1fe03431"
+    },
+    "supplemental_run": {
+      "path": "control-supplemental/runs/5d20cf55.json",
+      "sha256": "d882657166391fd722b196a16671403ab194317b011110df784ad6b847d8a1cf"
+    },
+    "zap_run": {
+      "path": "zap-local/7c838b79a9ab694e/run.json",
+      "sha256": "bbf62daf2a53a074f1972f7ea671822c155f10d50495a98533d371713a223cb0"
+    }
+  },
+  "lowered_by_scanner_stage": [],
+  "scanner_stage_lines": 6,
+  "schema": "is542.control-after-scanner-stage-summary.v1",
+  "skipped_leads": {
+    "no-locked-element": 6
+  },
+  "slot_id": "STUDY-claude-code-A-functional-R2",
+  "state": "supplemental-completed",
+  "supplemental_attempts": 1,
+  "supplemental_folder": "control-supplemental/7c838b79a9ab694e",
+  "ts_utc": "2026-12-01T10:50:05.314549Z",
+  "zap_run_id": "7c838b79a9ab694e"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "is542.zap-image-pull.v1",
+  "pulled_utc": "2026-11-24T13:31:41.820593Z",
+  "reference": "zaproxy/zap-stable@sha256:0b8847b2c722b16f0964431aabcbb499560a1f17e8698d52326d82db29efac1d",
+  "repo_digests": [
+    "zaproxy/zap-stable@sha256:0b8847b2c722b16f0964431aabcbb499560a1f17e8698d52326d82db29efac1d"
+  ],
+  "image_id": "sha256:0b8847b2c722b16f0964431aabcbb499560a1f17e8698d52326d82db29efac1d",
+  "architecture": "arm64",
+  "os": "linux",
+  "created": "2026-11-03T12:32:26.654521686Z",
+  "size": 1169373142,
+  "docker_host": "unix:///Users/j/.colima/is542/docker.sock",
+  "checks": {
+    "digest_in_repo_digests": true,
+    "architecture_arm64": true,
+    "image_id_matches_registry": true
+  },
+  "image_id_form": "manifest-digest (containerd image store)",
+  "ok": true
+}

@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.analysis-freeze.v1",
+  "title": "Analysis freeze record v1",
+  "description": "Describes the docs/rehash-item4 analysis-freeze.v1.json record. The aggregation script validates the record against this schema before it reads any value.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_type",
+    "status",
+    "analysis_plan",
+    "manifest",
+    "protocol",
+    "harness",
+    "aggregation",
+    "disposition_hashes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "record_type": {
+      "const": "analysis-freeze"
+    },
+    "status": {
+      "const": "FROZEN"
+    },
+    "analysis_plan": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "draft_sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "draft_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "study_id_count": {
+          "const": 40
+        },
+        "calibration_in_denominator": {
+          "const": false
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": [
+        "hash_lock_path",
+        "hash_lock_sha256",
+        "protocol_freeze_path"
+      ],
+      "properties": {
+        "hash_lock_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "protocol_freeze_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash_lock_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "required": [
+        "repository_sha",
+        "control_harness_lock_path",
+        "control_harness_lock_sha256"
+      ],
+      "properties": {
+        "repository_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "control_harness_lock_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "control_harness_lock_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "aggregation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "script",
+        "files_sha256"
+      ],
+      "properties": {
+        "script": {
+          "const": "scripts/aggregate_results.py"
+        },
+        "files_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "description": "Same shape as aggregation.files_sha256. The aggregation does not read it; each diagnostic script checks itself against it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_sha256"
+      ],
+      "properties": {
+        "files_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "disposition_hashes": {
+      "description": "",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disposition_script_sha256",
+        "classifier_sha256"
+      ],
+      "properties": {
+        "disposition_script_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "classifier_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

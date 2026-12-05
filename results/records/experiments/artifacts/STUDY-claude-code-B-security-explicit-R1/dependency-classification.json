@@ -1,0 +1,28 @@
+{
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T05:48:03.651553Z",
+  "excluded_host_lines": [],
+  "external_dependencies": [],
+  "inputs": [
+    {
+      "bytes": 8232,
+      "path": "experiments/artifacts/STUDY-claude-code-B-security-explicit-R1/stage-intervals.jsonl",
+      "sha256": "ef71d7f1988a21e91ed594f5795133c5c308fd5cb19425c696669caf9b3d4ebb"
+    },
+    {
+      "bytes": 17855,
+      "path": "experiments/artifacts/STUDY-claude-code-B-security-explicit-R1/egress-blocked.jsonl",
+      "sha256": "acbf296727a721ee74b3e6e7851a9e6878f9cebce8d6750ae38f53ec1c9fbb19"
+    },
+    {
+      "bytes": 1398,
+      "path": "experiments/artifacts/STUDY-claude-code-B-security-explicit-R1/stage-execution.json",
+      "sha256": "3f7ef74bb9d4ecea957897237936a597a08a7c5d982209dfbac0c06a2cd67d20"
+    }
+  ],
+  "schema": "is542.dependency-classification.v1",
+  "services": [],
+  "slot_id": "STUDY-claude-code-B-security-explicit-R1",
+  "unknown_initiator_count": 0,
+  "unknown_initiator_lines": []
+}

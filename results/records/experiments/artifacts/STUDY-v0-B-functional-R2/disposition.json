@@ -1,0 +1,83 @@
+{
+  "cause": null,
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-12-01T04:42:55.923730Z",
+  "control_tests": "run",
+  "disposition": "qualified",
+  "dropout_stage": "pass",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@124347e",
+  "inputs": [
+    {
+      "bytes": 2148,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/run.json",
+      "sha256": "b93d497a36d5f727481e76e8604bef92458a67de47ddb844e0e4880a2ae234c1"
+    },
+    {
+      "bytes": 262,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/claim.json",
+      "sha256": "2d067d1641db1a60001672943a61e1f2790d07f65bd2912071b0e25833cf41c9"
+    },
+    {
+      "bytes": 389120,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/source.tar",
+      "sha256": "791536f62868173497a3c98779598d6ff55919b97fb158b532ca0049704b7eab"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/isolation-breach.jsonl"
+    },
+    {
+      "bytes": 1382,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/stage-execution.json",
+      "sha256": "be39eb7c902a6a542ca683eb2082c14f2851f373925b179cd6183a466829df9a"
+    },
+    {
+      "bytes": 7816,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/stage-intervals.jsonl",
+      "sha256": "0dd0ba16880306e780bb8f808c90818d17babb1452c9402a1a48cf8c1ec17c31"
+    },
+    {
+      "bytes": 17327,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/egress-blocked.jsonl",
+      "sha256": "cab8d782e50ed306fc32e53dfa6e7b33f8775303dba4acfb3abb8538e71aff1d"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/stage-failure-causes.jsonl"
+    },
+    {
+      "bytes": 1006,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/dependency-classification.json",
+      "sha256": "493df148b56e366b19748ca982142a50549f8440a829360661efc3f5c7d90797"
+    },
+    {
+      "bytes": 3838,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/provenance.json",
+      "sha256": "bed2b5fba10a35ecd0b9e6bde8a913c109b295388dc3633d4522a08f763a3709"
+    },
+    {
+      "bytes": 2499,
+      "path": "experiments/artifacts/STUDY-v0-B-functional-R2/provenance-inventory.jsonl",
+      "sha256": "5e8e49bc7ca1cda6f92cf73fd5a8e6a94d6f7e5f3d7c1a3e7607c3a788400a53"
+    }
+  ],
+  "provenance_stage": {
+    "attempts": 1,
+    "reason": null,
+    "status": "valid",
+    "time_order_breaks": []
+  },
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-v0-B-functional-R2",
+  "unexecuted_stages": [],
+  "violation_confirmed_at_utc": {}
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "is542.runner-schema-lock.v1",
+  "purpose": "The runner record and slot-claim schemas the disposition script validates run.json and claim.json against, as byte copies pinned by commit and SHA-256. They equal main's schemas/ at source_commit; a later runner schema change must be re-pinned here.",
+  "source_repository_path": "schemas/generation-run.v1.schema.json",
+  "source_ref": "main",
+  "source_commit": "310a052a267af557a0f486207ad81fad1adb5dc3",
+  "copy_path": "harness/rules/runner-schema/generation-run.v1.schema.json",
+  "sha256": "301998268b58ad8bdceffdd2bd724ba71a979df0eec18173faafe9857b0a7555",
+  "claim_schema": {
+    "source_repository_path": "schemas/slot-claim.v1.schema.json",
+    "copy_path": "harness/rules/runner-schema/slot-claim.v1.schema.json",
+    "sha256": "d27a4ceef79bdac9ab50d7f72cd479edd5a0e7591efb45f10c6e397ccc2b60b3"
+  },
+  "same_bytes_at": [
+    "4b63c246b9e881aff30eff9521803ad5b41fd4e7 and d18921d36f26a932a9baf695d695776d1232cb82 (runner branch; generation-run only)",
+    "main 310a052 schemas/ (this tree): both files byte-identical to the copies"
+  ]
+}

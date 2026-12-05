@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.control-gate.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "lock_sha256",
+    "harness_version",
+    "ts_utc",
+    "decision",
+    "reason",
+    "disposition",
+    "cause",
+    "secondary_causes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.control-gate.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "decision": {
+      "enum": [
+        "run",
+        "skip-no-control",
+        "refuse"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "disposition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cause": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secondary_causes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "no_control_causes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ledger_detail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

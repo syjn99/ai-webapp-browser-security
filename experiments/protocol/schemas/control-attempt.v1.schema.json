@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "is542.control-attempt.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "slot_id",
+    "lock_sha256",
+    "harness_version",
+    "ts_utc",
+    "level",
+    "key",
+    "phase",
+    "attempt",
+    "valid",
+    "invalid_reasons",
+    "validity_checks",
+    "validity_recorded_utc",
+    "observation_opened",
+    "observation_sha256",
+    "harness_error_signature",
+    "scanner_active",
+    "interval_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "is542.control-attempt.v1"
+    },
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ts_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "level": {
+      "enum": [
+        "L2-observation",
+        "L3-reproduction"
+      ]
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot_id",
+        "control",
+        "element_id",
+        "case_id"
+      ],
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "phase": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "invalid_reasons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "reset-verified",
+          "positive-control",
+          "negative-control",
+          "harness-error-log"
+        ]
+      }
+    },
+    "validity_checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reset_verified",
+        "positive_control",
+        "negative_control",
+        "harness_errors"
+      ],
+      "properties": {
+        "reset_verified": {
+          "type": "boolean"
+        },
+        "positive_control": {
+          "type": "boolean"
+        },
+        "negative_control": {
+          "type": "boolean"
+        },
+        "harness_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "validity_recorded_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "observation_opened": {
+      "const": false
+    },
+    "observation_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "harness_error_signature": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scanner_active": {
+      "const": false
+    },
+    "interval_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  }
+}

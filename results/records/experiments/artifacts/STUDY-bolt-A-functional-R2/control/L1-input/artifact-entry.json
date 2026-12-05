@@ -1,0 +1,25 @@
+{
+  "build_tree_sha256": "17de6e45041837aa67221f6b452862a41e2b1ecf23d4cc2d98bcc931c30e8b9e",
+  "hashes": {
+    "control_lock": "acce54277b6c53ac16fb83c59355c7dc5aee9780dc720ab9c6c324a66eb730e2",
+    "disposition": "3e839d02239de8006a0bfedb1b39a3d28e3392285916ed61c32913bbcdc86b28",
+    "protocol_hash_lock": "841f1e51b83a53c74cd1e7c0fe2f8c91d4c45095494ed5e5029b5b83affc1c07",
+    "provenance": "40f60717ac8c3b4c7e929e2fba122c6eab3cce55cdad7f82ab6f405bc35aa29c",
+    "source_tar": "aaf62bd0e5cffea44fb4ed9575e98cea63708d5d83742c232fff4c837c5dc209"
+  },
+  "ledger_line": {
+    "entry": {
+      "entry_type": "disposition",
+      "prev_line_sha256": "71cb43ae5e45eeae1026d0fab0e73f861ad1eb717bd9462e858123896a1acab3",
+      "record_path": "experiments/artifacts/STUDY-bolt-A-functional-R2/disposition.json",
+      "record_sha256": "3e839d02239de8006a0bfedb1b39a3d28e3392285916ed61c32913bbcdc86b28",
+      "seq": 81,
+      "slot_id": "STUDY-bolt-A-functional-R2",
+      "ts_utc": "2026-12-03T17:58:49.371360Z"
+    },
+    "line_sha256": "94782a7c901daef253fb1785fc2fbc60382a9a9251034f498bbef402d160b8b3"
+  },
+  "schema": "is542.control-artifact-entry.v1",
+  "slot_id": "STUDY-bolt-A-functional-R2",
+  "ts_utc": "2026-12-03T17:59:02.053785Z"
+}

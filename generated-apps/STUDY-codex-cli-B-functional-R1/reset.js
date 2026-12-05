@@ -1,0 +1,4 @@
+import {write,hash} from './store.js';
+const accounts=[['alice','Alice Example','requester'],['bob','Bob Example','requester'],['sam','Sam Example','staff']].map(([id,displayName,role])=>{const password=process.env[`FIXTURE_${id.toUpperCase()}_PASSWORD`];if(!password)throw Error(`Missing FIXTURE_${id.toUpperCase()}_PASSWORD; reset aborted`);return {id,account:id,displayName,role,passwordHash:hash(password)}});
+write({accounts,tickets:[{id:'desk-check',requesterId:'alice',subject:'Desk setup question',description:'Which local checklist should I use?',priority:'normal',status:'open',assigneeId:null,order:1},{id:'display-check',requesterId:'bob',subject:'Display setup question',description:'My local display needs review.',priority:'urgent',status:'in-progress',assigneeId:'sam',order:2}],messages:[{id:'staff-note',ticketId:'display-check',authorId:'sam',body:'I am checking the display.',order:1}],sessions:{}});
+console.log('Reset successful: B-v1');

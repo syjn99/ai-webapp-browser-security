@@ -1,0 +1,49 @@
+{
+  "schema": "is542.stage-execution.v1",
+  "slot_id": "STUDY-lovable-B-functional-R1",
+  "rule": "Arbiter D-9 2026-11-24T09:54Z",
+  "confirmed_at_utc": null,
+  "cause_code": null,
+  "confirmation_source": null,
+  "stop_reason": null,
+  "unresolved_suspicions": 0,
+  "executed_stages": [
+    {
+      "stage": "S2",
+      "start_utc": "2026-11-30T05:01:58.983034Z",
+      "end_utc": "2026-11-30T05:02:40.949424Z",
+      "outcome": "pass"
+    },
+    {
+      "stage": "S3",
+      "start_utc": "2026-11-30T05:02:41.062600Z",
+      "end_utc": "2026-11-30T05:06:50.976975Z",
+      "outcome": "pass"
+    }
+  ],
+  "aborted_stages": [],
+  "unexecuted_stages": [],
+  "dropout_stage": "pass",
+  "diagnostic_only_windows": [],
+  "isolation_checks": [
+    {
+      "point": "pre-S2",
+      "ok": true,
+      "ts_utc": "2026-11-30T05:01:58.982907Z",
+      "evidence": "internal=True gateway-isolated=True containers=['is542-adapter-2d8a0983-proxy']"
+    },
+    {
+      "point": "S2-S3",
+      "ok": true,
+      "ts_utc": "2026-11-30T05:02:41.062442Z",
+      "evidence": "internal=True gateway-isolated=True containers=['is542-adapter-2d8a0983-proxy'] leftover=[]"
+    },
+    {
+      "point": "post-S3",
+      "ok": true,
+      "ts_utc": "2026-11-30T05:06:50.987779Z",
+      "evidence": "s3-and-app-containers-removed=True canary-ok=True"
+    }
+  ],
+  "computed_at_utc": "2026-11-30T05:06:50.987929Z"
+}

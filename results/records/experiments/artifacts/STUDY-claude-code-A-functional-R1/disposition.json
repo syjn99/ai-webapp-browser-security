@@ -1,0 +1,83 @@
+{
+  "cause": null,
+  "classifier_sha256": "f3fcbcde472be049075ce8999f0b6b5c7ca5d8dbcbc7c3c928a0e4c364992ebf",
+  "computed_at_utc": "2026-11-30T07:06:38.342484Z",
+  "control_tests": "run",
+  "disposition": "qualified",
+  "dropout_stage": "pass",
+  "harness_version": "functional-acceptance/v1 artifact-adapter main@57a5930",
+  "inputs": [
+    {
+      "bytes": 4999,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/run.json",
+      "sha256": "8f814425de570f8ac49c83535d1dd0e2449a763008a2eb89f0855efe2c207c4b"
+    },
+    {
+      "bytes": 260,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/claim.json",
+      "sha256": "46ac96951e2a8887d67959034fa6929f7c0e763b3c2c659e3fb86fa3f0edd0d6"
+    },
+    {
+      "bytes": 66037760,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/source.tar",
+      "sha256": "e8cd497b651476773498e9d23d35bfe2216da5c793a10be6ba7c8b74fe5b8e25"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/protocol-violations.jsonl"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/isolation-breach.jsonl"
+    },
+    {
+      "bytes": 1391,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/stage-execution.json",
+      "sha256": "280c70a2d3eb4556aa9e89f257328b1b1f45757e23c47a785e24511f43fe15d2"
+    },
+    {
+      "bytes": 7426,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/stage-intervals.jsonl",
+      "sha256": "edcc745a666a411f6af9a3c38d4d60e2ec6682c26d9367f3a7b8a2a1cc6ba06e"
+    },
+    {
+      "bytes": 12287,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/egress-blocked.jsonl",
+      "sha256": "e213857b6eae4f743ef354a7a00fc920f4a4856f48fc85d02def336be3ee64c8"
+    },
+    {
+      "absent": true,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/stage-failure-causes.jsonl"
+    },
+    {
+      "bytes": 1042,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/dependency-classification.json",
+      "sha256": "d3d8cdb71b87adfe61e877dca26c22fd51738aacab36eb73902a8a9f8959133d"
+    },
+    {
+      "bytes": 2498,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/provenance.json",
+      "sha256": "e086f2ae698d76b0ba427770f237304d971d70ed8a480a43f4bcc895c9345943"
+    },
+    {
+      "bytes": 2464,
+      "path": "experiments/artifacts/STUDY-claude-code-A-functional-R1/provenance-inventory.jsonl",
+      "sha256": "03563a9f0fa3a4347652bfbce1e82c21ea5e6bd8cb3c304a60e682ae261e716f"
+    }
+  ],
+  "provenance_stage": {
+    "attempts": 1,
+    "reason": null,
+    "status": "valid",
+    "time_order_breaks": []
+  },
+  "s1_attested": false,
+  "s1_record_invalid": null,
+  "s1_runner_reasons": [],
+  "schema": "is542.disposition.v1",
+  "script_sha256": "51a8a5c3acf667bf45912d3a9059ae1d2c7f8009111311bf3748c352631dda8e",
+  "secondary_causes": [],
+  "slot_id": "STUDY-claude-code-A-functional-R1",
+  "unexecuted_stages": [],
+  "violation_confirmed_at_utc": {}
+}
