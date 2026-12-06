@@ -38,14 +38,10 @@ PARTNERS = (
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ROOT / "results/records"
 TT_RECORDS = ROOT / "results/remeasure/trusted-types/records"
-ACCEPTED_COMBINED_VIEW = (
-    "48eb4db4574a1eae8ad162fce6db71fbdbb0046dbd6b96b546c7753730553ad5"
-)
 FOOTNOTE = (
     "Includes re-measured cells: cells that were inconclusive only because of a "
     "fault in our test harness were measured again with the fault fixed (decided "
-    "after seeing results); all other cells are unchanged. (So far: Trusted Types "
-    "cells only; the server-side injection re-measure is still running.)"
+    "after seeing results); all other cells are unchanged."
 )
 
 

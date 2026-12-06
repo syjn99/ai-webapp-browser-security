@@ -11,4 +11,4 @@ uv run python tools/trusted_types_remeasure_table.py --copy-root results/remeasu
 uv run python tools/tt_first_counts.py --aggregation out/tables/aggregation.json --tt-table out/tt-table/trusted-types-remeasure-table.json --out-dir out/tt-first
 ```
 
-`tools/trusted_types_remeasure_table.py` writes the 20 cells with the main and the re-measured value. `tools/tt_first_counts.py` writes the counts with the 8 replaced cells (`out/tt-first/tt-first-counts.md`, the numbers in the README table). Both use `tools/remeasure_combined_view.py`, which combines the main table with both re-measurements once the server-side injection table exists.
+`tools/trusted_types_remeasure_table.py` writes the 20 cells with the main and the re-measured value. `tools/tt_first_counts.py` writes the counts with the 8 replaced cells (`out/tt-first/tt-first-counts.md`, the numbers in the README table). Both use `tools/remeasure_combined_view.py`, which also combines the main table with both re-measurements (see [`../server-injection/README.md`](../server-injection/README.md)).

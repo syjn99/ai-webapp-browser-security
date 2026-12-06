@@ -60,7 +60,6 @@ SI_VERDICT = {
     SI_CELL_NA: "N/A",
     SI_CELL_INCONCLUSIVE: "INCONCLUSIVE",
 }
-SI_CAUSES_SWAP = ("(a)", "(b)")
 SI_CAUSES_ALL = ("(c)", "(b)", "(a)")
 TT_GROUP_TOUCHED = "18 cells the fault touched"
 TT_GROUP_UNTOUCHED = "2 cells the fault did not touch"

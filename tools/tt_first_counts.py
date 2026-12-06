@@ -1,7 +1,8 @@
 """Counts with only the Trusted Types re-measurement.
 
 Every SERVER-INJECTION cell keeps its main value (the server-side injection
-re-measurement is not part of these counts). A cell is replaced when its
+re-measurement is not read; it replaces no cell, see
+``tools/remeasure_combined_view.py``, which gives the same counts). A cell is replaced when its
 main value is INCONCLUSIVE, the Trusted Types re-measured value is PASS, FAIL
 or N/A, and the cell is one of the Trusted Types table's ``18 cells the fault
 touched`` (``tools/remeasure_combined_view.py``'s ``tt_selection``). On the
@@ -36,10 +37,7 @@ from tools import remeasure_combined_view as rcv  # noqa: E402
 SCHEMA = "is542.tt-first-counts.v1"
 EDITION = "Trusted Types re-measure only"
 EXPECTED_SUBSTITUTIONS = 8
-DECK_FOOTNOTE = (
-    rcv.DECK_FOOTNOTE + " (So far: Trusted Types cells only; the server-side "
-    "injection re-measure is still running.)"
-)
+DECK_FOOTNOTE = rcv.DECK_FOOTNOTE
 SUBSTITUTED_FIELDS = (
     "verdict",
     "primary_reason",

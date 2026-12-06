@@ -28,6 +28,16 @@ uv run python tools/tt_first_counts.py --aggregation out/tables/aggregation.json
 4. `tools/trusted_types_remeasure_table.py` reads the re-measurement records of the two apps and writes their 20 cells with the main and the re-measured value to `out/tt-table/`.
 5. `tools/tt_first_counts.py` replaces the 8 cells that were `INCONCLUSIVE` only because of the harness fault and writes the counts to `out/tt-first/` (`tt-first-counts.md`).
 
+`SERVER-INJECTION` was also measured again in all 40 apps (see [`../results/remeasure/server-injection/README.md`](../results/remeasure/server-injection/README.md)). Two more commands give that table and the view that combines both re-measurements:
+
+```sh
+uv run python tools/server_injection_remeasure_table.py --copy-root results/remeasure/server-injection/records --evidence-root results/records --main-aggregation out/tables/aggregation.json --out-dir out/si-table
+uv run python tools/remeasure_combined_view.py --aggregation out/tables/aggregation.json --si-table out/si-table/server-injection-remeasure-table.json --tt-table out/tt-table/trusted-types-remeasure-table.json --out-dir out/combined
+```
+
+6. `tools/server_injection_remeasure_table.py` writes the 40 re-measured cells, the cells whose value differs from the main table, and the counts (0 fail, 3 pass, 1 resisted, 36 inconclusive) to `out/si-table/`.
+7. `tools/remeasure_combined_view.py` replaces a main cell with a re-measured value only where the main value is `INCONCLUSIVE`, the new value is `PASS`, `FAIL` or `N/A`, and the cause is the harness fault. It writes `out/combined/` (8 Trusted Types cells and 0 server-side injection cells replaced; the same counts as `out/tt-first/`).
+
 The study's code wrote its labels and notes in Korean and cited its decision records; in this copy the labels are in English and those citations are left out. No count or verdict differs.
 
 ## Level 2: evaluate the generated apps again

@@ -13,7 +13,6 @@ import io
 import json
 import os
 import tempfile
-import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -21,30 +20,11 @@ from unittest import mock
 from scripts import aggregate_results as agg_mod
 from tests import test_excluded_platform_view as epv_fixture
 from tools import remeasure_combined_view as tool
+from tools import server_injection_remeasure_table as si_mod
 from tools import trusted_types_remeasure_table as tt_mod
+from tools import tt_first_counts as ttf_mod
 
-# The server-side injection table's cell names and marks (that tool is not
-# in this repository).
-si_mod = types.SimpleNamespace(
-    CELL_FAIL=tool.SI_CELL_FAIL,
-    CELL_PASS=tool.SI_CELL_PASS,
-    CELL_RESISTED=tool.SI_CELL_RESISTED,
-    CELL_NA=tool.SI_CELL_NA,
-    CELL_INCONCLUSIVE=tool.SI_CELL_INCONCLUSIVE,
-    CELL_NAMES=(
-        tool.SI_CELL_FAIL,
-        tool.SI_CELL_PASS,
-        tool.SI_CELL_RESISTED,
-        tool.SI_CELL_NA,
-        tool.SI_CELL_INCONCLUSIVE,
-    ),
-    NO_SOURCE="no source evidence",
-    NO_RULE_REASON=tool.SI_NO_RULE_REASON,
-    CAUSE_OTHER=tool.SI_CAUSE_OTHER,
-    NOT_FOR_RELEASE=tool.NOT_FOR_RELEASE,
-    differences=None,
-)
-
+ROOT = Path(__file__).resolve().parents[1]
 CONTROLS = agg_mod.CONTROLS
 VERDICTS = agg_mod.VERDICTS
 SI = "SERVER-INJECTION"
@@ -104,45 +84,6 @@ def make_aggregation(verdicts):
 
 
 SI_SCHEMA_V2 = "is542.server-injection-remeasure-table.v2"
-# See BindingTests.
-
-
-def _si_differences(rows, main):
-    """The server-side injection tool's ``differences`` on its own ``main``
-    format ({slot: {"cell", "primary_reason"}})."""
-    verdict = {name: v for v, name in MAIN_NAME.items()}
-    cells = {
-        (s, "SERVER-INJECTION"): {
-            "verdict": verdict[m["cell"]],
-            "primary_reason": m["primary_reason"],
-        }
-        for s, m in main.items()
-    }
-    return tool.si_differences(rows, {"cells": cells})
-
-
-si_mod.differences = _si_differences
-
-
-def slot_stage(platform):
-    """1 for the platforms evaluated first, 2 for v0 and Bolt."""
-    return "1" if platform in ("lovable", "codex-cli", "claude-code") else "2"
-
-
-def measured_by(slot):
-    """The SI tool v2 row's ``measured_by`` (tools/server_injection_remeasure_
-    table.py at 49a247dc, ``measured_by()``), synthetic values."""
-    platform = SLOTS.get(slot, {}).get("platform", "v0")
-    stage = slot_stage(platform)
-    return {
-        "stage": stage,
-        "head": f"SI head on {'52598fc' if stage == '1' else '04dfb0f'}",
-        "base_commit": ("5" if stage == "1" else "0") * 40,
-        "head_commit": ("a" if stage == "1" else "b") * 40,
-        "hash_lock_sha256": ("1" if stage == "1" else "2") * 64,
-        "control_lock_sha256": ("3" if stage == "1" else "4") * 64,
-        "expected": None,
-    }
 
 
 def si_row(slot, cell, reason, cause, mark=None):
@@ -153,7 +94,6 @@ def si_row(slot, cell, reason, cause, mark=None):
         "mark": mark,
         "cause": cause,
         "signals": [f"{cause} synthetic"],
-        "measured_by": measured_by(slot),
     }
 
 
@@ -273,10 +213,6 @@ class Base(unittest.TestCase):
         si = {
             "schema": SI_SCHEMA_V2,
             "release": si_mod.NOT_FOR_RELEASE,
-            "tool": {
-                "path": "tools/server_injection_remeasure_table.py",
-                "sha256": "0" * 64,
-            },
             "inputs": {
                 "roots": {
                     "copy_root": self.roots["si-copy"],
@@ -287,16 +223,6 @@ class Base(unittest.TestCase):
                 "files_sha256": {},
             },
             "main_aggregation": {"path": str(agg_path), "sha256": agg_sha},
-            "copy_locks_by_stage": {
-                st: {
-                    k: v
-                    for k, v in measured_by(
-                        next(x for x in SLOTS if slot_stage(SLOTS[x]["platform"]) == st)
-                    ).items()
-                    if k not in ("stage", "expected")
-                }
-                for st in ("1", "2")
-            },
             "cell_names": list(si_mod.CELL_NAMES),
             "table": rows,
             "differences": si_mod.differences(rows, main),
@@ -783,6 +709,25 @@ class InputChecks(Base):
             self.refused("si-table-schema")
 
 
+class LabelTests(unittest.TestCase):
+    def test_si_labels_are_the_si_tools(self):
+        self.assertEqual(tool.SI_SCHEMA, si_mod.SCHEMA)
+        self.assertEqual(
+            (
+                tool.SI_CELL_FAIL,
+                tool.SI_CELL_PASS,
+                tool.SI_CELL_RESISTED,
+                tool.SI_CELL_NA,
+                tool.SI_CELL_INCONCLUSIVE,
+            ),
+            si_mod.CELL_NAMES,
+        )
+        self.assertEqual(tool.SI_NO_RULE_REASON, si_mod.NO_RULE_REASON)
+        self.assertEqual(tool.SI_CAUSE_OTHER, si_mod.CAUSE_OTHER)
+        self.assertEqual(tool.SI_CONTROL, si_mod.CONTROL)
+        self.assertEqual(tool.NOT_FOR_RELEASE, si_mod.NOT_FOR_RELEASE)
+
+
 class CliTests(Base):
     def cli(self, *extra, out=None):
         a, s, t = self.write_inputs()
@@ -841,6 +786,74 @@ class CliTests(Base):
     def test_tool_has_no_home_path(self):
         src = Path(tool.__file__).read_text(encoding="utf-8")
         self.assertNotIn("/Users/", src)
+
+
+class StudyRecordsTests(unittest.TestCase):
+    """The SI table and the combined view from the records in this repository:
+    the SI re-measurement replaces no cell, so the combined view gives the
+    README numbers (those of tools/tt_first_counts.py)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        out = Path(cls.tmp.name)
+        records = ROOT / "results/records"
+        agg_mod.write_outputs(agg_mod.aggregate(records), out / "tables")
+        agg = out / "tables" / "aggregation.json"
+        tt_mod.write_outputs(
+            tt_mod.build(
+                ROOT / "results/remeasure/trusted-types/records", records, agg
+            ),
+            out / "tt-table",
+        )
+        cls.si = si_mod.build(
+            ROOT / "results/remeasure/server-injection/records",
+            records,
+            agg,
+            ROOT / si_mod.MATRIX,
+            False,
+        )
+        si_mod.write_outputs(cls.si, out / "si-table", ())
+        tt = out / "tt-table" / tt_mod.OUT_JSON
+        cls.doc = tool.build(agg, out / "si-table" / si_mod.OUT_JSON, tt)
+        cls.ttf = ttf_mod.build(agg, tt)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_si_counts(self):
+        self.assertEqual(
+            self.si["counts"],
+            {
+                si_mod.CELL_FAIL: 0,
+                si_mod.CELL_PASS: 3,
+                si_mod.CELL_RESISTED: 1,
+                si_mod.CELL_NA: 0,
+                si_mod.CELL_INCONCLUSIVE: 36,
+            },
+        )
+        self.assertEqual(self.si["no_rule_slots"], [])
+        self.assertEqual(len(self.si["differences"]), 14)
+
+    def test_swapped_tt_8_si_0(self):
+        self.assertEqual(self.doc["swapped_count"], {"TT": 8, "SI": 0, "TT+SI": 0})
+
+    def test_same_counts_as_tt_first(self):
+        for rows, view, inconclusive in (
+            (self.doc["condition_rows"], self.ttf["views"]["all"], 176),
+            (self.doc["excluded_view"]["rows"], self.ttf["views"]["excluded"], 103),
+        ):
+            got = {
+                c: {
+                    v: sum(x["deck_view"][v] for p, x in plats.items() if p != "total")
+                    for v in agg_mod.VERDICTS
+                }
+                for c, plats in rows.items()
+            }
+            want = {c: x["verdicts"] for c, x in view["tt_first"]["E1_E3"].items()}
+            self.assertEqual(got, want)
+            self.assertEqual(sum(x["INCONCLUSIVE"] for x in got.values()), inconclusive)
 
 
 if __name__ == "__main__":

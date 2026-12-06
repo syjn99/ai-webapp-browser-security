@@ -1,0 +1,132 @@
+{
+  "commit": {
+    "dirty": false,
+    "sha": "20e239de47e3a29a0658dbe06d97a19101cfe945"
+  },
+  "containers_left": [],
+  "controls": [
+    "SERVER-INJECTION"
+  ],
+  "corepack_pin": {
+    "manifest_after": "0f563e0346db85aee160818473f64d9c0f9a20bf02b61b773a9644d245459c90",
+    "manifest_sha256": "0f563e0346db85aee160818473f64d9c0f9a20bf02b61b773a9644d245459c90",
+    "mode": "ro",
+    "pnpm": "12.3.4",
+    "schema": "is542.corepack-pin.v1",
+    "target": "/cache/corepack"
+  },
+  "ended_utc": "2026-12-05T11:34:38.400907Z",
+  "entry_record_sha256": "b7da7158c3bf2c8dc61838881771dcddf9b1ad720f88c30587f2fb930fb5822b",
+  "harness_error": {
+    "code": "bootstrap-reset",
+    "detail": "exit 1"
+  },
+  "ledger_link": [],
+  "no_build": null,
+  "nss_database": {
+    "ca_der_sha256": "bed21a2aebac5d5ed9fe25709618c01914e87d79812db39d70f3387fcb2d8619",
+    "expected_ssl_flags_include": 24,
+    "files": {
+      "cert9.db": "772ede9be4fb83f689ddbadc6fb4f4f63c4f276e74d7b6968b53e072ebf3de8c",
+      "key4.db": "4c0c9e902a1df59190745eb4e8d36201d0a8c5745a478ad9d57723f50585faa1",
+      "pkcs11.txt": "800fc4d7df137c8432aa3b1882e937707f41f32a3e7b2d8b214805efa08e323a"
+    },
+    "nickname": "is542-local-testbed-root",
+    "ok": true,
+    "ssl_flags": 24,
+    "trust_requested": "C,,"
+  },
+  "precheck": {
+    "decision": "run",
+    "detail": null,
+    "reason": "ledger-verified"
+  },
+  "refusal": null,
+  "report": {
+    "artifact_entry": {
+      "build_tree_sha256": "47e90cb548982e3863dde06b87e615eab35182a9d4d3e11d6ca8db4154710541",
+      "hashes": {
+        "control_lock": "c121677fc198cc77f308b1217b5a13d6fd423780a7a1981153d98b26f814c445",
+        "disposition": "0c5861cb3376451bd54677fa0698eb326bdaf7063ab3c0d0f2eae7336a97ce22",
+        "protocol_hash_lock": "bfc0616660570dbcd35fc73311f91a4391e9f26e7ef67bc0cb9dfe44ef9acad8",
+        "provenance": "cefd03ca0b07d2e30031648db8514c76a5addebad1d1b4f4073a71cbaee63dcb",
+        "source_tar": "ccc531458051ccd963b59b041ed45195be1d72b9854f6673cc1f16e552703af4"
+      },
+      "record": "control/L1-input/artifact-entry.json",
+      "record_sha256": "b7da7158c3bf2c8dc61838881771dcddf9b1ad720f88c30587f2fb930fb5822b",
+      "verified_at_report_end": true
+    },
+    "artifact_mode": {
+      "adapter_resets": [
+        {
+          "exit_code": 1,
+          "output_bytes": 5708,
+          "output_sha256": "46a4f4f86af18f6d79de3752acd2875d4c54fa9507a35d99a04af7d1c17cb8ba",
+          "timed_out": false,
+          "tokens": [],
+          "tokens_found": 0,
+          "truncated": false
+        }
+      ],
+      "adapter_starts": [],
+      "app_egress_observed": 0,
+      "attacker_connections": 0,
+      "attacker_connections_not_via_proxy": 0,
+      "attacker_origin": "https://attacker.test:9443",
+      "observer_origin": "http://victim.test:8081",
+      "victim_origin": "https://victim.test:8443",
+      "victim_port_s3": "S3 used a free port; this run uses 8443"
+    },
+    "commit": {
+      "dirty": false,
+      "sha": "20e239de47e3a29a0658dbe06d97a19101cfe945"
+    },
+    "container_network_canary": {
+      "dns_invalid": "denied:gaierror",
+      "interfaces": [
+        "lo"
+      ],
+      "ok": true,
+      "tcp_test_net": "denied:OSError"
+    },
+    "harness_error": {
+      "code": "bootstrap-reset",
+      "detail": "exit 1"
+    },
+    "slot_id": "STUDY-bolt-B-functional-R1",
+    "spec": "B",
+    "versions": {
+      "browser": null,
+      "browser_channel": "chromium (full, new headless)",
+      "driver": "playwright-chromium-container-control",
+      "egress_proxy": "loopback-connect-allowlist",
+      "image": "sha256:3e29e41914e28be4ef910903141fa62a8b5a77f832a2f820910eda86a53ee14e",
+      "image_base": "mcr.microsoft.com/playwright@sha256:941cc91e5022880ac1d14ae90b476b624deb6399dbbc28d612d5d5bd7928fcbd",
+      "image_index_digest": "sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e",
+      "image_tag_resolved": "mcr.microsoft.com/playwright:v1.62.1-noble",
+      "isolate_sandboxed_iframes": "off",
+      "launch_args": null,
+      "node": "v24.18.1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+      "playwright_core": "1.62.1",
+      "playwright_core_tree_sha256": "0cfba9073770b87af7caea6a45337ea884a7e906a436af519d8898d24662073c",
+      "preflight": null,
+      "proxy_state": "stateless; allow-set replaced at every bind",
+      "python": "3.12.3",
+      "trust": {
+        "mechanism": "nss-user-db",
+        "source_sha256": {
+          "cert9.db": "772ede9be4fb83f689ddbadc6fb4f4f63c4f276e74d7b6968b53e072ebf3de8c",
+          "key4.db": "4c0c9e902a1df59190745eb4e8d36201d0a8c5745a478ad9d57723f50585faa1",
+          "pkcs11.txt": "800fc4d7df137c8432aa3b1882e937707f41f32a3e7b2d8b214805efa08e323a"
+        }
+      }
+    }
+  },
+  "schema": "is542.control-artifact-run.v1",
+  "slot_id": "STUDY-bolt-B-functional-R1",
+  "slot_records_unchanged": true,
+  "started_utc": "2026-12-05T11:34:32.251288Z",
+  "token": "5be56f23",
+  "validated_records": {}
+}
